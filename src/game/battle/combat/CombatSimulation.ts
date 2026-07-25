@@ -242,6 +242,20 @@ interface PoisonState {
   createdSequence: number;
 }
 
+interface PoisonMount {
+  state: PoisonState;
+  created: boolean;
+}
+
+interface PoisonTickAggregate {
+  state: PoisonState;
+  targetEntityIds: number[];
+  results: DamageApplication[];
+  anchor: Vec2 | null;
+  terminalStates: PoisonState[];
+  cancelled: boolean;
+}
+
 interface PendingDelayedAoe {
   dueStep: number;
   createdSequence: number;
@@ -1025,6 +1039,14 @@ export class CombatSimulation {
       if (plan.fusionEffect.poison === undefined) {
         throw new Error("effect plan missing fusion poison fields");
       }
+      const mounts = new Map<
+        string,
+        {
+          state: PoisonState;
+          targetEntityIds: number[];
+          results: DamageApplication[];
+        }
+      >();
       for (const entityId of uniqueNumbers([
         ...plan.fusionEffect.targetEntityIds,
         ...multihitTargetIds,
@@ -1044,12 +1066,43 @@ export class CombatSimulation {
           }
           continue;
         }
-        this.upsertPoisonState({
+        const mount = this.upsertPoisonState({
           attackId,
           snapshot,
           monster,
           definition: plan.fusionEffect.poison,
-          directResults,
+        });
+        if (!mount.created) {
+          continue;
+        }
+        const group = mounts.get(mount.state.effectInstanceId) ?? {
+          state: mount.state,
+          targetEntityIds: [],
+          results: [],
+        };
+        group.targetEntityIds.push(entityId);
+        group.results.push(...directResults);
+        mounts.set(mount.state.effectInstanceId, group);
+      }
+      for (const mount of mounts.values()) {
+        const monster = this.monsters.find(
+          (candidate) =>
+            candidate.entityId === mount.targetEntityIds[0],
+        );
+        this.emitEffect({
+          simulationStep: this.elapsedSteps,
+          attackId: mount.state.attackId,
+          effectInstanceId: mount.state.effectInstanceId,
+          sourceSlotIndex: mount.state.sourceSlotIndex,
+          sourceRuneId: mount.state.sourceRuneId,
+          effectKind: "fusion:poison",
+          stage: "scheduled",
+          targetEntityIds: mount.targetEntityIds,
+          anchor:
+            monster === undefined
+              ? null
+              : pointAtDistance(monster.route, monster.distanceUnits),
+          results: mount.results,
         });
       }
       return;
@@ -1340,6 +1393,20 @@ export class CombatSimulation {
         left.dueStep - right.dueStep ||
         left.createdSequence - right.createdSequence,
     );
+    const poisonWorkRemaining = new Map<string, number>();
+    const poisonAggregates = new Map<string, PoisonTickAggregate>();
+    for (const work of due) {
+      if (work.kind === "poison") {
+        const key = poisonTickGroupKey(
+          work.dueStep,
+          work.poison.effectInstanceId,
+        );
+        poisonWorkRemaining.set(
+          key,
+          (poisonWorkRemaining.get(key) ?? 0) + 1,
+        );
+      }
+    }
 
     for (const work of due) {
       if (work.kind === "delayed") {
@@ -1352,10 +1419,31 @@ export class CombatSimulation {
         continue;
       }
 
-      if (this.poisonStates.get(work.poison.key) !== work.poison) {
+      const key = poisonTickGroupKey(
+        work.dueStep,
+        work.poison.effectInstanceId,
+      );
+      const aggregate = poisonAggregates.get(key) ?? {
+        state: work.poison,
+        targetEntityIds: [],
+        results: [],
+        anchor: null,
+        terminalStates: [],
+        cancelled: false,
+      };
+      if (this.poisonStates.get(work.poison.key) === work.poison) {
+        this.resolvePoisonTick(work.poison, aggregate);
+      }
+      poisonAggregates.set(key, aggregate);
+
+      const remaining = (poisonWorkRemaining.get(key) ?? 1) - 1;
+      if (remaining > 0) {
+        poisonWorkRemaining.set(key, remaining);
         continue;
       }
-      this.resolvePoisonTick(work.poison);
+      poisonWorkRemaining.delete(key);
+      poisonAggregates.delete(key);
+      this.emitPoisonTickAggregate(aggregate);
     }
   }
 
@@ -1419,14 +1507,12 @@ export class CombatSimulation {
     snapshot,
     monster,
     definition,
-    directResults,
   }: {
     attackId: number;
     snapshot: AttackSnapshot;
     monster: MonsterEntity;
     definition: NonNullable<PlannedFusionEffect["poison"]>;
-    directResults: DamageApplication[];
-  }): void {
+  }): PoisonMount {
     const origin = `fusion:${snapshot.fusionRecipe?.id ?? "poison"}`;
     const key = statusKey(
       monster.entityId,
@@ -1442,14 +1528,21 @@ export class CombatSimulation {
       existing.damageRatio = definition.damagePerSecondSkillAttackRatio;
       existing.endStepInclusive = this.elapsedSteps + definition.durationSteps;
       existing.tickIntervalSteps = definition.tickIntervalSteps;
-      return;
+      return { state: existing, created: false };
     }
 
-    const effectInstanceId = this.newEffectInstanceId(
-      attackId,
-      snapshot.sourceSlotIndex,
-      "fusion:poison",
+    const existingGroup = [...this.poisonStates.values()].find(
+      (state) =>
+        state.sourceSlotIndex === snapshot.sourceSlotIndex &&
+        state.origin === origin,
     );
+    const effectInstanceId =
+      existingGroup?.effectInstanceId ??
+      this.newEffectInstanceId(
+        attackId,
+        snapshot.sourceSlotIndex,
+        "fusion:poison",
+      );
     const state: PoisonState = {
       key,
       targetEntityId: monster.entityId,
@@ -1466,18 +1559,7 @@ export class CombatSimulation {
       createdSequence: this.takeCreatedSequence(),
     };
     this.poisonStates.set(key, state);
-    this.emitEffect({
-      simulationStep: this.elapsedSteps,
-      attackId,
-      effectInstanceId,
-      sourceSlotIndex: snapshot.sourceSlotIndex,
-      sourceRuneId: snapshot.sourceRuneId,
-      effectKind: "fusion:poison",
-      stage: "scheduled",
-      targetEntityIds: [monster.entityId],
-      anchor: pointAtDistance(monster.route, monster.distanceUnits),
-      results: directResults,
-    });
+    return { state, created: true };
   }
 
   private emitCancelledPoisonMount({
@@ -1525,74 +1607,118 @@ export class CombatSimulation {
     });
   }
 
-  private resolvePoisonTick(state: PoisonState): void {
+  private resolvePoisonTick(
+    state: PoisonState,
+    aggregate: PoisonTickAggregate,
+  ): void {
     const monster = this.findAliveEntity(state.targetEntityId);
     if (monster === undefined) {
       this.poisonStates.delete(state.key);
-      this.emitPoisonTerminal(state, "cancelled");
+      aggregate.terminalStates.push(state);
+      aggregate.cancelled = true;
       return;
     }
 
-    const anchor = pointAtDistance(monster.route, monster.distanceUnits);
-    const damage = this.damageFor(state.snapshot, monster, state.damageRatio, 1);
+    const targetAnchor = pointAtDistance(
+      monster.route,
+      monster.distanceUnits,
+    );
+    aggregate.anchor ??= targetAnchor;
+    const damage = this.damageFor(
+      state.snapshot,
+      monster,
+      state.damageRatio,
+      1,
+    );
     const result = this.applyDamage(monster, damage, 1);
-    this.emitEffect({
-      simulationStep: this.elapsedSteps,
-      attackId: state.attackId,
-      effectInstanceId: state.effectInstanceId,
-      sourceSlotIndex: state.sourceSlotIndex,
-      sourceRuneId: state.sourceRuneId,
-      effectKind: "fusion:poison",
-      stage: "applied",
-      targetEntityIds: [state.targetEntityId],
-      anchor,
-      results: [result],
-    });
+    aggregate.targetEntityIds.push(state.targetEntityId);
+    aggregate.results.push(result);
     state.nextTickStep += state.tickIntervalSteps;
 
-    if (!monster.alive) {
+    if (!monster.alive || this.elapsedSteps >= state.endStepInclusive) {
       this.poisonStates.delete(state.key);
-      this.emitPoisonTerminal(state, "cancelled");
-      return;
+      aggregate.terminalStates.push(state);
+      aggregate.cancelled ||= !monster.alive;
+    }
+  }
+
+  private emitPoisonTickAggregate(
+    aggregate: PoisonTickAggregate,
+  ): void {
+    if (aggregate.results.length > 0) {
+      this.emitEffect({
+        simulationStep: this.elapsedSteps,
+        attackId: aggregate.state.attackId,
+        effectInstanceId: aggregate.state.effectInstanceId,
+        sourceSlotIndex: aggregate.state.sourceSlotIndex,
+        sourceRuneId: aggregate.state.sourceRuneId,
+        effectKind: "fusion:poison",
+        stage: "applied",
+        targetEntityIds: aggregate.targetEntityIds,
+        anchor: aggregate.anchor,
+        results: aggregate.results,
+      });
     }
 
-    if (this.elapsedSteps >= state.endStepInclusive) {
-      this.poisonStates.delete(state.key);
-      this.emitPoisonTerminal(state, "expired");
+    if (aggregate.terminalStates.length > 0) {
+      this.emitPoisonTerminals(
+        aggregate.terminalStates,
+        aggregate.cancelled ? "cancelled" : "expired",
+      );
     }
   }
 
   private expirePoisonStates(): void {
+    const expired: PoisonState[] = [];
     for (const state of [...this.poisonStates.values()]) {
       if (this.elapsedSteps > state.endStepInclusive) {
         this.poisonStates.delete(state.key);
-        this.emitPoisonTerminal(state, "expired");
+        expired.push(state);
       }
     }
+    this.emitPoisonTerminals(expired, "expired");
   }
 
-  private emitPoisonTerminal(
-    state: PoisonState,
+  private emitPoisonTerminals(
+    states: readonly PoisonState[],
     stage: "expired" | "cancelled",
   ): void {
-    const monster = this.monsters.find(
-      (candidate) => candidate.entityId === state.targetEntityId,
-    );
-    this.emitEffect({
-      simulationStep: this.elapsedSteps,
-      attackId: state.attackId,
-      effectInstanceId: state.effectInstanceId,
-      sourceSlotIndex: state.sourceSlotIndex,
-      sourceRuneId: state.sourceRuneId,
-      effectKind: "fusion:poison",
-      stage,
-      targetEntityIds: [state.targetEntityId],
-      anchor:
-        monster === undefined
-          ? null
-          : pointAtDistance(monster.route, monster.distanceUnits),
-      results: [],
-    });
+    const groups = new Map<string, PoisonState[]>();
+    for (const state of states) {
+      const group = groups.get(state.effectInstanceId) ?? [];
+      group.push(state);
+      groups.set(state.effectInstanceId, group);
+    }
+
+    for (const group of groups.values()) {
+      const first = group[0];
+      if (
+        first === undefined ||
+        [...this.poisonStates.values()].some(
+          (state) => state.effectInstanceId === first.effectInstanceId,
+        )
+      ) {
+        continue;
+      }
+      const monster = this.monsters.find(
+        (candidate) => candidate.entityId === first.targetEntityId,
+      );
+      this.emitEffect({
+        simulationStep: this.elapsedSteps,
+        attackId: first.attackId,
+        effectInstanceId: first.effectInstanceId,
+        sourceSlotIndex: first.sourceSlotIndex,
+        sourceRuneId: first.sourceRuneId,
+        effectKind: "fusion:poison",
+        stage,
+        targetEntityIds: group.map((state) => state.targetEntityId),
+        anchor:
+          monster === undefined
+            ? null
+            : pointAtDistance(monster.route, monster.distanceUnits),
+        results: [],
+      });
+    }
   }
 
   private upsertSlowStates({
@@ -1912,12 +2038,14 @@ export class CombatSimulation {
     }
     this.emitSlowTerminals(slowStates, "cancelled");
 
+    const poisonStates: PoisonState[] = [];
     for (const state of [...this.poisonStates.values()]) {
       if (inactiveIds.has(state.targetEntityId)) {
         this.poisonStates.delete(state.key);
-        this.emitPoisonTerminal(state, "cancelled");
+        poisonStates.push(state);
       }
     }
+    this.emitPoisonTerminals(poisonStates, "cancelled");
   }
 
   private cancelTargetStatuses(monster: MonsterEntity): void {
@@ -1930,12 +2058,14 @@ export class CombatSimulation {
     }
     this.emitSlowTerminals(slowStates, "cancelled");
 
+    const poisonStates: PoisonState[] = [];
     for (const state of [...this.poisonStates.values()]) {
       if (state.targetEntityId === monster.entityId) {
         this.poisonStates.delete(state.key);
-        this.emitPoisonTerminal(state, "cancelled");
+        poisonStates.push(state);
       }
     }
+    this.emitPoisonTerminals(poisonStates, "cancelled");
   }
 
   private cancelAllEffects(): void {
@@ -1966,9 +2096,7 @@ export class CombatSimulation {
 
     const poisonStates = [...this.poisonStates.values()];
     this.poisonStates.clear();
-    for (const state of poisonStates) {
-      this.emitPoisonTerminal(state, "cancelled");
-    }
+    this.emitPoisonTerminals(poisonStates, "cancelled");
   }
 
   private emitSlowTerminals(
@@ -2162,6 +2290,13 @@ function statusKey(
   effectKey: string,
 ): string {
   return `${targetEntityId}|${sourceSlotIndex}|${origin}|${effectKey}`;
+}
+
+function poisonTickGroupKey(
+  dueStep: number,
+  effectInstanceId: string,
+): string {
+  return `${dueStep}|${effectInstanceId}`;
 }
 
 function uniqueNumbers(values: readonly number[]): number[] {
