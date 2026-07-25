@@ -4,9 +4,15 @@ import { coreDamage } from "../../formulas/core";
 import { runeDamage } from "../../formulas/damage";
 import { relation } from "../../formulas/elements";
 import { combatPower } from "../../formulas/power";
-import type { EventBus } from "../../events/EventBus";
+import type {
+  CombatEffectKind,
+  CombatEffectPayload,
+  CombatEffectResult,
+  EventBus,
+} from "../../events/EventBus";
 import { drawBonusForScore, type DrawTier } from "../draw/scoring";
 import type { GeneratedMap, OpenSlot, Vec2 } from "../map/MapGenerator";
+import { createEffectEngine } from "./effectEngine";
 import {
   resolveTargetingStrategy,
   type TargetableMonster,
@@ -114,6 +120,145 @@ interface MonsterEntity {
   template: MonsterTemplate;
 }
 
+interface EffectCandidate {
+  entityId: number;
+  position: Vec2;
+  remainingDistanceUnits: number;
+  routeIndex: number;
+  tags: readonly string[];
+}
+
+interface PlannedNativeEffect {
+  effectIndex: number;
+  kind: RuneTemplate["effects"][number]["kind"];
+  targetEntityIds: number[];
+  slowPct?: number;
+  durationSteps?: number;
+  intervalSteps?: number;
+  pctMaxHp?: number;
+  coreDefBonusPct?: number;
+}
+
+interface PlannedFusionEffect {
+  kind: "fusion:thunder" | "fusion:ice" | "fusion:poison";
+  targetEntityIds: number[];
+  damageRatios: Array<{ targetEntityId: number; ratio: number }>;
+  slowPct?: number;
+  durationSteps?: number;
+  poison?: {
+    durationSteps: number;
+    tickIntervalSteps: number;
+    damagePerSecondSkillAttackRatio: number;
+  };
+}
+
+interface PlannedDamageTarget {
+  targetEntityId: number;
+  damageRatio: number;
+  damageMultiplier: number;
+  shieldMultiplier: number;
+  ownerEffectIndex: number | null;
+  fusionOwns: boolean;
+}
+
+interface PlannedAttack {
+  nativeEffects: PlannedNativeEffect[];
+  fusionEffect: PlannedFusionEffect | null;
+  nativeTargetEntityIds: number[];
+  damageTargets: PlannedDamageTarget[];
+  multihit: {
+    effectIndex: number;
+    hitCount: number;
+    splitTargets: boolean;
+    candidateEntityIds: number[];
+  } | null;
+  delayed: {
+    effectIndex: number;
+    delaySteps: number;
+    radiusUnits: number;
+  } | null;
+}
+
+interface EffectPlanner {
+  steps(seconds: number): number;
+  planAttack(input: {
+    effects: readonly RuneTemplate["effects"][number][];
+    fusionRecipe: FusionRecipe | null;
+    primary: EffectCandidate;
+    fusionAnchor?: Vec2;
+    candidates: readonly EffectCandidate[];
+    inRangeCandidates: readonly EffectCandidate[];
+    presetNativeTargetEntityIds?: readonly number[];
+    delayedImpact?: boolean;
+  }): PlannedAttack;
+  planDelayedImpact(input: {
+    anchor: Vec2;
+    radiusUnits: number;
+    candidates: readonly EffectCandidate[];
+  }): number[];
+}
+
+interface AttackSnapshot {
+  sourceSlotIndex: number;
+  sourceRuneId: string;
+  towerPosition: Vec2;
+  effectiveRangeUnits: number;
+  attackBase: number;
+  qualityMultiplier: number;
+  xiangshengMultiplier: number;
+  drawBonus: number;
+  fusionRecipe: FusionRecipe | null;
+  effects: RuneTemplate["effects"];
+}
+
+interface SlowState {
+  key: string;
+  targetEntityId: number;
+  sourceSlotIndex: number;
+  sourceRuneId: string;
+  origin: string;
+  effectKind: "slow" | "aura" | "fusion:ice";
+  slowPct: number;
+  startStep: number;
+  endStepInclusive: number | null;
+  outsideSinceStep: number | null;
+  attackId: number;
+  effectInstanceId: string;
+}
+
+interface PoisonState {
+  key: string;
+  targetEntityId: number;
+  sourceSlotIndex: number;
+  sourceRuneId: string;
+  origin: string;
+  attackId: number;
+  effectInstanceId: string;
+  snapshot: AttackSnapshot;
+  damageRatio: number;
+  nextTickStep: number;
+  endStepInclusive: number;
+  tickIntervalSteps: number;
+  createdSequence: number;
+}
+
+interface PendingDelayedAoe {
+  dueStep: number;
+  createdSequence: number;
+  attackId: number;
+  effectIndex: number;
+  effectInstanceId: string;
+  anchor: Vec2;
+  radiusUnits: number;
+  snapshot: AttackSnapshot;
+}
+
+interface DamageApplication extends CombatEffectResult {
+  targetEntityId: number;
+  shieldDamage: number;
+  hpDamage: number;
+}
+
 export class CombatSimulation {
   private readonly config: GameConfig;
   private readonly map: GeneratedMap;
@@ -126,14 +271,21 @@ export class CombatSimulation {
   private readonly coreMaxHpValue: number;
   private readonly coreDef: number;
   private readonly lootMultiplierValue: number;
+  private readonly effectPlanner: EffectPlanner | null;
   private readonly activeWaves: ActiveWave[] = [];
   private readonly monsters: MonsterEntity[] = [];
   private readonly dispatchedWaveIndexes = new Set<number>();
   private readonly waveSpawnCounts = new Map<number, number>();
   private readonly waveResolvedCounts = new Map<number, number>();
   private readonly drawRuneReadySteps = new Map<number, number>();
+  private readonly slowStates = new Map<string, SlowState>();
+  private readonly poisonStates = new Map<string, PoisonState>();
+  private readonly pendingDelayedAoes: PendingDelayedAoe[] = [];
 
   private nextEntityId = 1;
+  private nextAttackId = 1;
+  private nextEffectSequence = 1;
+  private nextCreatedSequence = 1;
   private elapsedSteps = 0;
   private drawGlobalReadyStep = 0;
   private coreHpValue: number;
@@ -149,6 +301,12 @@ export class CombatSimulation {
     this.waveTemplateId = deps.waveTemplateId ?? this.defaultWaveTemplateId();
     this.routeGeometries = deps.map.routes.map(createRouteGeometry);
     this.towers = deps.loadout.map((entry) => this.createTower(entry, deps.loadout));
+    const effectPlanner: unknown = createEffectEngine({
+      simulationFps: deps.config.balance.battle.simulationFps,
+      runes: deps.config.runes.runes,
+      fusionRecipes: deps.config.fusion.recipes,
+    });
+    this.effectPlanner = isEffectPlanner(effectPlanner) ? effectPlanner : null;
 
     const coreStats = deriveCoreStats(deps.config, deps.requiredPower);
     this.coreMaxHpValue = coreStats.maxHp;
@@ -180,8 +338,21 @@ export class CombatSimulation {
   step(): void {
     this.elapsedSteps += 1;
     this.spawnDueMonsters();
+    this.expireTimedSlowStates();
+    this.expirePoisonStates();
+    this.refreshAuraStates();
     this.advanceMonsters();
+    if (this.coreHpValue <= 0) {
+      this.cancelAllEffects();
+      return;
+    }
+    this.resolveDueEffects();
+    this.resolveCoreHealing();
     this.fireReadyRunes();
+    this.cleanupInactiveTargetStates();
+    if (this.isFieldCleared()) {
+      this.cancelAllEffects();
+    }
   }
 
   isFieldCleared(): boolean {
@@ -458,7 +629,10 @@ export class CombatSimulation {
         continue;
       }
 
-      monster.distanceUnits += monster.speedUnitsPerSecond / this.config.balance.battle.simulationFps;
+      const slowPct = this.strongestSlowPct(monster.entityId);
+      monster.distanceUnits +=
+        (monster.speedUnitsPerSecond * (1 - slowPct / percentScale)) /
+        this.config.balance.battle.simulationFps;
 
       if (monster.distanceUnits < monster.route.lengthUnits) {
         continue;
@@ -469,7 +643,7 @@ export class CombatSimulation {
       this.recordWaveResolution(monster.waveIndex);
       const amount = coreDamage({
         atk: monster.attack,
-        def: this.coreDef,
+        def: this.effectiveCoreDef(),
         relK: this.config.balance.defense.relK,
       });
       this.coreHpValue -= amount;
@@ -481,6 +655,7 @@ export class CombatSimulation {
         amount,
         remainingHp: this.coreHpValue,
       });
+      this.cancelTargetStatuses(monster);
     }
   }
 
@@ -503,7 +678,32 @@ export class CombatSimulation {
         continue;
       }
 
-      const damage = this.damageFor(tower, monster);
+      const attackId = this.takeAttackId();
+      const snapshot = this.createAttackSnapshot(tower);
+      const candidates = this.effectCandidates();
+      const primary = candidates.find((candidate) => candidate.entityId === monster.entityId);
+      const inRangeCandidates = candidates.filter(
+        (candidate) => distance(snapshot.towerPosition, candidate.position) <= snapshot.effectiveRangeUnits,
+      );
+      const plan =
+        this.effectPlanner === null || primary === undefined
+          ? null
+          : this.effectPlanner.planAttack({
+              effects: snapshot.effects,
+              fusionRecipe: snapshot.fusionRecipe,
+              primary,
+              candidates,
+              inRangeCandidates,
+            });
+      const primaryDamagePlan = plan?.damageTargets.find(
+        (candidate) => candidate.targetEntityId === monster.entityId,
+      );
+      const damage = this.damageFor(
+        snapshot,
+        monster,
+        primaryDamagePlan?.damageRatio ?? 1,
+        primaryDamagePlan?.damageMultiplier ?? 1,
+      );
       this.bus.emit("rune.fired", {
         slotIndex: tower.slotIndex,
         runeId: tower.rune.id,
@@ -511,8 +711,24 @@ export class CombatSimulation {
         damage,
       });
       tower.pendingDrawBonus = null;
-      this.applyDamage(monster, damage);
       tower.cooldownRemainingSteps = tower.cooldownSteps;
+
+      if (plan === null) {
+        this.applyDamage(monster, damage, 1);
+        continue;
+      }
+
+      if (plan.delayed !== null) {
+        this.scheduleDelayedAoe(attackId, snapshot, plan.delayed, monster);
+        continue;
+      }
+
+      this.resolveAttackImpact({
+        attackId,
+        snapshot,
+        plan,
+        anchor: this.toMonsterView(monster).position,
+      });
     }
   }
 
@@ -525,38 +741,1307 @@ export class CombatSimulation {
     return tower.strategy(candidates);
   }
 
-  private damageFor(tower: RuneTower, monster: MonsterEntity): number {
-    const elementRelation = relation(tower.rune.element, monster.element);
-    const drawBonus = tower.pendingDrawBonus ?? this.config.balance.damageFormula.drawBonus.base;
+  private damageFor(
+    snapshot: AttackSnapshot,
+    monster: MonsterEntity,
+    baseRatio: number,
+    damageMultiplier: number,
+  ): number {
+    const rune = this.findRune(snapshot.sourceRuneId);
+    const elementRelation = relation(rune.element, monster.element);
 
     return runeDamage({
-      base: tower.attackBase,
-      qualityMul: this.config.balance.damageFormula.qualityMultipliers.xia_pin,
-      xiangshengMul: tower.xiangshengMultiplier,
+      base: snapshot.attackBase * baseRatio * damageMultiplier,
+      qualityMul: snapshot.qualityMultiplier,
+      xiangshengMul: snapshot.xiangshengMultiplier,
       kezhiMul:
-        tower.fusionRecipe === null
+        snapshot.fusionRecipe === null
           ? this.config.balance.damageFormula.elementalMultipliers[elementRelation]
-          : fusionKezhiMultiplier(tower.fusionRecipe, monster.element),
-      drawBonus,
+          : fusionKezhiMultiplier(snapshot.fusionRecipe, monster.element),
+      drawBonus: snapshot.drawBonus,
     });
   }
 
-  private applyDamage(monster: MonsterEntity, damage: number): void {
-    let remainingDamage = damage;
+  private applyDamage(
+    monster: MonsterEntity,
+    damage: number,
+    shieldMultiplier: number,
+  ): DamageApplication {
+    let shieldDamage = 0;
+    let hpDamage = damage;
 
     if (monster.shield > 0) {
-      const shieldDamage = Math.min(monster.shield, remainingDamage);
+      shieldDamage = Math.min(monster.shield, damage * shieldMultiplier);
+      const spentBaseBudget = shieldDamage / shieldMultiplier;
+      hpDamage = Math.max(0, damage - spentBaseBudget);
       monster.shield -= shieldDamage;
-      remainingDamage -= shieldDamage;
     }
 
-    monster.hp -= remainingDamage;
+    hpDamage = Math.min(monster.hp, hpDamage);
+    monster.hp -= hpDamage;
 
-    if (monster.hp > 0) {
+    if (monster.hp <= 0) {
+      this.killMonster(monster);
+    }
+
+    return {
+      targetEntityId: monster.entityId,
+      shieldDamage,
+      hpDamage,
+    };
+  }
+
+  private createAttackSnapshot(tower: RuneTower): AttackSnapshot {
+    return {
+      sourceSlotIndex: tower.slotIndex,
+      sourceRuneId: tower.rune.id,
+      towerPosition: { ...tower.slot.position },
+      effectiveRangeUnits: tower.effectiveRangeUnits,
+      attackBase: tower.attackBase,
+      qualityMultiplier: this.config.balance.damageFormula.qualityMultipliers.xia_pin,
+      xiangshengMultiplier: tower.xiangshengMultiplier,
+      drawBonus: tower.pendingDrawBonus ?? this.config.balance.damageFormula.drawBonus.base,
+      fusionRecipe: tower.fusionRecipe === null ? null : cloneFusionRecipe(tower.fusionRecipe),
+      effects: tower.rune.effects.map((effect) => ({ ...effect })),
+    };
+  }
+
+  private effectCandidates(): EffectCandidate[] {
+    return this.monsters.filter(isAlive).map((monster) => ({
+      entityId: monster.entityId,
+      position: pointAtDistance(monster.route, monster.distanceUnits),
+      remainingDistanceUnits: Math.max(0, monster.route.lengthUnits - monster.distanceUnits),
+      routeIndex: monster.routeIndex,
+      tags: monster.template.tags,
+    }));
+  }
+
+  private resolveAttackImpact({
+    attackId,
+    snapshot,
+    plan,
+    anchor,
+    delayedEffectInstanceId,
+  }: {
+    attackId: number;
+    snapshot: AttackSnapshot;
+    plan: PlannedAttack;
+    anchor: Vec2;
+    delayedEffectInstanceId?: string;
+  }): void {
+    const nativeDamageResults = new Map<number, DamageApplication[]>();
+    const fusionDamageResults: DamageApplication[] = [];
+    const damagedTargetIds = new Set<number>();
+    let multihitTargetIds: number[] = [];
+
+    if (plan.multihit === null) {
+      for (const targetPlan of plan.damageTargets) {
+        this.applyPlannedDamage({
+          snapshot,
+          targetPlan,
+          nativeDamageResults,
+          fusionDamageResults,
+          damagedTargetIds,
+        });
+      }
+    } else {
+      multihitTargetIds = this.resolveMultihit({
+        snapshot,
+        plan,
+        nativeDamageResults,
+        fusionDamageResults,
+        damagedTargetIds,
+      });
+      const nativeTargets = new Set([
+        ...plan.nativeTargetEntityIds,
+        ...multihitTargetIds,
+      ]);
+      for (const targetPlan of plan.damageTargets) {
+        if (!nativeTargets.has(targetPlan.targetEntityId)) {
+          this.applyPlannedDamage({
+            snapshot,
+            targetPlan,
+            nativeDamageResults,
+            fusionDamageResults,
+            damagedTargetIds,
+          });
+        }
+      }
+    }
+
+    for (const nativeEffect of plan.nativeEffects) {
+      const origin = `native:${nativeEffect.effectIndex}`;
+
+      switch (nativeEffect.kind) {
+        case "bonus_vs_tag":
+        case "aoe":
+        case "pierce":
+        case "shield_damage_multiplier": {
+          const results = nativeDamageResults.get(nativeEffect.effectIndex) ?? [];
+          const targetEntityIds = uniqueNumbers([
+            ...nativeEffect.targetEntityIds.filter((entityId) =>
+              damagedTargetIds.has(entityId)
+            ),
+            ...results.map((result) => result.targetEntityId),
+          ]);
+          if (nativeEffect.kind === "bonus_vs_tag" && targetEntityIds.length === 0) {
+            break;
+          }
+          this.emitEffect({
+            simulationStep: this.elapsedSteps,
+            attackId,
+            effectInstanceId: this.newEffectInstanceId(
+              attackId,
+              snapshot.sourceSlotIndex,
+              nativeEffect.kind,
+            ),
+            sourceSlotIndex: snapshot.sourceSlotIndex,
+            sourceRuneId: snapshot.sourceRuneId,
+            effectKind: nativeEffect.kind,
+            stage: "applied",
+            targetEntityIds,
+            anchor: { ...anchor },
+            results,
+          });
+          break;
+        }
+        case "multihit":
+          this.emitEffect({
+            simulationStep: this.elapsedSteps,
+            attackId,
+            effectInstanceId: this.newEffectInstanceId(
+              attackId,
+              snapshot.sourceSlotIndex,
+              nativeEffect.kind,
+            ),
+            sourceSlotIndex: snapshot.sourceSlotIndex,
+            sourceRuneId: snapshot.sourceRuneId,
+            effectKind: nativeEffect.kind,
+            stage: "applied",
+            targetEntityIds: multihitTargetIds,
+            anchor: { ...anchor },
+            results: nativeDamageResults.get(nativeEffect.effectIndex) ?? [],
+          });
+          break;
+        case "slow": {
+          if (nativeEffect.slowPct === undefined || nativeEffect.durationSteps === undefined) {
+            throw new Error("effect plan missing native slow fields");
+          }
+          const status = this.upsertSlowStates({
+            attackId,
+            snapshot,
+            origin,
+            effectKind: "slow",
+            targetEntityIds: uniqueNumbers([
+              ...nativeEffect.targetEntityIds,
+              ...multihitTargetIds,
+            ]),
+            slowPct: nativeEffect.slowPct,
+            durationSteps: nativeEffect.durationSteps,
+          });
+          if (
+            status.targetEntityIds.length > 0 &&
+            status.effectInstanceId !== null
+          ) {
+            this.emitEffect({
+              simulationStep: this.elapsedSteps,
+              attackId,
+              effectInstanceId: status.effectInstanceId,
+              sourceSlotIndex: snapshot.sourceSlotIndex,
+              sourceRuneId: snapshot.sourceRuneId,
+              effectKind: "slow",
+              stage: "applied",
+              targetEntityIds: status.targetEntityIds,
+              anchor: status.anchor,
+              results: status.results,
+            });
+          }
+          break;
+        }
+        case "delayed_aoe":
+          if (delayedEffectInstanceId !== undefined) {
+            this.emitEffect({
+              simulationStep: this.elapsedSteps,
+              attackId,
+              effectInstanceId: delayedEffectInstanceId,
+              sourceSlotIndex: snapshot.sourceSlotIndex,
+              sourceRuneId: snapshot.sourceRuneId,
+              effectKind: "delayed_aoe",
+              stage: "applied",
+              targetEntityIds: nativeEffect.targetEntityIds.filter((entityId) =>
+                damagedTargetIds.has(entityId)
+              ),
+              anchor: { ...anchor },
+              results: nativeDamageResults.get(nativeEffect.effectIndex) ?? [],
+            });
+          }
+          break;
+        case "core_heal":
+        case "aura":
+          break;
+      }
+    }
+
+    if (plan.fusionEffect === null) {
       return;
     }
 
-    this.killMonster(monster);
+    if (plan.fusionEffect.kind === "fusion:ice") {
+      if (
+        plan.fusionEffect.slowPct === undefined ||
+        plan.fusionEffect.durationSteps === undefined
+      ) {
+        throw new Error("effect plan missing fusion ice fields");
+      }
+      const status = this.upsertSlowStates({
+        attackId,
+        snapshot,
+        origin: `fusion:${snapshot.fusionRecipe?.id ?? "ice"}`,
+        effectKind: "fusion:ice",
+        targetEntityIds: plan.fusionEffect.targetEntityIds,
+        slowPct: plan.fusionEffect.slowPct,
+        durationSteps: plan.fusionEffect.durationSteps,
+      });
+      this.emitEffect({
+        simulationStep: this.elapsedSteps,
+        attackId,
+        effectInstanceId:
+          status.effectInstanceId ??
+          this.newEffectInstanceId(attackId, snapshot.sourceSlotIndex, "fusion:ice"),
+        sourceSlotIndex: snapshot.sourceSlotIndex,
+        sourceRuneId: snapshot.sourceRuneId,
+        effectKind: "fusion:ice",
+        stage: "applied",
+        targetEntityIds: plan.fusionEffect.targetEntityIds.filter((entityId) =>
+          damagedTargetIds.has(entityId)
+        ),
+        anchor: { ...anchor },
+        results: [...fusionDamageResults, ...status.results],
+      });
+      return;
+    }
+
+    if (plan.fusionEffect.kind === "fusion:poison") {
+      if (plan.fusionEffect.poison === undefined) {
+        throw new Error("effect plan missing fusion poison fields");
+      }
+      for (const entityId of uniqueNumbers([
+        ...plan.fusionEffect.targetEntityIds,
+        ...multihitTargetIds,
+      ])) {
+        const directResults = fusionDamageResults.filter(
+          (result) => result.targetEntityId === entityId,
+        );
+        const monster = this.findAliveEntity(entityId);
+        if (monster === undefined) {
+          if (directResults.length > 0) {
+            this.emitCancelledPoisonMount({
+              attackId,
+              snapshot,
+              targetEntityId: entityId,
+              directResults,
+            });
+          }
+          continue;
+        }
+        this.upsertPoisonState({
+          attackId,
+          snapshot,
+          monster,
+          definition: plan.fusionEffect.poison,
+          directResults,
+        });
+      }
+      return;
+    }
+
+    this.emitEffect({
+      simulationStep: this.elapsedSteps,
+      attackId,
+      effectInstanceId: this.newEffectInstanceId(
+        attackId,
+        snapshot.sourceSlotIndex,
+        plan.fusionEffect.kind,
+      ),
+      sourceSlotIndex: snapshot.sourceSlotIndex,
+      sourceRuneId: snapshot.sourceRuneId,
+      effectKind: plan.fusionEffect.kind,
+      stage: "applied",
+      targetEntityIds: [...plan.fusionEffect.targetEntityIds],
+      anchor: { ...anchor },
+      results: fusionDamageResults,
+    });
+  }
+
+  private applyPlannedDamage({
+    snapshot,
+    targetPlan,
+    nativeDamageResults,
+    fusionDamageResults,
+    damagedTargetIds,
+  }: {
+    snapshot: AttackSnapshot;
+    targetPlan: PlannedDamageTarget;
+    nativeDamageResults: Map<number, DamageApplication[]>;
+    fusionDamageResults: DamageApplication[];
+    damagedTargetIds: Set<number>;
+  }): void {
+    const monster = this.findAliveEntity(targetPlan.targetEntityId);
+    if (monster === undefined) {
+      return;
+    }
+
+    const damage = this.damageFor(
+      snapshot,
+      monster,
+      targetPlan.damageRatio,
+      targetPlan.damageMultiplier,
+    );
+    const result = this.applyDamage(monster, damage, targetPlan.shieldMultiplier);
+    damagedTargetIds.add(monster.entityId);
+    this.assignDamageResult(
+      targetPlan,
+      result,
+      nativeDamageResults,
+      fusionDamageResults,
+    );
+  }
+
+  private resolveMultihit({
+    snapshot,
+    plan,
+    nativeDamageResults,
+    fusionDamageResults,
+    damagedTargetIds,
+  }: {
+    snapshot: AttackSnapshot;
+    plan: PlannedAttack;
+    nativeDamageResults: Map<number, DamageApplication[]>;
+    fusionDamageResults: DamageApplication[];
+    damagedTargetIds: Set<number>;
+  }): number[] {
+    const multihit = plan.multihit;
+    if (multihit === null) {
+      return [];
+    }
+
+    const actualTargetIds: number[] = [];
+    const usedDistinctTargets = new Set<number>();
+    let repeatCursor = 0;
+
+    for (let hitIndex = 0; hitIndex < multihit.hitCount; hitIndex += 1) {
+      let targetEntityId: number | undefined;
+
+      if (multihit.splitTargets && usedDistinctTargets.size < multihit.candidateEntityIds.length) {
+        targetEntityId = multihit.candidateEntityIds.find(
+          (entityId) =>
+            !usedDistinctTargets.has(entityId) && this.findAliveEntity(entityId) !== undefined,
+        );
+        if (targetEntityId !== undefined) {
+          usedDistinctTargets.add(targetEntityId);
+        }
+      } else if (!multihit.splitTargets) {
+        targetEntityId = multihit.candidateEntityIds.find(
+          (entityId) => this.findAliveEntity(entityId) !== undefined,
+        );
+      } else {
+        for (
+          let checked = 0;
+          checked < multihit.candidateEntityIds.length;
+          checked += 1
+        ) {
+          const index = (repeatCursor + checked) % multihit.candidateEntityIds.length;
+          const candidateId = multihit.candidateEntityIds[index];
+          if (this.findAliveEntity(candidateId) !== undefined) {
+            targetEntityId = candidateId;
+            repeatCursor = (index + 1) % multihit.candidateEntityIds.length;
+            break;
+          }
+        }
+      }
+
+      if (targetEntityId === undefined) {
+        break;
+      }
+
+      const plannedTarget = plan.damageTargets.find(
+        (candidate) => candidate.targetEntityId === targetEntityId,
+      );
+      const monster = this.findAliveEntity(targetEntityId);
+      if (monster === undefined) {
+        continue;
+      }
+      const targetPlan =
+        plan.nativeTargetEntityIds.includes(targetEntityId) &&
+        plannedTarget !== undefined
+          ? plannedTarget
+          : this.multihitDamagePlan(snapshot, plan, monster);
+      const damage = this.damageFor(
+        snapshot,
+        monster,
+        targetPlan.damageRatio,
+        targetPlan.damageMultiplier,
+      );
+      const result = this.applyDamage(monster, damage, targetPlan.shieldMultiplier);
+      actualTargetIds.push(targetEntityId);
+      damagedTargetIds.add(targetEntityId);
+      this.assignDamageResult(
+        targetPlan,
+        result,
+        nativeDamageResults,
+        fusionDamageResults,
+      );
+    }
+
+    return uniqueNumbers(actualTargetIds);
+  }
+
+  private multihitDamagePlan(
+    snapshot: AttackSnapshot,
+    plan: PlannedAttack,
+    monster: MonsterEntity,
+  ): PlannedDamageTarget {
+    const multihit = plan.multihit;
+    if (multihit === null) {
+      throw new Error("effect plan missing multihit fields");
+    }
+
+    let damageMultiplier = 1;
+    let shieldMultiplier = 1;
+    let ownerEffectIndex = multihit.effectIndex;
+
+    for (const [effectIndex, effect] of snapshot.effects.entries()) {
+      const owns =
+        (effect.kind === "bonus_vs_tag" &&
+          monster.template.tags.includes(effect.tag)) ||
+        effect.kind === "shield_damage_multiplier" ||
+        effectIndex === multihit.effectIndex;
+      if (owns) {
+        ownerEffectIndex = Math.min(ownerEffectIndex, effectIndex);
+      }
+      if (
+        effect.kind === "bonus_vs_tag" &&
+        monster.template.tags.includes(effect.tag)
+      ) {
+        damageMultiplier *= 1 + effect.bonusPct / percentScale;
+      }
+      if (effect.kind === "shield_damage_multiplier") {
+        shieldMultiplier *= effect.multiplier;
+      }
+    }
+
+    return {
+      targetEntityId: monster.entityId,
+      damageRatio: 1,
+      damageMultiplier,
+      shieldMultiplier,
+      ownerEffectIndex,
+      fusionOwns:
+        plan.fusionEffect?.targetEntityIds.includes(monster.entityId) === true,
+    };
+  }
+
+  private assignDamageResult(
+    targetPlan: PlannedDamageTarget,
+    result: DamageApplication,
+    nativeDamageResults: Map<number, DamageApplication[]>,
+    fusionDamageResults: DamageApplication[],
+  ): void {
+    if (targetPlan.ownerEffectIndex !== null) {
+      const results = nativeDamageResults.get(targetPlan.ownerEffectIndex) ?? [];
+      results.push(result);
+      nativeDamageResults.set(targetPlan.ownerEffectIndex, results);
+      return;
+    }
+
+    if (targetPlan.fusionOwns) {
+      fusionDamageResults.push(result);
+    }
+  }
+
+  private scheduleDelayedAoe(
+    attackId: number,
+    snapshot: AttackSnapshot,
+    delayed: NonNullable<PlannedAttack["delayed"]>,
+    primary: MonsterEntity,
+  ): void {
+    const anchor = pointAtDistance(primary.route, primary.distanceUnits);
+    const effectInstanceId = this.newEffectInstanceId(
+      attackId,
+      snapshot.sourceSlotIndex,
+      "delayed_aoe",
+    );
+    this.pendingDelayedAoes.push({
+      dueStep: this.elapsedSteps + delayed.delaySteps,
+      createdSequence: this.takeCreatedSequence(),
+      attackId,
+      effectIndex: delayed.effectIndex,
+      effectInstanceId,
+      anchor: { ...anchor },
+      radiusUnits: delayed.radiusUnits,
+      snapshot,
+    });
+    this.emitEffect({
+      simulationStep: this.elapsedSteps,
+      attackId,
+      effectInstanceId,
+      sourceSlotIndex: snapshot.sourceSlotIndex,
+      sourceRuneId: snapshot.sourceRuneId,
+      effectKind: "delayed_aoe",
+      stage: "scheduled",
+      targetEntityIds: [primary.entityId],
+      anchor: { ...anchor },
+      results: [],
+    });
+  }
+
+  private resolveDueEffects(): void {
+    const due: Array<
+      | {
+          dueStep: number;
+          createdSequence: number;
+          kind: "delayed";
+          delayed: PendingDelayedAoe;
+        }
+      | {
+          dueStep: number;
+          createdSequence: number;
+          kind: "poison";
+          poison: PoisonState;
+        }
+    > = [];
+
+    for (const delayed of this.pendingDelayedAoes) {
+      if (delayed.dueStep <= this.elapsedSteps) {
+        due.push({
+          dueStep: delayed.dueStep,
+          createdSequence: delayed.createdSequence,
+          kind: "delayed",
+          delayed,
+        });
+      }
+    }
+    for (const poison of this.poisonStates.values()) {
+      if (
+        poison.nextTickStep <= this.elapsedSteps &&
+        poison.nextTickStep <= poison.endStepInclusive
+      ) {
+        due.push({
+          dueStep: poison.nextTickStep,
+          createdSequence: poison.createdSequence,
+          kind: "poison",
+          poison,
+        });
+      }
+    }
+
+    due.sort(
+      (left, right) =>
+        left.dueStep - right.dueStep ||
+        left.createdSequence - right.createdSequence,
+    );
+
+    for (const work of due) {
+      if (work.kind === "delayed") {
+        const pendingIndex = this.pendingDelayedAoes.indexOf(work.delayed);
+        if (pendingIndex < 0) {
+          continue;
+        }
+        this.pendingDelayedAoes.splice(pendingIndex, 1);
+        this.resolveDelayedAoe(work.delayed);
+        continue;
+      }
+
+      if (this.poisonStates.get(work.poison.key) !== work.poison) {
+        continue;
+      }
+      this.resolvePoisonTick(work.poison);
+    }
+  }
+
+  private resolveDelayedAoe(delayed: PendingDelayedAoe): void {
+    if (this.effectPlanner === null) {
+      return;
+    }
+
+    const candidates = this.effectCandidates();
+    const targetEntityIds = this.effectPlanner.planDelayedImpact({
+      anchor: delayed.anchor,
+      radiusUnits: delayed.radiusUnits,
+      candidates,
+    });
+    const primary = candidates.find(
+      (candidate) => candidate.entityId === targetEntityIds[0],
+    );
+
+    if (primary === undefined) {
+      this.emitEffect({
+        simulationStep: this.elapsedSteps,
+        attackId: delayed.attackId,
+        effectInstanceId: delayed.effectInstanceId,
+        sourceSlotIndex: delayed.snapshot.sourceSlotIndex,
+        sourceRuneId: delayed.snapshot.sourceRuneId,
+        effectKind: "delayed_aoe",
+        stage: "applied",
+        targetEntityIds: [],
+        anchor: { ...delayed.anchor },
+        results: [],
+      });
+      return;
+    }
+
+    const inRangeCandidates = candidates.filter(
+      (candidate) =>
+        distance(delayed.snapshot.towerPosition, candidate.position) <=
+        delayed.snapshot.effectiveRangeUnits,
+    );
+    const plan = this.effectPlanner.planAttack({
+      effects: delayed.snapshot.effects,
+      fusionRecipe: delayed.snapshot.fusionRecipe,
+      primary,
+      fusionAnchor: delayed.anchor,
+      candidates,
+      inRangeCandidates,
+      presetNativeTargetEntityIds: targetEntityIds,
+      delayedImpact: true,
+    });
+    this.resolveAttackImpact({
+      attackId: delayed.attackId,
+      snapshot: delayed.snapshot,
+      plan,
+      anchor: delayed.anchor,
+      delayedEffectInstanceId: delayed.effectInstanceId,
+    });
+  }
+
+  private upsertPoisonState({
+    attackId,
+    snapshot,
+    monster,
+    definition,
+    directResults,
+  }: {
+    attackId: number;
+    snapshot: AttackSnapshot;
+    monster: MonsterEntity;
+    definition: NonNullable<PlannedFusionEffect["poison"]>;
+    directResults: DamageApplication[];
+  }): void {
+    const origin = `fusion:${snapshot.fusionRecipe?.id ?? "poison"}`;
+    const key = statusKey(
+      monster.entityId,
+      snapshot.sourceSlotIndex,
+      origin,
+      "poison",
+    );
+    const existing = this.poisonStates.get(key);
+
+    if (existing !== undefined) {
+      existing.attackId = attackId;
+      existing.snapshot = snapshot;
+      existing.damageRatio = definition.damagePerSecondSkillAttackRatio;
+      existing.endStepInclusive = this.elapsedSteps + definition.durationSteps;
+      existing.tickIntervalSteps = definition.tickIntervalSteps;
+      return;
+    }
+
+    const effectInstanceId = this.newEffectInstanceId(
+      attackId,
+      snapshot.sourceSlotIndex,
+      "fusion:poison",
+    );
+    const state: PoisonState = {
+      key,
+      targetEntityId: monster.entityId,
+      sourceSlotIndex: snapshot.sourceSlotIndex,
+      sourceRuneId: snapshot.sourceRuneId,
+      origin,
+      attackId,
+      effectInstanceId,
+      snapshot,
+      damageRatio: definition.damagePerSecondSkillAttackRatio,
+      nextTickStep: this.elapsedSteps + definition.tickIntervalSteps,
+      endStepInclusive: this.elapsedSteps + definition.durationSteps,
+      tickIntervalSteps: definition.tickIntervalSteps,
+      createdSequence: this.takeCreatedSequence(),
+    };
+    this.poisonStates.set(key, state);
+    this.emitEffect({
+      simulationStep: this.elapsedSteps,
+      attackId,
+      effectInstanceId,
+      sourceSlotIndex: snapshot.sourceSlotIndex,
+      sourceRuneId: snapshot.sourceRuneId,
+      effectKind: "fusion:poison",
+      stage: "scheduled",
+      targetEntityIds: [monster.entityId],
+      anchor: pointAtDistance(monster.route, monster.distanceUnits),
+      results: directResults,
+    });
+  }
+
+  private emitCancelledPoisonMount({
+    attackId,
+    snapshot,
+    targetEntityId,
+    directResults,
+  }: {
+    attackId: number;
+    snapshot: AttackSnapshot;
+    targetEntityId: number;
+    directResults: DamageApplication[];
+  }): void {
+    const monster = this.monsters.find(
+      (candidate) => candidate.entityId === targetEntityId,
+    );
+    const anchor =
+      monster === undefined
+        ? null
+        : pointAtDistance(monster.route, monster.distanceUnits);
+    const effectInstanceId = this.newEffectInstanceId(
+      attackId,
+      snapshot.sourceSlotIndex,
+      "fusion:poison",
+    );
+    const payload = {
+      simulationStep: this.elapsedSteps,
+      attackId,
+      effectInstanceId,
+      sourceSlotIndex: snapshot.sourceSlotIndex,
+      sourceRuneId: snapshot.sourceRuneId,
+      effectKind: "fusion:poison" as const,
+      targetEntityIds: [targetEntityId],
+      anchor,
+    };
+    this.emitEffect({
+      ...payload,
+      stage: "scheduled",
+      results: directResults,
+    });
+    this.emitEffect({
+      ...payload,
+      stage: "cancelled",
+      results: [],
+    });
+  }
+
+  private resolvePoisonTick(state: PoisonState): void {
+    const monster = this.findAliveEntity(state.targetEntityId);
+    if (monster === undefined) {
+      this.poisonStates.delete(state.key);
+      this.emitPoisonTerminal(state, "cancelled");
+      return;
+    }
+
+    const anchor = pointAtDistance(monster.route, monster.distanceUnits);
+    const damage = this.damageFor(state.snapshot, monster, state.damageRatio, 1);
+    const result = this.applyDamage(monster, damage, 1);
+    this.emitEffect({
+      simulationStep: this.elapsedSteps,
+      attackId: state.attackId,
+      effectInstanceId: state.effectInstanceId,
+      sourceSlotIndex: state.sourceSlotIndex,
+      sourceRuneId: state.sourceRuneId,
+      effectKind: "fusion:poison",
+      stage: "applied",
+      targetEntityIds: [state.targetEntityId],
+      anchor,
+      results: [result],
+    });
+    state.nextTickStep += state.tickIntervalSteps;
+
+    if (!monster.alive) {
+      this.poisonStates.delete(state.key);
+      this.emitPoisonTerminal(state, "cancelled");
+      return;
+    }
+
+    if (this.elapsedSteps >= state.endStepInclusive) {
+      this.poisonStates.delete(state.key);
+      this.emitPoisonTerminal(state, "expired");
+    }
+  }
+
+  private expirePoisonStates(): void {
+    for (const state of [...this.poisonStates.values()]) {
+      if (this.elapsedSteps > state.endStepInclusive) {
+        this.poisonStates.delete(state.key);
+        this.emitPoisonTerminal(state, "expired");
+      }
+    }
+  }
+
+  private emitPoisonTerminal(
+    state: PoisonState,
+    stage: "expired" | "cancelled",
+  ): void {
+    const monster = this.monsters.find(
+      (candidate) => candidate.entityId === state.targetEntityId,
+    );
+    this.emitEffect({
+      simulationStep: this.elapsedSteps,
+      attackId: state.attackId,
+      effectInstanceId: state.effectInstanceId,
+      sourceSlotIndex: state.sourceSlotIndex,
+      sourceRuneId: state.sourceRuneId,
+      effectKind: "fusion:poison",
+      stage,
+      targetEntityIds: [state.targetEntityId],
+      anchor:
+        monster === undefined
+          ? null
+          : pointAtDistance(monster.route, monster.distanceUnits),
+      results: [],
+    });
+  }
+
+  private upsertSlowStates({
+    attackId,
+    snapshot,
+    origin,
+    effectKind,
+    targetEntityIds,
+    slowPct,
+    durationSteps,
+  }: {
+    attackId: number;
+    snapshot: AttackSnapshot;
+    origin: string;
+    effectKind: "slow" | "fusion:ice";
+    targetEntityIds: readonly number[];
+    slowPct: number;
+    durationSteps: number;
+  }): {
+    effectInstanceId: string | null;
+    targetEntityIds: number[];
+    anchor: Vec2 | null;
+    results: CombatEffectResult[];
+  } {
+    const targets = uniqueNumbers(targetEntityIds)
+      .map((entityId) => this.findAliveEntity(entityId))
+      .filter((monster): monster is MonsterEntity => monster !== undefined);
+    const existingGroup = [...this.slowStates.values()].find(
+      (state) =>
+        state.sourceSlotIndex === snapshot.sourceSlotIndex &&
+        state.origin === origin &&
+        state.effectKind === effectKind,
+    );
+    const effectInstanceId =
+      existingGroup?.effectInstanceId ??
+      (targets.length === 0
+        ? null
+        : this.newEffectInstanceId(
+            attackId,
+            snapshot.sourceSlotIndex,
+            effectKind,
+          ));
+
+    if (effectInstanceId === null) {
+      return {
+        effectInstanceId: null,
+        targetEntityIds: [],
+        anchor: null,
+        results: [],
+      };
+    }
+
+    for (const monster of targets) {
+      const key = statusKey(
+        monster.entityId,
+        snapshot.sourceSlotIndex,
+        origin,
+        effectKind,
+      );
+      const existing = this.slowStates.get(key);
+      if (existing === undefined) {
+        this.slowStates.set(key, {
+          key,
+          targetEntityId: monster.entityId,
+          sourceSlotIndex: snapshot.sourceSlotIndex,
+          sourceRuneId: snapshot.sourceRuneId,
+          origin,
+          effectKind,
+          slowPct,
+          startStep: this.elapsedSteps + 1,
+          endStepInclusive: this.elapsedSteps + durationSteps,
+          outsideSinceStep: null,
+          attackId,
+          effectInstanceId,
+        });
+      } else {
+        existing.slowPct = slowPct;
+        existing.startStep = this.elapsedSteps + 1;
+        existing.endStepInclusive = this.elapsedSteps + durationSteps;
+        existing.outsideSinceStep = null;
+        existing.attackId = attackId;
+      }
+    }
+
+    return {
+      effectInstanceId,
+      targetEntityIds: targets.map((monster) => monster.entityId),
+      anchor:
+        targets[0] === undefined
+          ? null
+          : pointAtDistance(targets[0].route, targets[0].distanceUnits),
+      results: targets.map((monster) => ({
+        targetEntityId: monster.entityId,
+        slowPct,
+      })),
+    };
+  }
+
+  private expireTimedSlowStates(): void {
+    const expired: SlowState[] = [];
+
+    for (const state of this.slowStates.values()) {
+      if (
+        state.endStepInclusive !== null &&
+        this.elapsedSteps > state.endStepInclusive
+      ) {
+        this.slowStates.delete(state.key);
+        expired.push(state);
+      }
+    }
+
+    this.emitSlowTerminals(expired, "expired");
+  }
+
+  private refreshAuraStates(): void {
+    if (this.effectPlanner === null) {
+      return;
+    }
+
+    for (const tower of this.towers) {
+      for (const [effectIndex, effect] of tower.rune.effects.entries()) {
+        if (effect.kind !== "aura") {
+          continue;
+        }
+
+        const origin = `native:${effectIndex}`;
+        const existingStates = [...this.slowStates.values()].filter(
+          (state) =>
+            state.sourceSlotIndex === tower.slotIndex &&
+            state.origin === origin &&
+            state.effectKind === "aura",
+        );
+        const inside = this.monsters
+          .filter(isAlive)
+          .filter(
+            (monster) =>
+              distance(
+                tower.slot.position,
+                pointAtDistance(monster.route, monster.distanceUnits),
+              ) <= tower.effectiveRangeUnits,
+          );
+        const insideIds = new Set(inside.map((monster) => monster.entityId));
+        const expired: SlowState[] = [];
+
+        for (const state of existingStates) {
+          if (insideIds.has(state.targetEntityId)) {
+            state.outsideSinceStep = null;
+            continue;
+          }
+          if (state.outsideSinceStep === null) {
+            state.outsideSinceStep = this.elapsedSteps;
+            continue;
+          }
+          this.slowStates.delete(state.key);
+          expired.push(state);
+        }
+        this.emitSlowTerminals(expired, "expired");
+
+        const newTargets = inside.filter(
+          (monster) =>
+            !this.slowStates.has(
+              statusKey(
+                monster.entityId,
+                tower.slotIndex,
+                origin,
+                "aura",
+              ),
+            ),
+        );
+        if (newTargets.length === 0) {
+          continue;
+        }
+
+        const attackId = this.takeAttackId();
+        const existingGroup = [...this.slowStates.values()].find(
+          (state) =>
+            state.sourceSlotIndex === tower.slotIndex &&
+            state.origin === origin &&
+            state.effectKind === "aura",
+        );
+        const effectInstanceId =
+          existingGroup?.effectInstanceId ??
+          this.newEffectInstanceId(attackId, tower.slotIndex, "aura");
+        for (const monster of newTargets) {
+          const key = statusKey(
+            monster.entityId,
+            tower.slotIndex,
+            origin,
+            "aura",
+          );
+          this.slowStates.set(key, {
+            key,
+            targetEntityId: monster.entityId,
+            sourceSlotIndex: tower.slotIndex,
+            sourceRuneId: tower.rune.id,
+            origin,
+            effectKind: "aura",
+            slowPct: effect.slowPct,
+            startStep: this.elapsedSteps,
+            endStepInclusive: null,
+            outsideSinceStep: null,
+            attackId,
+            effectInstanceId,
+          });
+        }
+        this.emitEffect({
+          simulationStep: this.elapsedSteps,
+          attackId,
+          effectInstanceId,
+          sourceSlotIndex: tower.slotIndex,
+          sourceRuneId: tower.rune.id,
+          effectKind: "aura",
+          stage: "applied",
+          targetEntityIds: newTargets.map((monster) => monster.entityId),
+          anchor: pointAtDistance(newTargets[0].route, newTargets[0].distanceUnits),
+          results: newTargets.map((monster) => ({
+            targetEntityId: monster.entityId,
+            slowPct: effect.slowPct,
+          })),
+        });
+      }
+    }
+  }
+
+  private strongestSlowPct(targetEntityId: number): number {
+    let strongest = 0;
+
+    for (const state of this.slowStates.values()) {
+      if (
+        state.targetEntityId === targetEntityId &&
+        this.elapsedSteps >= state.startStep &&
+        (state.endStepInclusive === null ||
+          this.elapsedSteps <= state.endStepInclusive)
+      ) {
+        strongest = Math.max(strongest, state.slowPct);
+      }
+    }
+
+    return strongest;
+  }
+
+  private effectiveCoreDef(): number {
+    if (this.effectPlanner === null) {
+      return this.coreDef;
+    }
+
+    let highestBonusPct = 0;
+    for (const tower of this.towers) {
+      for (const effect of tower.rune.effects) {
+        if (effect.kind === "aura") {
+          highestBonusPct = Math.max(highestBonusPct, effect.coreDefBonusPct);
+        }
+      }
+    }
+
+    return this.coreDef * (1 + highestBonusPct / percentScale);
+  }
+
+  private resolveCoreHealing(): void {
+    if (this.effectPlanner === null) {
+      return;
+    }
+
+    const towers = [...this.towers].sort(
+      (left, right) => left.slotIndex - right.slotIndex,
+    );
+    for (const tower of towers) {
+      for (const effect of tower.rune.effects) {
+        if (effect.kind !== "core_heal") {
+          continue;
+        }
+
+        const intervalSteps = this.effectPlanner.steps(effect.intervalSeconds);
+        if (this.elapsedSteps % intervalSteps !== 0) {
+          continue;
+        }
+
+        const attackId = this.takeAttackId();
+        const heal = Math.min(
+          (this.coreMaxHpValue * effect.pctMaxHp) / percentScale,
+          this.coreMaxHpValue - this.coreHpValue,
+        );
+        this.coreHpValue += heal;
+        this.emitEffect({
+          simulationStep: this.elapsedSteps,
+          attackId,
+          effectInstanceId: this.newEffectInstanceId(
+            attackId,
+            tower.slotIndex,
+            "core_heal",
+          ),
+          sourceSlotIndex: tower.slotIndex,
+          sourceRuneId: tower.rune.id,
+          effectKind: "core_heal",
+          stage: "applied",
+          targetEntityIds: [],
+          anchor: this.coreAnchor(),
+          results: [{ heal }],
+        });
+      }
+    }
+  }
+
+  private cleanupInactiveTargetStates(): void {
+    const inactiveIds = new Set(
+      this.monsters
+        .filter((monster) => !monster.alive)
+        .map((monster) => monster.entityId),
+    );
+    const slowStates: SlowState[] = [];
+
+    for (const state of this.slowStates.values()) {
+      if (inactiveIds.has(state.targetEntityId)) {
+        this.slowStates.delete(state.key);
+        slowStates.push(state);
+      }
+    }
+    this.emitSlowTerminals(slowStates, "cancelled");
+
+    for (const state of [...this.poisonStates.values()]) {
+      if (inactiveIds.has(state.targetEntityId)) {
+        this.poisonStates.delete(state.key);
+        this.emitPoisonTerminal(state, "cancelled");
+      }
+    }
+  }
+
+  private cancelTargetStatuses(monster: MonsterEntity): void {
+    const slowStates: SlowState[] = [];
+    for (const state of this.slowStates.values()) {
+      if (state.targetEntityId === monster.entityId) {
+        this.slowStates.delete(state.key);
+        slowStates.push(state);
+      }
+    }
+    this.emitSlowTerminals(slowStates, "cancelled");
+
+    for (const state of [...this.poisonStates.values()]) {
+      if (state.targetEntityId === monster.entityId) {
+        this.poisonStates.delete(state.key);
+        this.emitPoisonTerminal(state, "cancelled");
+      }
+    }
+  }
+
+  private cancelAllEffects(): void {
+    const delayed = [...this.pendingDelayedAoes].sort(
+      (left, right) =>
+        left.dueStep - right.dueStep ||
+        left.createdSequence - right.createdSequence,
+    );
+    this.pendingDelayedAoes.length = 0;
+    for (const pending of delayed) {
+      this.emitEffect({
+        simulationStep: this.elapsedSteps,
+        attackId: pending.attackId,
+        effectInstanceId: pending.effectInstanceId,
+        sourceSlotIndex: pending.snapshot.sourceSlotIndex,
+        sourceRuneId: pending.snapshot.sourceRuneId,
+        effectKind: "delayed_aoe",
+        stage: "cancelled",
+        targetEntityIds: [],
+        anchor: { ...pending.anchor },
+        results: [],
+      });
+    }
+
+    const slowStates = [...this.slowStates.values()];
+    this.slowStates.clear();
+    this.emitSlowTerminals(slowStates, "cancelled");
+
+    const poisonStates = [...this.poisonStates.values()];
+    this.poisonStates.clear();
+    for (const state of poisonStates) {
+      this.emitPoisonTerminal(state, "cancelled");
+    }
+  }
+
+  private emitSlowTerminals(
+    states: readonly SlowState[],
+    stage: "expired" | "cancelled",
+  ): void {
+    const groups = new Map<string, SlowState[]>();
+
+    for (const state of states) {
+      const groupKey = `${state.effectInstanceId}|${state.attackId}`;
+      const group = groups.get(groupKey) ?? [];
+      group.push(state);
+      groups.set(groupKey, group);
+    }
+
+    for (const group of groups.values()) {
+      const first = group[0];
+      const anchorMonster = this.monsters.find(
+        (monster) => monster.entityId === first.targetEntityId,
+      );
+      this.emitEffect({
+        simulationStep: this.elapsedSteps,
+        attackId: first.attackId,
+        effectInstanceId: first.effectInstanceId,
+        sourceSlotIndex: first.sourceSlotIndex,
+        sourceRuneId: first.sourceRuneId,
+        effectKind: first.effectKind,
+        stage,
+        targetEntityIds: group.map((state) => state.targetEntityId),
+        anchor:
+          anchorMonster === undefined
+            ? null
+            : pointAtDistance(anchorMonster.route, anchorMonster.distanceUnits),
+        results: [],
+      });
+    }
+  }
+
+  private findAliveEntity(entityId: number): MonsterEntity | undefined {
+    return this.monsters.find(
+      (monster) => monster.entityId === entityId && monster.alive,
+    );
+  }
+
+  private coreAnchor(): Vec2 | null {
+    const route = this.routeGeometries[0];
+    return route === undefined ? null : { ...route.points[route.points.length - 1] };
+  }
+
+  private takeAttackId(): number {
+    const attackId = this.nextAttackId;
+    this.nextAttackId += 1;
+    return attackId;
+  }
+
+  private takeCreatedSequence(): number {
+    const sequence = this.nextCreatedSequence;
+    this.nextCreatedSequence += 1;
+    return sequence;
+  }
+
+  private newEffectInstanceId(
+    attackId: number,
+    sourceSlotIndex: number,
+    effectKind: CombatEffectKind,
+  ): string {
+    const sequence = this.nextEffectSequence;
+    this.nextEffectSequence += 1;
+    return `combat-${attackId}-${sourceSlotIndex}-${sequence}-${effectKind}`;
+  }
+
+  private emitEffect(payload: CombatEffectPayload): void {
+    this.bus.emit("combat.effect", payload);
   }
 
   private killMonster(monster: MonsterEntity): void {
@@ -641,6 +2126,46 @@ export class CombatSimulation {
 
     return tower;
   }
+}
+
+function isEffectPlanner(value: unknown): value is EffectPlanner {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    "steps" in value &&
+    typeof value.steps === "function" &&
+    "planAttack" in value &&
+    typeof value.planAttack === "function" &&
+    "planDelayedImpact" in value &&
+    typeof value.planDelayedImpact === "function"
+  );
+}
+
+function cloneFusionRecipe(recipe: FusionRecipe): FusionRecipe {
+  return {
+    ...recipe,
+    baseElements: [recipe.baseElements[0], recipe.baseElements[1]],
+    cost: {
+      lingjiPoints: recipe.cost.lingjiPoints,
+      essences: { ...recipe.cost.essences },
+    },
+    effect: { ...recipe.effect },
+    advantage: { ...recipe.advantage },
+    disadvantage: { ...recipe.disadvantage },
+  };
+}
+
+function statusKey(
+  targetEntityId: number,
+  sourceSlotIndex: number,
+  origin: string,
+  effectKey: string,
+): string {
+  return `${targetEntityId}|${sourceSlotIndex}|${origin}|${effectKey}`;
+}
+
+function uniqueNumbers(values: readonly number[]): number[] {
+  return [...new Set(values)];
 }
 
 function fusionKezhiMultiplier(recipe: FusionRecipe, monsterElement: string): number {
@@ -777,3 +2302,5 @@ function distance(a: Vec2, b: Vec2): number {
 function clamp(min: number, max: number, value: number): number {
   return Math.max(min, Math.min(max, value));
 }
+
+const percentScale = 100; // iso-ok: percentage unit conversion.

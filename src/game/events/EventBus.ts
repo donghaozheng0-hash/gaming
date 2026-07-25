@@ -1,6 +1,43 @@
 import type { ElementId, FusedElementId } from "../../config/schema/common";
 import type { DrawTier } from "../battle/draw/scoring";
 
+export type CombatEffectKind =
+  | "bonus_vs_tag"
+  | "aoe"
+  | "slow"
+  | "core_heal"
+  | "pierce"
+  | "shield_damage_multiplier"
+  | "multihit"
+  | "aura"
+  | "delayed_aoe"
+  | "fusion:thunder"
+  | "fusion:ice"
+  | "fusion:poison";
+
+export type CombatEffectStage = "scheduled" | "applied" | "expired" | "cancelled";
+
+export interface CombatEffectResult {
+  targetEntityId?: number;
+  shieldDamage?: number;
+  hpDamage?: number;
+  slowPct?: number;
+  heal?: number;
+}
+
+export interface CombatEffectPayload {
+  simulationStep: number;
+  attackId: number;
+  effectInstanceId: string;
+  sourceSlotIndex: number;
+  sourceRuneId: string;
+  effectKind: CombatEffectKind;
+  stage: CombatEffectStage;
+  targetEntityIds: number[];
+  anchor: { x: number; y: number } | null;
+  results: CombatEffectResult[];
+}
+
 export interface BattleEventMap {
   "battle.prepStarted": { levelId: string };
   "wave.started": { index: number };
@@ -16,6 +53,7 @@ export interface BattleEventMap {
   "rune.upgraded": { slotIndex: number; level: number };
   "rune.fused": { slotIndex: number; recipeId: FusedElementId };
   "draw.scored": { slotIndex: number; score: number; tier: DrawTier };
+  "combat.effect": CombatEffectPayload;
   "battle.settled": {
     victory: boolean;
     wavesCleared: number;

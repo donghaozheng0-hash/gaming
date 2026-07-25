@@ -44,6 +44,15 @@ export interface VisualSceneConfig {
     coreHpBarHeightCanvasUnits: number;
     coreHpBarLiftCanvasUnits: number;
     coreHpBarThicknessCanvasUnits: number;
+    effects: {
+      strokeWidthCanvasUnits: number;
+      ringWidthCanvasUnits: number;
+      liftCanvasUnits: number;
+      burstLifetimeSeconds: number;
+      statusPulseSeconds: number;
+      opacity: number;
+      segments: number;
+    };
   };
 }
 
@@ -192,6 +201,7 @@ function validateCombatSceneConfig(value: unknown): VisualSceneConfig["combat"] 
     "coreHpBarHeightCanvasUnits",
     "coreHpBarLiftCanvasUnits",
     "coreHpBarThicknessCanvasUnits",
+    "effects",
   ]);
 
   return {
@@ -239,6 +249,63 @@ function validateCombatSceneConfig(value: unknown): VisualSceneConfig["combat"] 
       obj.coreHpBarThicknessCanvasUnits,
       "visual.scene.combat.coreHpBarThicknessCanvasUnits",
     ),
+    effects: validateCombatEffectsConfig(
+      requireField(obj, "effects", "visual.scene.combat"),
+    ),
+  };
+}
+
+function validateCombatEffectsConfig(
+  value: unknown,
+): VisualSceneConfig["combat"]["effects"] {
+  const obj = assertPlainObject(value, "visual.scene.combat.effects");
+  assertExactKeys(obj, "visual.scene.combat.effects", [
+    "strokeWidthCanvasUnits",
+    "ringWidthCanvasUnits",
+    "liftCanvasUnits",
+    "burstLifetimeSeconds",
+    "statusPulseSeconds",
+    "opacity",
+    "segments",
+  ]);
+  const opacity = assertUnitNumber(
+    obj.opacity,
+    "visual.scene.combat.effects.opacity",
+  );
+  if (opacity <= 0) {
+    fail("visual.scene.combat.effects.opacity", "expected number in (0,1]");
+  }
+  const segments = assertPositiveNumber(
+    obj.segments,
+    "visual.scene.combat.effects.segments",
+  );
+  if (!Number.isInteger(segments)) {
+    fail("visual.scene.combat.effects.segments", "expected positive integer");
+  }
+
+  return {
+    strokeWidthCanvasUnits: assertPositiveNumber(
+      obj.strokeWidthCanvasUnits,
+      "visual.scene.combat.effects.strokeWidthCanvasUnits",
+    ),
+    ringWidthCanvasUnits: assertPositiveNumber(
+      obj.ringWidthCanvasUnits,
+      "visual.scene.combat.effects.ringWidthCanvasUnits",
+    ),
+    liftCanvasUnits: assertPositiveNumber(
+      obj.liftCanvasUnits,
+      "visual.scene.combat.effects.liftCanvasUnits",
+    ),
+    burstLifetimeSeconds: assertPositiveNumber(
+      obj.burstLifetimeSeconds,
+      "visual.scene.combat.effects.burstLifetimeSeconds",
+    ),
+    statusPulseSeconds: assertPositiveNumber(
+      obj.statusPulseSeconds,
+      "visual.scene.combat.effects.statusPulseSeconds",
+    ),
+    opacity,
+    segments,
   };
 }
 
