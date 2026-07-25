@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "taskId": "T7B-EFFECTS-01",
+  "title": "T7b 符特效战斗引擎",
+  "sourceCommit": "c11156315f2e5078a3e69d0f0d86226c8f6f6f79",
+  "definitionOfDone": [
+    "九类 runes.effects 由真实 CombatSimulation.step 消费",
+    "雷/冰/毒融合效果进入真实战斗且不改变 T7 首目标融合锚点",
+    "原符与融合非递归合并，普通直接目标去重，multihit 为唯一重复直接命中机制",
+    "同 seed 的逐步快照与 combat.effect 轨迹逐字一致",
+    "combat.effect 与真实状态差分及 Babylon metadata 可绑定",
+    "不画符、不使用灵机的真实对局仍能自然 SETTLE",
+    "债 #4/#6 形成真实回放测量结论，不在本批调数",
+    "全部证据绑定 source/S/I/tree hash"
+  ],
+  "requiredEffectCases": [
+    "bonus_vs_tag",
+    "aoe",
+    "slow",
+    "core_heal",
+    "pierce",
+    "shield_damage_multiplier",
+    "multihit",
+    "aura",
+    "delayed_aoe",
+    "fusion:thunder",
+    "fusion:ice",
+    "fusion:poison"
+  ],
+  "testPolicy": {
+    "expectedT7bTestCount": 20,
+    "failures": 0,
+    "skipped": 0,
+    "todo": 0,
+    "only": 0,
+    "conditionalSkipForbidden": true
+  },
+  "browserEvidence": {
+    "generatedBy": "supervisor",
+    "fixedSeed": 1,
+    "requiredViewports": [
+      {"width": 1280, "height": 720, "deviceScaleFactor": 1},
+      {"width": 390, "height": 844, "deviceScaleFactor": 1}
+    ],
+    "representativeCases": [
+      "fusion:thunder",
+      "fusion:ice",
+      "fusion:poison",
+      "delayed_aoe"
+    ],
+    "requiresWebGL2": true,
+    "requiresCleanConsole": true,
+    "requiresEffectNodeCleanup": true,
+    "requiresHeadBinding": true
+  },
+  "forbidden": [
+    "任何监督或 allowlist 外文件变化",
+    "修改玩法配置、公式、旧 T7 尺子或 B3/B4",
+    "只发事件不改变状态，或只做动画不接真实战斗",
+    "Math.random/Date.now/performance.now 参与模拟",
+    "as any/@ts-ignore",
+    "新增依赖",
+    "skip/skipIf/todo/only",
+    "调数或修改 src/debug",
+    "推送、PR、合并"
+  ]
+}
