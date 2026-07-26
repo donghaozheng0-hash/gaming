@@ -19,10 +19,14 @@ interface CombatEffectsDeps {
   bus: EventBus;
 }
 
-interface LiveEffect {
+interface LiveEffectGroup {
   meshes: Mesh[];
   materials: StandardMaterial[];
   remainingSeconds: number;
+}
+
+interface LiveEffect {
+  groups: Map<number, LiveEffectGroup>;
 }
 
 export function addCombatEffects(
@@ -44,26 +48,68 @@ export function addCombatEffects(
       return;
     }
 
+    const frameSimulationSteps = new Map<string, number>();
+    const terminalEffectIds = new Set<string>();
+
     while (pending.length > 0) {
       const event = pending.shift();
       if (event === undefined) {
         break;
       }
       if (event.stage === "expired" || event.stage === "cancelled") {
+        terminalEffectIds.add(event.effectInstanceId);
         disposeEffect(live, event.effectInstanceId);
-      } else {
+        continue;
+      }
+      if (terminalEffectIds.has(event.effectInstanceId)) {
+        continue;
+      }
+
+      const frameSimulationStep = frameSimulationSteps.get(
+        event.effectInstanceId,
+      );
+      if (
+        frameSimulationStep === undefined ||
+        frameSimulationStep !== event.simulationStep
+      ) {
         disposeEffect(live, event.effectInstanceId);
         live.set(
           event.effectInstanceId,
-          createEffect(scene, deps.config, event),
+          createLiveEffect(scene, deps.config, event),
         );
+        frameSimulationSteps.set(
+          event.effectInstanceId,
+          event.simulationStep,
+        );
+        continue;
       }
+
+      const effect = live.get(event.effectInstanceId);
+      if (effect === undefined) {
+        live.set(
+          event.effectInstanceId,
+          createLiveEffect(scene, deps.config, event),
+        );
+        continue;
+      }
+      replaceEffectGroup(
+        effect,
+        event.attackId,
+        createEffectGroup(scene, deps.config, event),
+      );
     }
 
     const deltaSeconds = scene.getEngine().getDeltaTime() / millisecondsPerSecond;
     for (const [effectInstanceId, effect] of live) {
-      effect.remainingSeconds -= deltaSeconds;
-      if (effect.remainingSeconds <= 0) {
+      let remainingSeconds = 0;
+      for (const group of effect.groups.values()) {
+        group.remainingSeconds -= deltaSeconds;
+        remainingSeconds = Math.max(
+          remainingSeconds,
+          group.remainingSeconds,
+        );
+      }
+      if (remainingSeconds <= 0) {
         disposeEffect(live, effectInstanceId);
       }
     }
@@ -90,11 +136,23 @@ export function addCombatEffects(
   return { dispose };
 }
 
-function createEffect(
+function createLiveEffect(
   scene: Scene,
   config: GameConfig,
   event: CombatEffectEvent,
 ): LiveEffect {
+  return {
+    groups: new Map([
+      [event.attackId, createEffectGroup(scene, config, event)],
+    ]),
+  };
+}
+
+function createEffectGroup(
+  scene: Scene,
+  config: GameConfig,
+  event: CombatEffectEvent,
+): LiveEffectGroup {
   const color = effectColor(config, event);
   const material = new StandardMaterial(
     `combat-effect-material-${event.effectInstanceId}`,
@@ -347,10 +405,28 @@ function disposeEffect(
     return;
   }
   live.delete(effectInstanceId);
-  for (const mesh of effect.meshes) {
+  for (const group of effect.groups.values()) {
+    disposeEffectGroup(group);
+  }
+}
+
+function replaceEffectGroup(
+  effect: LiveEffect,
+  attackId: number,
+  group: LiveEffectGroup,
+): void {
+  const previous = effect.groups.get(attackId);
+  if (previous !== undefined) {
+    disposeEffectGroup(previous);
+  }
+  effect.groups.set(attackId, group);
+}
+
+function disposeEffectGroup(group: LiveEffectGroup): void {
+  for (const mesh of group.meshes) {
     mesh.dispose();
   }
-  for (const material of effect.materials) {
+  for (const material of group.materials) {
     material.dispose();
   }
 }

@@ -223,6 +223,7 @@ interface SlowState {
   endStepInclusive: number | null;
   outsideSinceStep: number | null;
   attackId: number;
+  lifecycleAttackId: number;
   effectInstanceId: string;
 }
 
@@ -232,7 +233,9 @@ interface PoisonState {
   sourceSlotIndex: number;
   sourceRuneId: string;
   origin: string;
+  effectKind: "fusion:poison";
   attackId: number;
+  lifecycleAttackId: number;
   effectInstanceId: string;
   snapshot: AttackSnapshot;
   damageRatio: number;
@@ -254,6 +257,18 @@ interface PoisonTickAggregate {
   anchor: Vec2 | null;
   terminalStates: PoisonState[];
   cancelled: boolean;
+}
+
+type StatusLifecycleState = SlowState | PoisonState;
+
+interface StatusTerminalAccumulator {
+  attackId: number;
+  effectInstanceId: string;
+  sourceSlotIndex: number;
+  sourceRuneId: string;
+  effectKind: StatusLifecycleState["effectKind"];
+  targetEntityIds: Set<number>;
+  stage: "expired" | "cancelled";
 }
 
 interface PendingDelayedAoe {
@@ -294,6 +309,8 @@ export class CombatSimulation {
   private readonly drawRuneReadySteps = new Map<number, number>();
   private readonly slowStates = new Map<string, SlowState>();
   private readonly poisonStates = new Map<string, PoisonState>();
+  private readonly statusTerminalAccumulators =
+    new Map<string, StatusTerminalAccumulator>();
   private readonly pendingDelayedAoes: PendingDelayedAoe[] = [];
 
   private nextEntityId = 1;
@@ -1039,6 +1056,7 @@ export class CombatSimulation {
       if (plan.fusionEffect.poison === undefined) {
         throw new Error("effect plan missing fusion poison fields");
       }
+      const poisonDefinition = plan.fusionEffect.poison;
       const mounts = new Map<
         string,
         {
@@ -1047,6 +1065,16 @@ export class CombatSimulation {
           results: DamageApplication[];
         }
       >();
+      const refreshes = new Map<
+        string,
+        {
+          state: PoisonState;
+          attackId: number;
+          targetEntityIds: number[];
+          results: DamageApplication[];
+        }
+      >();
+      const cancelledRefreshes: PoisonState[] = [];
       for (const entityId of uniqueNumbers([
         ...plan.fusionEffect.targetEntityIds,
         ...multihitTargetIds,
@@ -1054,7 +1082,37 @@ export class CombatSimulation {
         const directResults = fusionDamageResults.filter(
           (result) => result.targetEntityId === entityId,
         );
+        const existing = this.findPoisonState(entityId, snapshot);
         const monster = this.findAliveEntity(entityId);
+
+        if (existing !== undefined) {
+          if (directResults.length > 0) {
+            const refreshKey = `${existing.effectInstanceId}|${attackId}`;
+            const refresh = refreshes.get(refreshKey) ?? {
+              state: existing,
+              attackId,
+              targetEntityIds: [],
+              results: [],
+            };
+            refresh.targetEntityIds.push(entityId);
+            refresh.results.push(...directResults);
+            refreshes.set(refreshKey, refresh);
+          }
+
+          if (monster === undefined) {
+            this.poisonStates.delete(existing.key);
+            cancelledRefreshes.push(existing);
+          } else {
+            this.refreshPoisonState(
+              existing,
+              attackId,
+              snapshot,
+              poisonDefinition,
+            );
+          }
+          continue;
+        }
+
         if (monster === undefined) {
           if (directResults.length > 0) {
             this.emitCancelledPoisonMount({
@@ -1070,7 +1128,7 @@ export class CombatSimulation {
           attackId,
           snapshot,
           monster,
-          definition: plan.fusionEffect.poison,
+          definition: poisonDefinition,
         });
         if (!mount.created) {
           continue;
@@ -1083,6 +1141,27 @@ export class CombatSimulation {
         group.targetEntityIds.push(entityId);
         group.results.push(...directResults);
         mounts.set(mount.state.effectInstanceId, group);
+      }
+      for (const refresh of refreshes.values()) {
+        const monster = this.monsters.find(
+          (candidate) =>
+            candidate.entityId === refresh.targetEntityIds[0],
+        );
+        this.emitEffect({
+          simulationStep: this.elapsedSteps,
+          attackId: refresh.attackId,
+          effectInstanceId: refresh.state.effectInstanceId,
+          sourceSlotIndex: refresh.state.sourceSlotIndex,
+          sourceRuneId: refresh.state.sourceRuneId,
+          effectKind: "fusion:poison",
+          stage: "applied",
+          targetEntityIds: refresh.targetEntityIds,
+          anchor:
+            monster === undefined
+              ? null
+              : pointAtDistance(monster.route, monster.distanceUnits),
+          results: refresh.results,
+        });
       }
       for (const mount of mounts.values()) {
         const monster = this.monsters.find(
@@ -1105,6 +1184,7 @@ export class CombatSimulation {
           results: mount.results,
         });
       }
+      this.emitPoisonTerminals(cancelledRefreshes, "cancelled");
       return;
     }
 
@@ -1400,6 +1480,7 @@ export class CombatSimulation {
         const key = poisonTickGroupKey(
           work.dueStep,
           work.poison.effectInstanceId,
+          work.poison.attackId,
         );
         poisonWorkRemaining.set(
           key,
@@ -1422,6 +1503,7 @@ export class CombatSimulation {
       const key = poisonTickGroupKey(
         work.dueStep,
         work.poison.effectInstanceId,
+        work.poison.attackId,
       );
       const aggregate = poisonAggregates.get(key) ?? {
         state: work.poison,
@@ -1514,20 +1596,11 @@ export class CombatSimulation {
     definition: NonNullable<PlannedFusionEffect["poison"]>;
   }): PoisonMount {
     const origin = `fusion:${snapshot.fusionRecipe?.id ?? "poison"}`;
-    const key = statusKey(
-      monster.entityId,
-      snapshot.sourceSlotIndex,
-      origin,
-      "poison",
-    );
+    const key = this.poisonStatusKey(monster.entityId, snapshot);
     const existing = this.poisonStates.get(key);
 
     if (existing !== undefined) {
-      existing.attackId = attackId;
-      existing.snapshot = snapshot;
-      existing.damageRatio = definition.damagePerSecondSkillAttackRatio;
-      existing.endStepInclusive = this.elapsedSteps + definition.durationSteps;
-      existing.tickIntervalSteps = definition.tickIntervalSteps;
+      this.refreshPoisonState(existing, attackId, snapshot, definition);
       return { state: existing, created: false };
     }
 
@@ -1549,7 +1622,9 @@ export class CombatSimulation {
       sourceSlotIndex: snapshot.sourceSlotIndex,
       sourceRuneId: snapshot.sourceRuneId,
       origin,
+      effectKind: "fusion:poison",
       attackId,
+      lifecycleAttackId: existingGroup?.lifecycleAttackId ?? attackId,
       effectInstanceId,
       snapshot,
       damageRatio: definition.damagePerSecondSkillAttackRatio,
@@ -1560,6 +1635,40 @@ export class CombatSimulation {
     };
     this.poisonStates.set(key, state);
     return { state, created: true };
+  }
+
+  private findPoisonState(
+    targetEntityId: number,
+    snapshot: AttackSnapshot,
+  ): PoisonState | undefined {
+    return this.poisonStates.get(
+      this.poisonStatusKey(targetEntityId, snapshot),
+    );
+  }
+
+  private poisonStatusKey(
+    targetEntityId: number,
+    snapshot: AttackSnapshot,
+  ): string {
+    return statusKey(
+      targetEntityId,
+      snapshot.sourceSlotIndex,
+      `fusion:${snapshot.fusionRecipe?.id ?? "poison"}`,
+      "poison",
+    );
+  }
+
+  private refreshPoisonState(
+    state: PoisonState,
+    attackId: number,
+    snapshot: AttackSnapshot,
+    definition: NonNullable<PlannedFusionEffect["poison"]>,
+  ): void {
+    state.attackId = attackId;
+    state.snapshot = snapshot;
+    state.damageRatio = definition.damagePerSecondSkillAttackRatio;
+    state.endStepInclusive = this.elapsedSteps + definition.durationSteps;
+    state.tickIntervalSteps = definition.tickIntervalSteps;
   }
 
   private emitCancelledPoisonMount({
@@ -1683,42 +1792,7 @@ export class CombatSimulation {
     states: readonly PoisonState[],
     stage: "expired" | "cancelled",
   ): void {
-    const groups = new Map<string, PoisonState[]>();
-    for (const state of states) {
-      const group = groups.get(state.effectInstanceId) ?? [];
-      group.push(state);
-      groups.set(state.effectInstanceId, group);
-    }
-
-    for (const group of groups.values()) {
-      const first = group[0];
-      if (
-        first === undefined ||
-        [...this.poisonStates.values()].some(
-          (state) => state.effectInstanceId === first.effectInstanceId,
-        )
-      ) {
-        continue;
-      }
-      const monster = this.monsters.find(
-        (candidate) => candidate.entityId === first.targetEntityId,
-      );
-      this.emitEffect({
-        simulationStep: this.elapsedSteps,
-        attackId: first.attackId,
-        effectInstanceId: first.effectInstanceId,
-        sourceSlotIndex: first.sourceSlotIndex,
-        sourceRuneId: first.sourceRuneId,
-        effectKind: "fusion:poison",
-        stage,
-        targetEntityIds: group.map((state) => state.targetEntityId),
-        anchor:
-          monster === undefined
-            ? null
-            : pointAtDistance(monster.route, monster.distanceUnits),
-        results: [],
-      });
-    }
+    this.emitStatusTerminals(states, stage);
   }
 
   private upsertSlowStates({
@@ -1761,6 +1835,8 @@ export class CombatSimulation {
             snapshot.sourceSlotIndex,
             effectKind,
           ));
+    const lifecycleAttackId =
+      existingGroup?.lifecycleAttackId ?? attackId;
 
     if (effectInstanceId === null) {
       return {
@@ -1792,6 +1868,7 @@ export class CombatSimulation {
           endStepInclusive: this.elapsedSteps + durationSteps,
           outsideSinceStep: null,
           attackId,
+          lifecycleAttackId,
           effectInstanceId,
         });
       } else {
@@ -1902,6 +1979,8 @@ export class CombatSimulation {
         const effectInstanceId =
           existingGroup?.effectInstanceId ??
           this.newEffectInstanceId(attackId, tower.slotIndex, "aura");
+        const lifecycleAttackId =
+          existingGroup?.lifecycleAttackId ?? attackId;
         for (const monster of newTargets) {
           const key = statusKey(
             monster.entityId,
@@ -1921,6 +2000,7 @@ export class CombatSimulation {
             endStepInclusive: null,
             outsideSinceStep: null,
             attackId,
+            lifecycleAttackId,
             effectInstanceId,
           });
         }
@@ -2103,29 +2183,63 @@ export class CombatSimulation {
     states: readonly SlowState[],
     stage: "expired" | "cancelled",
   ): void {
-    const groups = new Map<string, SlowState[]>();
+    this.emitStatusTerminals(states, stage);
+  }
+
+  private emitStatusTerminals(
+    states: readonly StatusLifecycleState[],
+    stage: "expired" | "cancelled",
+  ): void {
+    const touchedEffectIds = new Set<string>();
 
     for (const state of states) {
-      const groupKey = `${state.effectInstanceId}|${state.attackId}`;
-      const group = groups.get(groupKey) ?? [];
-      group.push(state);
-      groups.set(groupKey, group);
+      const accumulator =
+        this.statusTerminalAccumulators.get(state.effectInstanceId) ?? {
+          attackId: state.lifecycleAttackId,
+          effectInstanceId: state.effectInstanceId,
+          sourceSlotIndex: state.sourceSlotIndex,
+          sourceRuneId: state.sourceRuneId,
+          effectKind: state.effectKind,
+          targetEntityIds: new Set<number>(),
+          stage,
+        };
+      accumulator.targetEntityIds.add(state.targetEntityId);
+      if (stage === "cancelled") {
+        accumulator.stage = "cancelled";
+      }
+      this.statusTerminalAccumulators.set(
+        state.effectInstanceId,
+        accumulator,
+      );
+      touchedEffectIds.add(state.effectInstanceId);
     }
 
-    for (const group of groups.values()) {
-      const first = group[0];
-      const anchorMonster = this.monsters.find(
-        (monster) => monster.entityId === first.targetEntityId,
+    for (const effectInstanceId of touchedEffectIds) {
+      if (this.hasLiveStatusEffect(effectInstanceId)) {
+        continue;
+      }
+      const accumulator =
+        this.statusTerminalAccumulators.get(effectInstanceId);
+      if (accumulator === undefined) {
+        continue;
+      }
+      const targetEntityIds = [...accumulator.targetEntityIds].sort(
+        (left, right) => left - right,
       );
+      const anchorMonster = this.monsters.find(
+        (monster) => monster.entityId === targetEntityIds[0],
+      );
+
+      this.statusTerminalAccumulators.delete(effectInstanceId);
       this.emitEffect({
         simulationStep: this.elapsedSteps,
-        attackId: first.attackId,
-        effectInstanceId: first.effectInstanceId,
-        sourceSlotIndex: first.sourceSlotIndex,
-        sourceRuneId: first.sourceRuneId,
-        effectKind: first.effectKind,
-        stage,
-        targetEntityIds: group.map((state) => state.targetEntityId),
+        attackId: accumulator.attackId,
+        effectInstanceId: accumulator.effectInstanceId,
+        sourceSlotIndex: accumulator.sourceSlotIndex,
+        sourceRuneId: accumulator.sourceRuneId,
+        effectKind: accumulator.effectKind,
+        stage: accumulator.stage,
+        targetEntityIds,
         anchor:
           anchorMonster === undefined
             ? null
@@ -2133,6 +2247,20 @@ export class CombatSimulation {
         results: [],
       });
     }
+  }
+
+  private hasLiveStatusEffect(effectInstanceId: string): boolean {
+    for (const state of this.slowStates.values()) {
+      if (state.effectInstanceId === effectInstanceId) {
+        return true;
+      }
+    }
+    for (const state of this.poisonStates.values()) {
+      if (state.effectInstanceId === effectInstanceId) {
+        return true;
+      }
+    }
+    return false;
   }
 
   private findAliveEntity(entityId: number): MonsterEntity | undefined {
@@ -2295,8 +2423,9 @@ function statusKey(
 function poisonTickGroupKey(
   dueStep: number,
   effectInstanceId: string,
+  attackId: number,
 ): string {
-  return `${dueStep}|${effectInstanceId}`;
+  return `${dueStep}|${effectInstanceId}|${attackId}`;
 }
 
 function uniqueNumbers(values: readonly number[]): number[] {
