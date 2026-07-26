@@ -229,6 +229,74 @@ function applied(harness: Harness, kind: string): any[] {
   return harness.effects.filter((entry) => entry.effectKind === kind && entry.stage === "applied");
 }
 
+function terminalsFor(
+  harness: Harness,
+  kind: string,
+  effectInstanceId: string,
+): any[] {
+  return harness.effects.filter(
+    (entry) =>
+      entry.effectKind === kind &&
+      entry.effectInstanceId === effectInstanceId &&
+      (entry.stage === "expired" || entry.stage === "cancelled"),
+  );
+}
+
+async function makeSharedLifecycleHarness(
+  kind: "slow" | "aura" | "fusion:ice",
+): Promise<Harness> {
+  const sourceRuneId =
+    kind === "slow"
+      ? "han_quan"
+      : kind === "aura"
+        ? "zhen_yue"
+        : "fen_tian";
+  return makeHarness({
+    runeId: sourceRuneId,
+    slotCount: 2,
+    slotPositions: [
+      { x: 0, y: 0 },
+      { x: 320, y: 0 },
+    ],
+    loadout: [
+      { slotIndex: 0, runeId: sourceRuneId },
+      { slotIndex: 1, runeId: "zhan_jin" },
+    ],
+    fusionId: kind === "fusion:ice" ? "ice" : undefined,
+    mutate: (config) => {
+      rune(config, sourceRuneId).attackSpeedPerSecond = 0.001;
+      if (kind === "fusion:ice") {
+        rune(config, sourceRuneId).lv1Attack = 1;
+      }
+      rune(config, "zhan_jin").attackSpeedPerSecond = 0.001;
+      rune(config, "zhan_jin").lv1Attack = 1_000;
+      const fast = config.monsters.monsters.find(
+        (candidate: any) => candidate.id === "fast_yao",
+      );
+      fast.hpCoefficientR = 0.18;
+      fast.shieldCoefficientR = 0;
+      fast.speedUnitsPerSecond = 1_500;
+    },
+    configureWave: (config) => {
+      const wave = config.waves.waveTemplates.find(
+        (candidate: any) => candidate.id === "normal_7_wave",
+      ).waves[0];
+      wave.entries = [
+        {
+          monsterPoolIds: ["fast_yao"],
+          totalCount: 1,
+          label: "t7b-shared-lifecycle-fast",
+        },
+        {
+          monsterPoolIds: ["normal_yaobing"],
+          totalCount: 1,
+          label: "t7b-shared-lifecycle-normal",
+        },
+      ];
+    },
+  });
+}
+
 function viewById(harness: Harness, entityId: number): any {
   const found = harness.sim.getMonsterViews().find((candidate: any) => candidate.entityId === entityId);
   if (found === undefined) throw new Error(`gate missing live entity ${entityId}`);
@@ -409,6 +477,24 @@ describe("T7b · 九类原生符效果必须进入真实 step", () => {
     expect(applied(refreshed, "slow").length).toBeGreaterThanOrEqual(2);
     expect(new Set(refreshedSlowEvents.map((entry) => entry.effectInstanceId)).size).toBe(1);
     expect(refreshedSlowEvents.some((entry) => entry.stage === "expired")).toBe(true);
+
+    const shared = await makeSharedLifecycleHarness("slow");
+    shared.sim.step();
+    const sharedApplied = applied(shared, "slow")[0];
+    expect(sharedApplied.targetEntityIds).toEqual([1, 2]);
+    const normalAfterApply = viewById(shared, 2).position.x;
+    shared.sim.step();
+    expect(shared.died.map((entry) => entry.entityId)).toEqual([1]);
+    expect(viewById(shared, 2).position.x - normalAfterApply).toBeCloseTo(0.7, 8);
+    expect(terminalsFor(shared, "slow", sharedApplied.effectInstanceId)).toEqual([]);
+    runSteps(shared.sim, 60);
+    expect(terminalsFor(shared, "slow", sharedApplied.effectInstanceId)).toEqual([
+      expect.objectContaining({
+        attackId: sharedApplied.attackId,
+        stage: "cancelled",
+        targetEntityIds: [1, 2],
+      }),
+    ]);
   });
 
   it("core_heal 独立按周期治疗、满血钳制且不能提前触发", async () => {
@@ -687,6 +773,24 @@ describe("T7b · 九类原生符效果必须进入真实 step", () => {
         (entry) => entry.effectKind === "aura" && entry.stage === "expired",
       ),
     ).toBe(true);
+
+    const shared = await makeSharedLifecycleHarness("aura");
+    shared.sim.step();
+    const sharedApplied = applied(shared, "aura")[0];
+    expect(sharedApplied.targetEntityIds).toEqual([1, 2]);
+    const normalAfterApply = viewById(shared, 2).position.x;
+    shared.sim.step();
+    expect(shared.died.map((entry) => entry.entityId)).toEqual([1]);
+    expect(viewById(shared, 2).position.x - normalAfterApply).toBeCloseTo(0.8, 8);
+    expect(terminalsFor(shared, "aura", sharedApplied.effectInstanceId)).toEqual([]);
+    runSteps(shared.sim, 300);
+    expect(terminalsFor(shared, "aura", sharedApplied.effectInstanceId)).toEqual([
+      expect.objectContaining({
+        attackId: sharedApplied.attackId,
+        stage: "cancelled",
+        targetEntityIds: [1, 2],
+      }),
+    ]);
   });
 
   it("delayed_aoe 替代即时伤害并只在 dueStep 的固定落点结算", async () => {
@@ -1010,6 +1114,24 @@ describe("T7b · 雷冰毒融合必须进入真实 step", () => {
           entry.stage === "expired" && entry.effectInstanceId === fusionSlow.effectInstanceId,
       ),
     ).toBe(false);
+
+    const shared = await makeSharedLifecycleHarness("fusion:ice");
+    shared.sim.step();
+    const sharedApplied = applied(shared, "fusion:ice")[0];
+    expect(sharedApplied.targetEntityIds).toEqual([1, 2]);
+    const normalAfterApply = viewById(shared, 2).position.x;
+    shared.sim.step();
+    expect(shared.died.map((entry) => entry.entityId)).toEqual([1]);
+    expect(viewById(shared, 2).position.x - normalAfterApply).toBeCloseTo(0.5, 8);
+    expect(terminalsFor(shared, "fusion:ice", sharedApplied.effectInstanceId)).toEqual([]);
+    runSteps(shared.sim, 60);
+    expect(terminalsFor(shared, "fusion:ice", sharedApplied.effectInstanceId)).toEqual([
+      expect.objectContaining({
+        attackId: sharedApplied.attackId,
+        stage: "cancelled",
+        targetEntityIds: [1, 2],
+      }),
+    ]);
   });
 
   it("poison 在移动后按整秒跳伤六次，同来源不靠重复攻击增层", async () => {
@@ -1060,12 +1182,29 @@ describe("T7b · 雷冰毒融合必须进入真实 step", () => {
       },
     });
     refreshed.sim.step();
-    runSteps(refreshed.sim, 30);
-    expect(applied(refreshed, "fusion:poison")[0].simulationStep).toBe(31);
-    runSteps(refreshed.sim, 15);
-    expect(applied(refreshed, "fusion:poison")).toHaveLength(1);
-    runSteps(refreshed.sim, 15);
-    expect(applied(refreshed, "fusion:poison")).toHaveLength(2);
+    const refreshedScheduled = refreshed.effects.find(
+      (entry) =>
+        entry.effectKind === "fusion:poison" &&
+        entry.stage === "scheduled",
+    );
+    const refreshedAfterFirst = hpLoss(viewById(refreshed, 1));
+    expect(refreshedAfterFirst).toBe(120);
+    runSteps(refreshed.sim, 14);
+    const beforeRefresh = hpLoss(viewById(refreshed, 1));
+    refreshed.sim.step();
+    expect(hpLoss(viewById(refreshed, 1)) - beforeRefresh).toBe(120);
+    const refreshDirect = applied(refreshed, "fusion:poison").find(
+      (entry) =>
+        entry.simulationStep === 16 &&
+        entry.attackId === 2 &&
+        entry.results.some((result: any) => result.hpDamage === 120),
+    );
+    expect(refreshDirect).toEqual(
+      expect.objectContaining({
+        effectInstanceId: refreshedScheduled.effectInstanceId,
+        targetEntityIds: [1],
+      }),
+    );
     const refreshedPoisonLifecycle = refreshed.effects.filter(
       (entry) => entry.effectKind === "fusion:poison",
     );
@@ -1075,6 +1214,275 @@ describe("T7b · 雷冰毒融合必须进入真实 step", () => {
     expect(
       new Set(refreshedPoisonLifecycle.map((entry) => entry.effectInstanceId)).size,
     ).toBe(1);
+    runSteps(refreshed.sim, 14);
+    expect(
+      applied(refreshed, "fusion:poison").some(
+        (entry) =>
+          entry.simulationStep < 31 &&
+          entry.results.some((result: any) => result.hpDamage === 36),
+      ),
+    ).toBe(false);
+    refreshed.sim.step();
+    expect(
+      applied(refreshed, "fusion:poison").find(
+        (entry) =>
+          entry.simulationStep === 31 &&
+          entry.attackId === 2 &&
+          entry.results.some((result: any) => result.hpDamage === 36),
+      ),
+    ).toEqual(
+      expect.objectContaining({
+        effectInstanceId: refreshedScheduled.effectInstanceId,
+        targetEntityIds: [1],
+      }),
+    );
+
+    const shieldRefresh = await makeHarness({
+      runeId: "fen_tian",
+      monsterId: "shield_yao",
+      fusionId: "poison",
+      mutate: (config) => {
+        rune(config, "fen_tian").attackSpeedPerSecond = 2;
+        const target = config.monsters.monsters.find(
+          (candidate: any) => candidate.id === "shield_yao",
+        );
+        target.hpCoefficientR = 50;
+        target.shieldCoefficientR = 0.5;
+      },
+    });
+    shieldRefresh.sim.step();
+    const shieldLifecycle = shieldRefresh.effects.find(
+      (entry) =>
+        entry.effectKind === "fusion:poison" &&
+        entry.stage === "scheduled",
+    );
+    expect(viewById(shieldRefresh, 1).shield).toBe(380);
+    runSteps(shieldRefresh.sim, 14);
+    shieldRefresh.sim.step();
+    expect(viewById(shieldRefresh, 1).shield).toBe(260);
+    expect(
+      applied(shieldRefresh, "fusion:poison").find(
+        (entry) => entry.simulationStep === 16 && entry.attackId === 2,
+      ),
+    ).toEqual(
+      expect.objectContaining({
+        effectInstanceId: shieldLifecycle.effectInstanceId,
+        targetEntityIds: [1],
+        results: [
+          expect.objectContaining({
+            targetEntityId: 1,
+            shieldDamage: 120,
+            hpDamage: 0,
+          }),
+        ],
+      }),
+    );
+    expect(
+      shieldRefresh.effects.filter(
+        (entry) =>
+          entry.effectKind === "fusion:poison" &&
+          entry.stage === "scheduled",
+      ),
+    ).toHaveLength(1);
+
+    const nativeOwner = await makeHarness({
+      runeId: "liao_yuan",
+      fusionId: "poison",
+      mutate: (config) => {
+        rune(config, "liao_yuan").attackSpeedPerSecond = 2;
+        for (const monster of config.monsters.monsters) {
+          monster.hpCoefficientR = 50;
+        }
+      },
+    });
+    nativeOwner.sim.step();
+    runSteps(nativeOwner.sim, 14);
+    nativeOwner.sim.step();
+    expect(
+      applied(nativeOwner, "aoe").find(
+        (entry) =>
+          entry.simulationStep === 16 &&
+          entry.attackId === 2 &&
+          entry.results.some((result: any) => result.hpDamage === 80),
+      ),
+    ).toBeDefined();
+    expect(
+      applied(nativeOwner, "fusion:poison").filter(
+        (entry) => entry.simulationStep === 16 && entry.attackId === 2,
+      ),
+    ).toEqual([]);
+    expect(
+      nativeOwner.effects.filter(
+        (entry) =>
+          entry.effectKind === "fusion:poison" &&
+          entry.stage === "scheduled",
+      ),
+    ).toHaveLength(1);
+
+    const directKill = await makeHarness({
+      runeId: "fen_tian",
+      fusionId: "poison",
+      mutate: (config) => {
+        rune(config, "fen_tian").attackSpeedPerSecond = 2;
+        const target = config.monsters.monsters.find(
+          (candidate: any) => candidate.id === "normal_yaobing",
+        );
+        target.hpCoefficientR = 0.2;
+      },
+    });
+    directKill.sim.step();
+    const directKillScheduled = directKill.effects.find(
+      (entry) =>
+        entry.effectKind === "fusion:poison" &&
+        entry.stage === "scheduled",
+    );
+    expect(viewById(directKill, 1).hp).toBe(80);
+    runSteps(directKill.sim, 14);
+    directKill.sim.step();
+    expect(
+      directKill.sim.getMonsterViews().some((entry: any) => entry.entityId === 1),
+    ).toBe(false);
+    const directKillClosure = directKill.effects.filter(
+      (entry) =>
+        entry.effectKind === "fusion:poison" &&
+        entry.effectInstanceId === directKillScheduled.effectInstanceId &&
+        entry.simulationStep === 16,
+    );
+    expect(directKillClosure.map((entry) => entry.stage)).toEqual([
+      "applied",
+      "cancelled",
+    ]);
+    expect(directKillClosure[0]).toEqual(
+      expect.objectContaining({
+        attackId: 2,
+        targetEntityIds: [1],
+        results: [
+          expect.objectContaining({
+            targetEntityId: 1,
+            hpDamage: 80,
+          }),
+        ],
+      }),
+    );
+    expect(directKillClosure[1]).toEqual(
+      expect.objectContaining({
+        attackId: 1,
+        targetEntityIds: [1],
+        results: [],
+      }),
+    );
+    expect(
+      directKill.effects.filter(
+        (entry) =>
+          entry.effectKind === "fusion:poison" &&
+          entry.stage === "scheduled",
+      ),
+    ).toHaveLength(1);
+    expect(
+      new Set(
+        directKill.effects
+          .filter((entry) => entry.effectKind === "fusion:poison")
+          .map((entry) => entry.effectInstanceId),
+      ).size,
+    ).toBe(1);
+
+    const mixedCausality = await makeHarness({
+      runeId: "liao_yuan",
+      fusionId: "poison",
+      count: 2,
+      mutate: (config) => {
+        const normal = config.monsters.monsters.find(
+          (candidate: any) => candidate.id === "normal_yaobing",
+        );
+        const fast = config.monsters.monsters.find(
+          (candidate: any) => candidate.id === "fast_yao",
+        );
+        normal.hpCoefficientR = 50;
+        normal.speedUnitsPerSecond = 30;
+        fast.hpCoefficientR = 50;
+        fast.speedUnitsPerSecond = 210;
+      },
+      configureWave: (config) => {
+        const wave = config.waves.waveTemplates.find(
+          (candidate: any) => candidate.id === "normal_7_wave",
+        ).waves[0];
+        wave.entries = [
+          {
+            monsterPoolIds: ["normal_yaobing"],
+            totalCount: 1,
+            label: "t7b-poison-refresh-normal",
+          },
+          {
+            monsterPoolIds: ["fast_yao"],
+            totalCount: 1,
+            label: "t7b-poison-stale-fast",
+          },
+        ];
+      },
+    });
+    mixedCausality.sim.step();
+    const mixedScheduled = mixedCausality.effects.find(
+      (entry) =>
+        entry.effectKind === "fusion:poison" &&
+        entry.stage === "scheduled",
+    );
+    expect(mixedScheduled.targetEntityIds).toEqual([2, 1]);
+    mixedCausality.sim.applyRuneUpgrade(0);
+    runSteps(mixedCausality.sim, 37);
+    mixedCausality.sim.step();
+    expect(
+      applied(mixedCausality, "aoe").find(
+        (entry) => entry.simulationStep === 39 && entry.attackId === 2,
+      ).targetEntityIds,
+    ).toEqual([1]);
+    mixedCausality.sim.applyFusion(0, recipe(mixedCausality.config, "ice"));
+    runSteps(mixedCausality.sim, 22);
+    const splitTick = applied(mixedCausality, "fusion:poison").filter(
+      (entry) => entry.simulationStep === 61,
+    );
+    expect(splitTick).toHaveLength(2);
+    expect(splitTick[0]).toEqual(
+      expect.objectContaining({
+        attackId: 1,
+        effectInstanceId: mixedScheduled.effectInstanceId,
+        targetEntityIds: [2],
+        results: [
+          expect.objectContaining({ targetEntityId: 2, hpDamage: 24 }),
+        ],
+      }),
+    );
+    expect(splitTick[1]).toEqual(
+      expect.objectContaining({
+        attackId: 2,
+        effectInstanceId: mixedScheduled.effectInstanceId,
+        targetEntityIds: [1],
+        results: [
+          expect.objectContaining({ targetEntityId: 1, hpDamage: 28 }),
+        ],
+      }),
+    );
+    runSteps(mixedCausality.sim, 120);
+    expect(
+      terminalsFor(
+        mixedCausality,
+        "fusion:poison",
+        mixedScheduled.effectInstanceId,
+      ),
+    ).toEqual([]);
+    runSteps(mixedCausality.sim, 39);
+    expect(
+      terminalsFor(
+        mixedCausality,
+        "fusion:poison",
+        mixedScheduled.effectInstanceId,
+      ),
+    ).toEqual([
+      expect.objectContaining({
+        attackId: 1,
+        stage: "expired",
+        targetEntityIds: [1, 2],
+      }),
+    ]);
 
     const stacked = await makeHarness({
       runeId: "fen_tian",
@@ -1428,6 +1836,11 @@ describe("T7b · 真实闭环与 Babylon 生命周期", () => {
     const scene = new BAB.Scene(engine);
     const bus = new EventBus();
     const handle = addCombatEffects(scene, { config, bus });
+    const effectMeshes = (effectInstanceId: string) =>
+      scene.meshes.filter(
+        (mesh: any) =>
+          mesh.metadata?.effectInstanceId === effectInstanceId,
+      );
 
     const payload = {
       simulationStep: 10,
@@ -1465,11 +1878,185 @@ describe("T7b · 真实闭环与 Babylon 生命周期", () => {
     expect(scene.meshes.filter((mesh: any) => mesh.metadata?.effectInstanceId === "t7b-render-1")).toEqual([]);
 
     deltaMs = 0;
+    const appendId = "t7b-render-same-frame-append";
+    bus.emit("combat.effect", {
+      ...payload,
+      simulationStep: 61,
+      attackId: 1,
+      effectInstanceId: appendId,
+      sourceRuneId: "fen_tian",
+      effectKind: "fusion:poison",
+      targetEntityIds: [2],
+      results: [{ targetEntityId: 2, hpDamage: 24 }],
+    });
+    bus.emit("combat.effect", {
+      ...payload,
+      simulationStep: 61,
+      attackId: 2,
+      effectInstanceId: appendId,
+      sourceRuneId: "fen_tian",
+      effectKind: "fusion:poison",
+      targetEntityIds: [1],
+      results: [{ targetEntityId: 1, hpDamage: 28 }],
+    });
+    scene.onBeforeRenderObservable.notifyObservers(scene);
+    const appended = effectMeshes(appendId);
+    const appendedMaterials = [
+      ...new Set(appended.map((mesh: any) => mesh.material)),
+    ];
+    expect(appended).toHaveLength(2);
+    expect(
+      appended.map((mesh: any) => mesh.metadata.attackId).sort(),
+    ).toEqual([1, 2]);
+    bus.emit("combat.effect", {
+      ...payload,
+      simulationStep: 61,
+      attackId: 1,
+      effectInstanceId: appendId,
+      sourceRuneId: "fen_tian",
+      effectKind: "fusion:poison",
+      stage: "expired",
+      targetEntityIds: [1, 2],
+      results: [],
+    });
+    scene.onBeforeRenderObservable.notifyObservers(scene);
+    expect(appended.every((mesh: any) => mesh.isDisposed())).toBe(true);
+    expect(appended.every((mesh: any) => !scene.meshes.includes(mesh))).toBe(true);
+    expect(
+      appendedMaterials.every(
+        (material: any) => !scene.materials.includes(material),
+      ),
+    ).toBe(true);
+    expect(effectMeshes(appendId)).toEqual([]);
+
+    const priorFrameId = "t7b-render-prior-frame-replace";
+    bus.emit("combat.effect", {
+      ...payload,
+      effectInstanceId: priorFrameId,
+      attackId: 1,
+    });
+    scene.onBeforeRenderObservable.notifyObservers(scene);
+    const priorFrame = effectMeshes(priorFrameId);
+    expect(priorFrame).toHaveLength(1);
+    bus.emit("combat.effect", {
+      ...payload,
+      effectInstanceId: priorFrameId,
+      attackId: 2,
+    });
+    scene.onBeforeRenderObservable.notifyObservers(scene);
+    expect(priorFrame.every((mesh: any) => mesh.isDisposed())).toBe(true);
+    expect(effectMeshes(priorFrameId)).toHaveLength(1);
+    expect(effectMeshes(priorFrameId)[0].metadata.attackId).toBe(2);
+
+    const sameAttackId = "t7b-render-same-attack-replace";
+    bus.emit("combat.effect", {
+      ...payload,
+      effectInstanceId: sameAttackId,
+      sourceRuneId: "fen_tian",
+      effectKind: "fusion:poison",
+      stage: "scheduled",
+    });
+    bus.emit("combat.effect", {
+      ...payload,
+      effectInstanceId: sameAttackId,
+      sourceRuneId: "fen_tian",
+      effectKind: "fusion:poison",
+      stage: "applied",
+    });
+    scene.onBeforeRenderObservable.notifyObservers(scene);
+    expect(effectMeshes(sameAttackId)).toHaveLength(2);
+    expect(
+      new Set(
+        effectMeshes(sameAttackId).map(
+          (mesh: any) => mesh.metadata.attackId,
+        ),
+      ),
+    ).toEqual(new Set([1]));
+
+    const terminalDominantId = "t7b-render-terminal-dominant";
+    bus.emit("combat.effect", {
+      ...payload,
+      effectInstanceId: terminalDominantId,
+      stage: "applied",
+    });
+    bus.emit("combat.effect", {
+      ...payload,
+      effectInstanceId: terminalDominantId,
+      stage: "cancelled",
+      results: [],
+    });
+    bus.emit("combat.effect", {
+      ...payload,
+      effectInstanceId: terminalDominantId,
+      attackId: 2,
+      stage: "applied",
+    });
+    scene.onBeforeRenderObservable.notifyObservers(scene);
+    expect(effectMeshes(terminalDominantId)).toEqual([]);
+
+    const terminalFirstId = "t7b-render-terminal-first";
+    bus.emit("combat.effect", {
+      ...payload,
+      effectInstanceId: terminalFirstId,
+      stage: "cancelled",
+      results: [],
+    });
+    bus.emit("combat.effect", {
+      ...payload,
+      effectInstanceId: terminalFirstId,
+      attackId: 2,
+      stage: "applied",
+    });
+    scene.onBeforeRenderObservable.notifyObservers(scene);
+    expect(effectMeshes(terminalFirstId)).toEqual([]);
+
+    const appendedLifetimeId = "t7b-render-appended-lifetime";
+    bus.emit("combat.effect", {
+      ...payload,
+      attackId: 1,
+      effectInstanceId: appendedLifetimeId,
+    });
+    bus.emit("combat.effect", {
+      ...payload,
+      attackId: 2,
+      effectInstanceId: appendedLifetimeId,
+    });
+    scene.onBeforeRenderObservable.notifyObservers(scene);
+    const appendedLifetime = effectMeshes(appendedLifetimeId);
+    const appendedLifetimeMaterials = [
+      ...new Set(appendedLifetime.map((mesh: any) => mesh.material)),
+    ];
+    expect(appendedLifetime).toHaveLength(2);
+    deltaMs = 1_000;
+    scene.onBeforeRenderObservable.notifyObservers(scene);
+    expect(appendedLifetime.every((mesh: any) => mesh.isDisposed())).toBe(true);
+    expect(
+      appendedLifetime.every((mesh: any) => !scene.meshes.includes(mesh)),
+    ).toBe(true);
+    expect(
+      appendedLifetimeMaterials.every(
+        (material: any) => !scene.materials.includes(material),
+      ),
+    ).toBe(true);
+    expect(effectMeshes(appendedLifetimeId)).toEqual([]);
+
+    deltaMs = 0;
     const disposeBaselineIds = new Set(scene.meshes.map((mesh: any) => mesh.uniqueId));
     bus.emit("combat.effect", { ...payload, effectInstanceId: "t7b-render-dispose-live" });
+    bus.emit("combat.effect", {
+      ...payload,
+      attackId: 2,
+      effectInstanceId: "t7b-render-dispose-live",
+    });
     scene.onBeforeRenderObservable.notifyObservers(scene);
     const disposeLive = scene.meshes.filter((mesh: any) => !disposeBaselineIds.has(mesh.uniqueId));
-    expect(disposeLive.length).toBeGreaterThan(0);
+    const disposeLiveMaterials = [
+      ...new Set(disposeLive.map((mesh: any) => mesh.material)),
+    ];
+    expect(disposeLive).toHaveLength(2);
+    expect(
+      disposeLive.map((mesh: any) => mesh.metadata.attackId).sort(),
+    ).toEqual([1, 2]);
     expect(
       disposeLive.every(
         (mesh: any) => mesh.metadata?.effectInstanceId === "t7b-render-dispose-live",
@@ -1478,6 +2065,11 @@ describe("T7b · 真实闭环与 Babylon 生命周期", () => {
     handle.dispose();
     expect(disposeLive.every((mesh: any) => mesh.isDisposed())).toBe(true);
     expect(disposeLive.every((mesh: any) => !scene.meshes.includes(mesh))).toBe(true);
+    expect(
+      disposeLiveMaterials.every(
+        (material: any) => !scene.materials.includes(material),
+      ),
+    ).toBe(true);
     expect(
       scene.meshes.filter((mesh: any) => mesh.metadata?.effectInstanceId === "t7b-render-dispose-live"),
     ).toEqual([]);
@@ -1505,12 +2097,21 @@ describe("T7b · 真实闭环与 Babylon 生命周期", () => {
     wired.sim.step();
     wiredScene.onBeforeRenderObservable.notifyObservers(wiredScene);
     const realEvent = applied(wired, "aoe")[0];
+    const wiredEffectMeshes = wiredScene.meshes.filter(
+      (mesh: any) =>
+        mesh.metadata?.effectInstanceId === realEvent.effectInstanceId,
+    );
+    expect(wiredEffectMeshes.length).toBeGreaterThan(0);
+    const wiredEffectMaterials = [
+      ...new Set(wiredEffectMeshes.map((mesh: any) => mesh.material)),
+    ];
+    wiredScene.dispose();
+    expect(wiredEffectMeshes.every((mesh: any) => mesh.isDisposed())).toBe(true);
     expect(
-      wiredScene.meshes.some(
-        (mesh: any) => mesh.metadata?.effectInstanceId === realEvent.effectInstanceId,
+      wiredEffectMaterials.every(
+        (material: any) => !wiredScene.materials.includes(material),
       ),
     ).toBe(true);
-    wiredScene.dispose();
     wiredEngine.dispose();
   });
 });
