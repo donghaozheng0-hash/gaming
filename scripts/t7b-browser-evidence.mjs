@@ -229,9 +229,11 @@ try {
 	        binding.relatedEventsEnvelopeValid === true &&
 	        binding.damageOwnerUnique === true &&
 	        binding.createdNodeAccountingValid === true &&
+	        binding.pixelVisibilityValid === true &&
+	        binding.pixelDifferenceCount >= 4 &&
 	        binding.stateChangeCount > 0 &&
-        binding.resultCount > 0 &&
-        binding.visibleNodeCount > 0,
+	        binding.resultCount > 0 &&
+	        binding.visibleNodeCount > 0,
     ) &&
     allErrors.console.length === 0 &&
     allErrors.page.length === 0 &&
@@ -308,6 +310,12 @@ function writeHarness() {
       "export default defineConfig((env) => {",
       '  const resolvedBase = typeof baseConfig === "function" ? baseConfig(env) : baseConfig;',
       "  return mergeConfig(resolvedBase, {",
+      "    plugins: [{",
+      '      name: "t7b-neutralize-baseline-favicon",',
+      "      transformIndexHtml() {",
+      '        return [{ tag: "link", attrs: { rel: "icon", href: "data:," }, injectTo: "head" }];',
+      "      },",
+      "    }],",
       "    build: {",
       "      rollupOptions: {",
       "        input: {",
@@ -425,18 +433,45 @@ for (const spec of specs) {
 	        .map((item) => item.effectInstanceId)
 	        .filter((value) => typeof value === "string" && value.length > 0),
 	    );
-	    for (const mesh of scene.meshes) {
-	      if (knownMeshIds.has(mesh.uniqueId)) continue;
-	      knownMeshIds.add(mesh.uniqueId);
-	      if (emittedEffectIds.has(mesh.metadata?.effectInstanceId)) {
-	        caseEffectMeshes.push(mesh);
-	      } else if (!isExpectedCombatLayerMesh(mesh, spec, simulation)) {
-	        unaccountedMeshNames.push(mesh.name);
-	      }
-	    }
-	  }
-	  const event = effects.filter((item) => item.effectKind === spec.effectKind && item.stage === "applied").at(-1);
-	  const after = lossByEntity(simulation);
+		    for (const mesh of scene.meshes) {
+		      if (knownMeshIds.has(mesh.uniqueId)) continue;
+		      knownMeshIds.add(mesh.uniqueId);
+		      if (emittedEffectIds.has(mesh.metadata?.effectInstanceId)) {
+		        caseEffectMeshes.push({
+		          mesh,
+		          effectInstanceIdAtDiscovery: mesh.metadata.effectInstanceId,
+		        });
+		      } else if (!isExpectedCombatLayerMesh(mesh, spec, simulation)) {
+		        unaccountedMeshNames.push(mesh.name);
+		      }
+		    }
+		  }
+		  Object.defineProperty(engine, "getDeltaTime", {
+		    value: () => 0,
+		    configurable: true,
+		  });
+		  await scene.whenReadyAsync();
+		  scene.render();
+		  const event = effects.filter((item) => item.effectKind === spec.effectKind && item.stage === "applied").at(-1);
+		  const selectedEffectStates = event === undefined
+		    ? []
+		    : scene.meshes
+		        .filter((mesh) => mesh.metadata?.effectInstanceId === event.effectInstanceId)
+		        .map((mesh) => ({ mesh, enabled: mesh.isEnabled() }));
+		  const withEffectPixels = await readFramePixels(engine);
+		  for (const state of selectedEffectStates) state.mesh.setEnabled(false);
+		  scene.render();
+		  const withoutEffectPixels = await readFramePixels(engine);
+		  for (const state of selectedEffectStates) state.mesh.setEnabled(state.enabled);
+		  scene.render();
+		  const pixelDifferenceCount = countChangedPixels(
+		    withEffectPixels,
+		    withoutEffectPixels,
+		  );
+		  const pixelVisibilityValid =
+		    selectedEffectStates.length > 0 &&
+		    pixelDifferenceCount >= 4;
+		  const after = lossByEntity(simulation);
 	  const relatedEvents = event === undefined
 	    ? []
 	    : effects.filter(
@@ -447,15 +482,15 @@ for (const spec of specs) {
 	      );
 	  const binding = bindEventsToState(event, relatedEvents, before, after);
 	  const createdNodeAccountingValid =
-	    caseEffectMeshes.length > 0 &&
-	    unaccountedMeshNames.length === 0 &&
-	    caseEffectMeshes.every(
-	      (mesh) =>
-	        typeof mesh.metadata?.effectInstanceId === "string" &&
-	        effects.some(
-	          (item) => item.effectInstanceId === mesh.metadata.effectInstanceId,
-	        ),
-	    );
+		    caseEffectMeshes.length > 0 &&
+		    unaccountedMeshNames.length === 0 &&
+		    caseEffectMeshes.every(
+		      (record) =>
+		        typeof record.effectInstanceIdAtDiscovery === "string" &&
+		        effects.some(
+		          (item) => item.effectInstanceId === record.effectInstanceIdAtDiscovery,
+		        ),
+		    );
   const effectInstanceIdValid =
     typeof event?.effectInstanceId === "string" &&
     event.effectInstanceId.trim().length > 0;
@@ -476,10 +511,12 @@ for (const spec of specs) {
 	    effectTargetsNonEmpty: binding.effectTargetsNonEmpty,
 	    effectResultsNonEmpty: binding.effectResultsNonEmpty,
 	    selectedResultTargetsWithinEffect: binding.selectedResultTargetsWithinEffect,
-	    relatedEventsEnvelopeValid: binding.relatedEventsEnvelopeValid,
-	    damageOwnerUnique: binding.damageOwnerUnique,
-	    createdNodeAccountingValid,
-	    createdEffectMeshCount: caseEffectMeshes.length,
+		    relatedEventsEnvelopeValid: binding.relatedEventsEnvelopeValid,
+		    damageOwnerUnique: binding.damageOwnerUnique,
+		    createdNodeAccountingValid,
+		    pixelDifferenceCount,
+		    pixelVisibilityValid,
+		    createdEffectMeshCount: caseEffectMeshes.length,
 	    unaccountedMeshNames,
 	    stateChangeCount: binding.actualDeltas.length,
 	    resultCount: binding.damageResults.length,
@@ -497,11 +534,11 @@ for (const spec of specs) {
     reportedDeltas: binding.reportedDeltas,
 	    visibleNodes,
 	  });
-	  runtimes.push({
-	    engine,
-	    scene,
-	    effectMeshes: caseEffectMeshes,
-	  });
+		  runtimes.push({
+		    engine,
+		    scene,
+		    effectMeshes: caseEffectMeshes.map((record) => record.mesh),
+		  });
 }
 window.__T7B_PROOF__ = {
   ready: true,
@@ -756,12 +793,41 @@ function uniqueSorted(values) {
 function sameNumbers(left, right) {
   return left.length === right.length && left.every((value, index) => value === right[index]);
 }
+
+async function readFramePixels(engine) {
+  const pixels = await engine.readPixels(
+    0,
+    0,
+    engine.getRenderWidth(),
+    engine.getRenderHeight(),
+  );
+  return new Uint8Array(pixels.buffer, pixels.byteOffset, pixels.byteLength);
+}
+
+function countChangedPixels(left, right) {
+  if (left.length !== right.length || left.length % 4 !== 0) return 0;
+  let count = 0;
+  for (let index = 0; index < left.length; index += 4) {
+    const difference =
+      Math.abs(left[index] - right[index]) +
+      Math.abs(left[index + 1] - right[index + 1]) +
+      Math.abs(left[index + 2] - right[index + 2]);
+    if (difference >= 8) count += 1;
+  }
+  return count;
+}
 `;
 }
 
 function monitor(page, errors) {
   page.on("console", (message) => {
-    if (message.type() === "error") errors.console.push(message.text());
+    if (message.type() === "error") {
+      errors.console.push({
+        text: message.text(),
+        location: message.location(),
+        pageUrl: page.url(),
+      });
+    }
   });
   page.on("pageerror", (error) => errors.page.push(error.message));
   page.on("requestfailed", (request) => {

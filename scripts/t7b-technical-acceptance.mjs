@@ -295,6 +295,9 @@ function verifyMachineEvidence() {
       item.relatedEventsEnvelopeValid !== true ||
       item.damageOwnerUnique !== true ||
       item.createdNodeAccountingValid !== true ||
+      item.pixelVisibilityValid !== true ||
+      !Number.isInteger(item.pixelDifferenceCount) ||
+      item.pixelDifferenceCount < 4 ||
       !Number.isInteger(item.createdEffectMeshCount) ||
       item.createdEffectMeshCount <= 0 ||
       !Array.isArray(item.unaccountedMeshNames) ||

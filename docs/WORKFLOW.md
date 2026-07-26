@@ -85,3 +85,10 @@ Next Codex task:
 - **判定**：**监督标准勘误，非玩法调数、非实现返工、非搬门柱**。详见 `docs/iterations/T7B/SPEC_ERRATA_T7B_r1.md`。
 - **自证**：正确 I 已通过 T7b `20/20`，旧夹具全量 `97/100`；勘误夹具恢复 interaction `16/16`、全量 `100/100`、TypeScript clean。临时把雷融合倍率破坏为 1 时两条分别以 `120 != 192/84` 转红；临时把 `wavesCleared` 破坏为已派发波数时以 `2 != 1` 转红。新 I_r1 仍须重跑并绑定正式 hash。
 - **角色纪律**：本次改尺只发生在用户批准的新 supervisor 提交；旧 S/I 冻结。engineer 从新 S_r1 重放原两项业务提交，仍只拥有原 manifest 七路径，任何监督文件变化立即 FAIL。
+
+### 2026-07-26 · T7b `SPEC_ERRATA_T7B_r2` · production 浏览器证据夹具勘误（用户事前批准）
+- **触发**：I_r1 已通过 T7b `20/20`、全量 `100/100`、TypeScript、build、七路径边界与负向变异，但浏览器证据暴露三项监督标准缺陷：初始提交沿用的 `/favicon.ico` 404 被当作 T7b 回归；disposed scheduled mesh 的 metadata 被 Babylon 清空后遭事后误判；同步首帧未等待 shader ready，导致非空 PNG 实为 clearColor 空画布。
+- **变更**：仅修 supervisor-owned browser harness 及其双重校验器。临时 Vite build 给两个入口注入 data favicon；console 保存 URL/location/page；创建当帧快照 effect ID、cleanup 仍查真实 mesh；证据帧 delta=0 并等待 `scene.whenReadyAsync()`；对同一 state 做 effect-on/off framebuffer 差分，每案要求 `pixelDifferenceCount>=4`；technical acceptance 与 finalizer 均独立复核新字段。
+- **判定**：**监督标准勘误，非实现返工、非视觉调数、非放宽门禁**。PROJECT_BOOK、SUPERVISOR_MANUAL、contract、manifest、测试、配置、T7/B3/B4 与七个业务文件均不修改。
+- **自证**：精确 I_r1 一次性原型得到 8/8 节点核算与 8/8 像素证明通过；桌面雷/冰/毒/延迟差异像素分别为 `22/192/6/174`，移动为 `18/133/4/115`；console/page/request/HTTP 全零，cleanup 后节点为 0。原型只证明修法，不作为正式证据；新 I_r2 必须重新跑并绑定新 S/I/tree。
+- **角色纪律**：只在用户批准的新 supervisor 提交形成 S_r2；S_r1/I_r1 冻结。engineer 从 S_r2 原样重放 I_r1 的两项提交，仍只拥有七路径且最终业务 blob 必须与 I_r1 逐字相同；任何监督文件变化立即 FAIL。

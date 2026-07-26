@@ -561,16 +561,21 @@ function verifyBrowserBindings(bindings) {
       "relatedEventsEnvelopeValid",
       "damageOwnerUnique",
       "createdNodeAccountingValid",
+      "pixelVisibilityValid",
     ]) {
       requireEqual(item[flag], true, `${key}.${flag}`);
     }
     for (const count of [
+      "pixelDifferenceCount",
       "createdEffectMeshCount",
       "stateChangeCount",
       "resultCount",
       "visibleNodeCount",
     ]) {
       requirePositiveInteger(item[count], `${key}.${count}`);
+    }
+    if (item.pixelDifferenceCount < 4) {
+      throw new Error(`${key}.pixelDifferenceCount 必须 >= 4`);
     }
     const effectTargets = item.targetEntityIds;
     const selectedTargets = item.selectedResultTargetEntityIds;
