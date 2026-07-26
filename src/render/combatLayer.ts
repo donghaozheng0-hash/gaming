@@ -17,6 +17,7 @@ import type {
 } from "../game/battle/combat/CombatSimulation";
 import type { GeneratedMap, Vec2 } from "../game/battle/map/MapGenerator";
 import type { EventBus } from "../game/events/EventBus";
+import { addCombatEffects } from "./combatEffects";
 import { canvasToWorld } from "./mapping";
 
 interface CombatLayerDeps {
@@ -39,6 +40,7 @@ interface HpBar {
 }
 
 export function addCombatLayer(scene: Scene, deps: CombatLayerDeps): void {
+  const combatEffects = addCombatEffects(scene, { config: deps.config, bus: deps.bus });
   const monsterMeshes = new Map<number, Mesh>();
   const materialCache = new Map<string, StandardMaterial>();
   const shotLines: ShotLine[] = [];
@@ -89,6 +91,7 @@ export function addCombatLayer(scene: Scene, deps: CombatLayerDeps): void {
 
   scene.onDisposeObservable.add(() => {
     unsubscribeFired();
+    combatEffects.dispose();
   });
 }
 

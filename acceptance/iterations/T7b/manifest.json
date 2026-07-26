@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 3,
+  "version": "T7b",
+  "taskId": "T7B-EFFECTS-01",
+  "sourceCommit": "c11156315f2e5078a3e69d0f0d86226c8f6f6f79",
+  "repository": {
+    "origin": "https://github.com/donghaozheng0-hash/gaming.git",
+    "forbiddenBranches": ["main", "master"]
+  },
+  "trustedSupervisorFiles": [
+    "acceptance/iterations/T7b/contract.json",
+    "acceptance/iterations/T7b/manifest.json",
+    "docs/briefs/T7b.md",
+    "docs/iterations/T7B/DISPATCH.md",
+    "docs/iterations/T7B/PROJECT_BOOK.md",
+    "docs/iterations/T7B/RELEASE_RECORD.md",
+    "docs/iterations/T7B/REVIEW_LOG.md",
+    "docs/iterations/T7B/SUPERVISOR_MANUAL.md",
+    "scripts/t7b-browser-evidence.mjs",
+    "scripts/t7b-finalize-acceptance.mjs",
+    "scripts/t7b-negative-probes.mjs",
+    "scripts/t7b-quality-gate.mjs",
+    "scripts/t7b-replay-evidence.mjs",
+    "scripts/t7b-technical-acceptance.mjs",
+    "scripts/verify-t7b-boundary.mjs",
+    "tests/t7b.effects.gate.test.ts"
+  ],
+  "protectedPrefixes": [
+    ".agents/",
+    ".claude/",
+    ".codex/",
+    ".github/",
+    "acceptance/",
+    "docs/",
+    "scripts/",
+    "tests/"
+  ],
+  "protectedExactPaths": [
+    ".gitignore",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "package.json",
+    "package-lock.json",
+    "tsconfig.json",
+    "vite.config.ts",
+    "vitest.config.ts"
+  ],
+  "engineerAllowedPaths": [
+    "src/config/schema/visual.ts",
+    "src/config/visual.json",
+    "src/game/battle/combat/CombatSimulation.ts",
+    "src/game/battle/combat/effectEngine.ts",
+    "src/game/events/EventBus.ts",
+    "src/render/combatEffects.ts",
+    "src/render/combatLayer.ts"
+  ],
+  "requiredDeliverables": [
+    "src/game/battle/combat/effectEngine.ts",
+    "src/render/combatEffects.ts"
+  ],
+  "requiredImplementationSeams": [
+    {
+      "path": "src/game/battle/combat/CombatSimulation.ts",
+      "class": "CombatSimulation",
+      "method": "applyDamage",
+      "purpose": "全部 shield/HP 扣减的唯一落账入口与 event-only 负向探针 seam"
+    }
+  ],
+  "requiredNamedImports": [
+    {
+      "path": "src/game/battle/combat/CombatSimulation.ts",
+      "module": "./effectEngine",
+      "purpose": "锁定 CombatSimulation -> effectEngine 静态接线并支持断线负向探针"
+    },
+    {
+      "path": "src/render/combatLayer.ts",
+      "module": "./combatEffects",
+      "purpose": "锁定 combatLayer -> combatEffects 静态接线并支持断线负向探针"
+    }
+  ],
+  "candidatePolicy": {
+    "cleanWorktreeRequired": true,
+    "committedCandidateRequired": true,
+    "nonEmptyCommitRangeRequired": true,
+    "allowedExistingFileMode": "same-as-supervisor",
+    "allowedNewFileMode": "100644",
+    "engineerEphemeralPaths": []
+  },
+  "engineerGateStages": [
+    "git replace and tree integrity",
+    "role boundary",
+    "fresh candidate checkout",
+    "fresh candidate binding",
+    "trusted dependency install",
+    "locked T7 CombatSimulation methods",
+    "required deliverables",
+    "forbidden patterns",
+    "visual contract",
+    "baseline preservation",
+    "isolation",
+    "config tables",
+    "typescript",
+    "t7b effects",
+    "full regression",
+    "build"
+  ],
+  "finalAcceptanceStages": [
+    "engineer gate bound to I",
+    "deterministic replay",
+    "no-draw settle replay",
+    "negative probes",
+    "browser evidence",
+    "debt measurements",
+    "machine evidence bound to I",
+    "L4 correctness",
+    "L4 scope and cleanup",
+    "supervisor finalizer",
+    "user release approval outside automation"
+  ],
+  "trustedExecution": {
+    "dependencyInstall": "npm ci --ignore-scripts in supervisor-created temporary checkout",
+    "engineerNodeModulesForbidden": true,
+    "engineerBuildOutputForbidden": true
+  },
+  "lockedCombatSimulation": {
+    "path": "src/game/battle/combat/CombatSimulation.ts",
+    "sourceCommit": "c11156315f2e5078a3e69d0f0d86226c8f6f6f79",
+    "methods": [
+      {
+        "name": "isFieldCleared",
+        "sha256": "7991491f7c1eacdedba10c55f683cb2c471d59d53f29f75144a881670f4afa76",
+        "reason": "T7 SETTLE 判定保持不变，pending 清理由 step 相位完成"
+      },
+      {
+        "name": "snapshot",
+        "sha256": "2ac354fbd7fa60df961475c090b0ba90ca5c8dc5c21047dacdd392d197457d93",
+        "reason": "T7 结算快照公开字段保持不变"
+      },
+      {
+        "name": "applyRuneUpgrade",
+        "sha256": "99f8e045df8954b625d45b7da1b2f0d2266a52cd7ff76093b9c9bcd92d833cc6",
+        "reason": "T7 灵机升级语义不可夹带修改"
+      },
+      {
+        "name": "applyFusion",
+        "sha256": "c231f615d08c23d85f84a5c9a43e0cfb2b48f2a34019ce4d3d377c3779d7776a",
+        "reason": "T7 融合挂载公开语义不可夹带修改"
+      },
+      {
+        "name": "submitDraw",
+        "sha256": "fe517610c8b956797a5ccdc992d0d7b90bebcc6f1b2121744f129e6a24a21ab8",
+        "reason": "T7 画符评分、冷却与下一发增益语义不可夹带修改"
+      },
+      {
+        "name": "getDrawCooldown",
+        "sha256": "a2f5258906350bab1f8ae268741709043d8335783f1c3d62941b0291f3b014c5",
+        "reason": "T7 画符冷却查询语义不可夹带修改"
+      },
+      {
+        "name": "resolveXiangshengMultiplier",
+        "sha256": "6371e53bef3f415049cfafd77f8c18bf7937e126157d9b44807a3f1f3b1665b4",
+        "reason": "T7 五行相生计算保持不变；B4 规范顺序所在文件由默认拒绝边界整文件保护"
+      },
+      {
+        "name": "wavesCleared",
+        "sha256": "2caaef87dd00fd40659021453b6dbfd43a6ca87e89c5db65a12004da52cf60b4",
+        "reason": "T7 债 #5 已锁定的实际清波语义保持不变"
+      },
+      {
+        "name": "isWaveSpawnComplete",
+        "sha256": "7169c9d4faafb5bd0fe0b0d3923ea32060f28455851f38850463c4db8cef03ce",
+        "reason": "T7 清波计数前提保持不变"
+      },
+      {
+        "name": "recordWaveResolution",
+        "sha256": "3948336488b040fd0b949838f12ff1594ac6943600c5c223d53479f5e67de2d3",
+        "reason": "T7 击杀与漏怪的波归属账本保持不变"
+      },
+      {
+        "name": "requireTower",
+        "sha256": "409e8932d5fb49f8fa28d73c1b40c783fe1e446c29fdf3caf9dafcdcebefed67",
+        "reason": "B3 属独立 v0.7.1 补丁，T7b 禁止顺手修 slotIndex 语义"
+      }
+    ]
+  },
+  "negativeProbePolicy": {
+    "expectedCollectedTests": 20,
+    "probes": {
+      "noop": {
+        "requiredFailedTests": [
+          "bonus_vs_tag 精确匹配标签，倍率由配置驱动",
+          "aoe 包含主目标并按稳定顺序执行 maxTargets"
+        ]
+      },
+      "event-only": {
+        "requiredFailedTests": [
+          "shield_damage_multiplier 只增强盾层并按基础预算结转 HP",
+          "combat.effect results 必须逐目标绑定真实状态差分"
+        ]
+      },
+      "disconnect-sim-engine": {
+        "requiredFailedTests": [
+          "bonus_vs_tag 精确匹配标签，倍率由配置驱动",
+          "thunder 逐跳最近目标并按指数 jumpDecay 衰减"
+        ]
+      },
+      "disconnect-event-renderer": {
+        "requiredFailedTests": [
+          "combatEffects 绑定 effectInstanceId，按配置寿命销毁并在 dispose 后退订"
+        ]
+      }
+    }
+  },
+  "finalEvidenceFiles": {
+    "deterministicReplay": "deterministic-replay.json",
+    "noDrawSettle": "no-draw-settle.json",
+    "negativeProbes": "negative-probes.json",
+    "browser": "browser-evidence.json",
+    "machineEvidence": "machine-evidence.json",
+    "l4Correctness": "l4-correctness.json",
+    "l4CorrectnessRaw": "l4-correctness.raw.txt",
+    "l4ScopeCleanup": "l4-scope-cleanup.json",
+    "l4ScopeCleanupRaw": "l4-scope-cleanup.raw.txt",
+    "debtMeasurements": "debt-measurements.json",
+    "technicalAcceptance": "technical-acceptance.json"
+  },
+  "l4Policy": {
+    "reportsMustPostdateMachineEvidence": true,
+    "reviewerRole": "independent-l4",
+    "provenance": "COLLABORATION_TASK_CAPTURED_BY_SUPERVISOR",
+    "angles": {
+      "correctness": {
+        "report": "l4-correctness.json",
+        "rawOutput": "l4-correctness.raw.txt",
+        "requiredChecks": [
+          "step phase and off-by-one",
+          "damage ownership and state truth",
+          "determinism and lifecycle IDs",
+          "native/fusion merge and frozen candidates",
+          "replay/browser evidence consistency"
+        ]
+      },
+      "scope-cleanup": {
+        "report": "l4-scope-cleanup.json",
+        "rawOutput": "l4-scope-cleanup.raw.txt",
+        "requiredChecks": [
+          "seven-path scope and supervisor immutability",
+          "locked T7/B3/B4 methods",
+          "dead code and forbidden patterns",
+          "renderer subscription and mesh disposal",
+          "config-only visual change and dependency hygiene"
+        ]
+      }
+    }
+  },
+  "baselineTestCount": 80,
+  "expectedT7bTestCount": 20,
+  "expectedFullTestCount": 100
+}

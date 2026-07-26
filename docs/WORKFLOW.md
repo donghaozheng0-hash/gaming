@@ -78,3 +78,24 @@ Next Codex task:
 - **判定**：**合理修正，保留**（非搬门柱）。原写法是**假失败**：单怪时 slot1(qing_teng) 抢刀致锚点符 slot0(fen_tian) 无目标不开火，且 90 步不够怪走进射程。
 - **自证（双向变异）**：①回退到旧值（1怪+90步）在**正确 SUT** 上 5 用例 FAIL → 证明改动确在修真 bug、载荷有效；②在放宽后的尺子上注入真 SUT 缺陷（画符加成被吞 `pendingDrawBonus` 恒取 base）→ 画符两用例仍 FAIL → 证明 3000 步窗**未掩盖** SUT 错误、断言仍咬。射击节奏/冷却/射程钳制的正向覆盖另由 `combat.gate` 保。
 - **纪律补记**：此改动本应由 Claude 起草而非混在 Codex 施工 diff 里（违反纪律二/三的顺序）。Codex 越权改尺子应在 `codex-build.sh` 尺子完整性门禁拦下——本轮未经该脚本派工是流程缺口，已登记；后续 T7 返工须走干净派工链。
+
+### 2026-07-26 · T7b `SPEC_ERRATA_T7B_r1` · 三项受控战场夹具勘误（用户事前批准）
+- **触发**：正确 T7b 实现首次消费青藤 `45% / 2s` slow 后，全量回归出现 3 条旧夹具假失败；source/S/I 的旧尺子 blob 同为 `2828ff60007fcf1208d3311dcc8505f666db9a85`，施工者未触尺。
+- **变更**：两条雷融合伤害锚点补齐历史遗漏的 `singleMonsterWave → anchorWave`；债 #5 败局 wave2 载荷 `fast_yao 40 → 80`，并修正陈旧的“6 只”注释。测试名、全部 `expect(...)`、`192/84`、`victory=false`、`wavesDispatched=2`、`wavesCleared=1` 均不变。
+- **判定**：**监督标准勘误，非玩法调数、非实现返工、非搬门柱**。详见 `docs/iterations/T7B/SPEC_ERRATA_T7B_r1.md`。
+- **自证**：正确 I 已通过 T7b `20/20`，旧夹具全量 `97/100`；勘误夹具恢复 interaction `16/16`、全量 `100/100`、TypeScript clean。临时把雷融合倍率破坏为 1 时两条分别以 `120 != 192/84` 转红；临时把 `wavesCleared` 破坏为已派发波数时以 `2 != 1` 转红。新 I_r1 仍须重跑并绑定正式 hash。
+- **角色纪律**：本次改尺只发生在用户批准的新 supervisor 提交；旧 S/I 冻结。engineer 从新 S_r1 重放原两项业务提交，仍只拥有原 manifest 七路径，任何监督文件变化立即 FAIL。
+
+### 2026-07-26 · T7b `SPEC_ERRATA_T7B_r2` · production 浏览器证据夹具勘误（用户事前批准）
+- **触发**：I_r1 已通过 T7b `20/20`、全量 `100/100`、TypeScript、build、七路径边界与负向变异，但浏览器证据暴露三项监督标准缺陷：初始提交沿用的 `/favicon.ico` 404 被当作 T7b 回归；disposed scheduled mesh 的 metadata 被 Babylon 清空后遭事后误判；同步首帧未等待 shader ready，导致非空 PNG 实为 clearColor 空画布。
+- **变更**：仅修 supervisor-owned browser harness 及其双重校验器。临时 Vite build 给两个入口注入 data favicon；console 保存 URL/location/page；创建当帧快照 effect ID、cleanup 仍查真实 mesh；证据帧 delta=0 并等待 `scene.whenReadyAsync()`；对同一 state 做 effect-on/off framebuffer 差分，每案要求 `pixelDifferenceCount>=4`；technical acceptance 与 finalizer 均独立复核新字段。
+- **判定**：**监督标准勘误，非实现返工、非视觉调数、非放宽门禁**。PROJECT_BOOK、SUPERVISOR_MANUAL、contract、manifest、测试、配置、T7/B3/B4 与七个业务文件均不修改。
+- **自证**：精确 I_r1 一次性原型得到 8/8 节点核算与 8/8 像素证明通过；桌面雷/冰/毒/延迟差异像素分别为 `22/192/6/174`，移动为 `18/133/4/115`；console/page/request/HTTP 全零，cleanup 后节点为 0。原型只证明修法，不作为正式证据；新 I_r2 必须重新跑并绑定新 S/I/tree。
+- **角色纪律**：只在用户批准的新 supervisor 提交形成 S_r2；S_r1/I_r1 冻结。engineer 从 S_r2 原样重放 I_r1 的两项提交，仍只拥有七路径且最终业务 blob 必须与 I_r1 逐字相同；任何监督文件变化立即 FAIL。
+
+### 2026-07-26 · T7b `SPEC_ERRATA_T7B_r3` · L4 生命周期/因果覆盖补全（用户事前批准）
+- **触发**：I_r2 的机器门禁、回放、负向探针与 production 浏览器证据全部通过，但机器证据之后的独立 L4 correctness 发现共享状态部分结束会提前发 terminal、毒刷新直接差分丢失及多目标部分刷新错误合并 attack 因果；L4 FAIL 优先，finalizer 未运行。
+- **变更**：只在 S_r3 新增两份 r3 勘误/派工、追加本登记，并增强 T7b 现有 slow/aura/ice/poison/renderer 五个测试用例；总数仍为 `20 it`。锁定跨调用同 ID terminal 累积、`cancelled > expired`、terminal attackId 取生命周期首次建立值、毒刷新直接 applied/direct-kill、`dueStep+ID+attackId` 跳伤分组与同帧渲染事务。
+- **判定**：**既有 PROJECT_BOOK 语义的可执行补全与实现小修，不是 T7 规则书、玩法数值、B3/B4 或框架变更**。PROJECT_BOOK、SUPERVISOR_MANUAL、brief、contract、manifest、scripts、配置、公式与 EventBus payload 均不修改。
+- **反搬门柱**：新夹具必须在冻结 I_r2 上针对已复现缺陷转红，并在 I_r3 最小修复后 `20/20`；原无刷新六跳、伤害锚点和其余 15 用例继续咬合。正式全量门禁、回放、负向探针、浏览器证据与两路 L4 必须全部重跑，r2 PASS 不得复用。
+- **角色纪律**：S_r2/I_r2 与旧证据冻结；S_r3 只拥有批准的四个监督路径。工程师从 S_r3 重放 r2 两项提交后，只能用第三个提交修改 `CombatSimulation.ts` 与 `combatEffects.ts`；其余五个业务 blob 与 I_r2 相同。任何监督文件变化立即 FAIL。

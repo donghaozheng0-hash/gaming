@@ -316,7 +316,7 @@ describe("T7 · 融合(2.9/6.5):雷=木+火,克制表取代五行克制", () => 
     const rngValues = [0.25, 0.25, 0.65, 0.65, 0.25, 0.65];
     let rngAt = 0;
     const rng = () => rngValues[rngAt++ % rngValues.length];
-    const { simulation, bus, loadout } = await riggedBattle(config, [1, 2, 3, 4, 5, 6, 7].map(singleMonsterWave));
+    const { simulation, bus, loadout } = await riggedBattle(config, [1, 2, 3, 4, 5, 6, 7].map(anchorWave));
     const { RunProgression } = await load(progressionPath);
     const run = new RunProgression({ config, bus, rng, simulation, loadout });
     let fused: any = null;
@@ -347,7 +347,7 @@ describe("T7 · 融合(2.9/6.5):雷=木+火,克制表取代五行克制", () => 
     config.monsters.monsters.find((m: any) => m.id === "normal_yaobing").defaultElements = ["earth"];
     const rngValues = [0.25, 0.25, 0.65, 0.65, 0.25, 0.65];
     let rngAt = 0;
-    const { simulation, bus, loadout } = await riggedBattle(config, [1, 2, 3, 4, 5, 6, 7].map(singleMonsterWave));
+    const { simulation, bus, loadout } = await riggedBattle(config, [1, 2, 3, 4, 5, 6, 7].map(anchorWave));
     const { RunProgression } = await load(progressionPath);
     const run = new RunProgression({ config, bus, rng: () => rngValues[rngAt++ % rngValues.length], simulation, loadout });
     for (let index = 1; index <= 7; index += 1) bus.emit("wave.ended", { index });
@@ -364,10 +364,10 @@ describe("T7 · 融合(2.9/6.5):雷=木+火,克制表取代五行克制", () => 
 describe("T7 · 债#5:wavesCleared=完全清场口径;wavesDispatched=计时器口径", () => {
   it.skipIf(!ready)("第 1 波全清、第 2 波存活漏怪判负 → wavesCleared=1,wavesDispatched=2", async () => {
     const config = await clonedConfig();
-    // 第 1 波 1 只弱怪(会被击杀);第 2 波 6 只快怪(漏怪磨死阵眼)
+    // 第 1 波 1 只弱怪(会被击杀);第 2 波 80 只快怪(漏怪磨死阵眼)
     const waves = [
       { index: 1, entries: [{ monsterPoolIds: ["normal_yaobing"], totalCount: 1 }], spawnIntervalSeconds: 0 },
-      { index: 2, entries: [{ monsterPoolIds: ["fast_yao"], totalCount: 40 }], spawnIntervalSeconds: 1 },
+      { index: 2, entries: [{ monsterPoolIds: ["fast_yao"], totalCount: 80 }], spawnIntervalSeconds: 1 },
     ];
     const { simulation, bus } = await riggedBattle(config, waves);
     const { BattleController } = await load(resolve(here, "../src/game/battle/BattleController.ts"));

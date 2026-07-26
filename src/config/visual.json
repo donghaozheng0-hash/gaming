@@ -105,7 +105,16 @@
       "coreHpBarWidthCanvasUnits": 180,
       "coreHpBarHeightCanvasUnits": 18,
       "coreHpBarLiftCanvasUnits": 110,
-      "coreHpBarThicknessCanvasUnits": 6
+      "coreHpBarThicknessCanvasUnits": 6,
+      "effects": {
+        "strokeWidthCanvasUnits": 5,
+        "ringWidthCanvasUnits": 8,
+        "liftCanvasUnits": 56,
+        "burstLifetimeSeconds": 0.5,
+        "statusPulseSeconds": 0.8,
+        "opacity": 0.72,
+        "segments": 24
+      }
     }
   },
   "battleUi": {
