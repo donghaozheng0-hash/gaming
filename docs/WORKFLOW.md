@@ -78,3 +78,10 @@ Next Codex task:
 - **判定**：**合理修正，保留**（非搬门柱）。原写法是**假失败**：单怪时 slot1(qing_teng) 抢刀致锚点符 slot0(fen_tian) 无目标不开火，且 90 步不够怪走进射程。
 - **自证（双向变异）**：①回退到旧值（1怪+90步）在**正确 SUT** 上 5 用例 FAIL → 证明改动确在修真 bug、载荷有效；②在放宽后的尺子上注入真 SUT 缺陷（画符加成被吞 `pendingDrawBonus` 恒取 base）→ 画符两用例仍 FAIL → 证明 3000 步窗**未掩盖** SUT 错误、断言仍咬。射击节奏/冷却/射程钳制的正向覆盖另由 `combat.gate` 保。
 - **纪律补记**：此改动本应由 Claude 起草而非混在 Codex 施工 diff 里（违反纪律二/三的顺序）。Codex 越权改尺子应在 `codex-build.sh` 尺子完整性门禁拦下——本轮未经该脚本派工是流程缺口，已登记；后续 T7 返工须走干净派工链。
+
+### 2026-07-26 · T7b `SPEC_ERRATA_T7B_r1` · 三项受控战场夹具勘误（用户事前批准）
+- **触发**：正确 T7b 实现首次消费青藤 `45% / 2s` slow 后，全量回归出现 3 条旧夹具假失败；source/S/I 的旧尺子 blob 同为 `2828ff60007fcf1208d3311dcc8505f666db9a85`，施工者未触尺。
+- **变更**：两条雷融合伤害锚点补齐历史遗漏的 `singleMonsterWave → anchorWave`；债 #5 败局 wave2 载荷 `fast_yao 40 → 80`，并修正陈旧的“6 只”注释。测试名、全部 `expect(...)`、`192/84`、`victory=false`、`wavesDispatched=2`、`wavesCleared=1` 均不变。
+- **判定**：**监督标准勘误，非玩法调数、非实现返工、非搬门柱**。详见 `docs/iterations/T7B/SPEC_ERRATA_T7B_r1.md`。
+- **自证**：正确 I 已通过 T7b `20/20`，旧夹具全量 `97/100`；勘误夹具恢复 interaction `16/16`、全量 `100/100`、TypeScript clean。临时把雷融合倍率破坏为 1 时两条分别以 `120 != 192/84` 转红；临时把 `wavesCleared` 破坏为已派发波数时以 `2 != 1` 转红。新 I_r1 仍须重跑并绑定正式 hash。
+- **角色纪律**：本次改尺只发生在用户批准的新 supervisor 提交；旧 S/I 冻结。engineer 从新 S_r1 重放原两项业务提交，仍只拥有原 manifest 七路径，任何监督文件变化立即 FAIL。
