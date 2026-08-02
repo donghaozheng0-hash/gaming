@@ -27,9 +27,17 @@
     "tests/t8.mobile.gate.test.ts"
   ],
   "supervisorPolicy": {
-    "singleDirectChildOfSourceRequired": true,
+    "lockedBaselineCommit": "2f5407aa17b2b8b0f40dd8e488c8a57d8cf9c71a",
+    "lockedBaselineDirectChildOfSourceRequired": true,
+    "singleErrataCommitRequired": true,
+    "errataChangedPaths": [
+      "acceptance/iterations/T8-INF-02/manifest.json",
+      "docs/iterations/T8/SUPERVISOR_REPORT_T8_INF_02_DRAFT.md",
+      "scripts/verify-t8-inf-02-boundary.mjs",
+      "tests/t8.mobile.gate.test.ts"
+    ],
     "businessSourceChangesForbidden": true,
-    "changedPathsMustEqualTrustedSupervisorFiles": true
+    "lockedChangedPathsMustEqualTrustedSupervisorFiles": true
   },
   "protectedPrefixes": [
     ".agents/",

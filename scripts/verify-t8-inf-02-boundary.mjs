@@ -47,9 +47,9 @@ if (args.expectedHead !== undefined && engineerCommit !== args.expectedHead) {
   fail(`engineer HEAD 漂移: expected=${args.expectedHead}, actual=${engineerCommit}`);
 }
 if (gitStatus(target, ["merge-base", "--is-ancestor", supervisorCommit, engineerCommit]) !== 0) {
-  fail(`S 不是 I 祖先: S=${supervisorCommit}, I=${engineerCommit}`);
+  fail(`E 不是 I 祖先: E=${supervisorCommit}, I=${engineerCommit}`);
 }
-if (engineerCommit === supervisorCommit) fail("工程候选不能等于 S；施工 diff 为空");
+if (engineerCommit === supervisorCommit) fail("工程候选不能等于 E；施工 diff 为空");
 const branchResult = gitResult(target, ["symbolic-ref", "--quiet", "--short", "HEAD"], [0, 1]);
 const branch = branchResult.status === 0 ? branchResult.stdout.trim() : "(detached)";
 if (manifest.repository.forbiddenBranches.includes(branch)) fail(`禁止在集成分支施工: ${branch}`);
@@ -73,10 +73,10 @@ verifyProtectedPaths(target, supervisorCommit, engineerCommit);
 const netChanges = readNameStatus(
   gitBuffer(target, ["diff", "--name-status", "-z", "--find-renames", supervisorCommit, engineerCommit]),
 );
-if (netChanges.length === 0) fail("S..I 净差异为空");
+if (netChanges.length === 0) fail("E..I 净差异为空");
 const changed = new Set();
 const violations = [];
-inspectEngineerChanges(target, netChanges, violations, "net S..I", changed);
+inspectEngineerChanges(target, netChanges, violations, "net E..I", changed);
 for (const required of manifest.requiredChangedPaths) {
   if (!changed.has(required)) violations.push(`unchanged ${required} · 必须形成真实施工 diff`);
 }
@@ -134,17 +134,23 @@ function inspectEngineerChanges(cwd, changes, violations, label, netChanged, com
 }
 
 function verifySupervisorRange(cwd, source, supervisor) {
+  const policy = manifest.supervisorPolicy;
+  const locked = gitText(cwd, ["rev-parse", "--verify", `${policy.lockedBaselineCommit}^{commit}`]);
   const commits = gitText(cwd, ["rev-list", "--reverse", `${source}..${supervisor}`], true)
     .split("\n")
     .filter(Boolean);
-  if (commits.length !== 1 || commits[0] !== supervisor) {
-    fail(`监督提交必须是 source 的单个直接子提交: ${commits.join(", ") || "empty"}`);
+  if (commits.length !== 2 || commits[0] !== locked || commits[1] !== supervisor) {
+    fail(`监督历史必须精确为 source -> locked S -> errata E: ${commits.join(", ") || "empty"}`);
   }
-  const parentRecord = gitText(cwd, ["rev-list", "--parents", "-n", "1", supervisor]).split(/\s+/);
-  if (parentRecord.length !== 2 || parentRecord[1] !== source) {
-    fail(`监督提交父节点不等于 source: ${parentRecord.join(" ")}`);
+  const lockedParents = gitText(cwd, ["rev-list", "--parents", "-n", "1", locked]).split(/\s+/);
+  if (lockedParents.length !== 2 || lockedParents[1] !== source) {
+    fail(`locked S 父节点不等于 source: ${lockedParents.join(" ")}`);
   }
-  const changes = readNameStatus(gitBuffer(cwd, ["diff", "--name-status", "-z", "--find-renames", source, supervisor]));
+  const errataParents = gitText(cwd, ["rev-list", "--parents", "-n", "1", supervisor]).split(/\s+/);
+  if (errataParents.length !== 2 || errataParents[1] !== locked) {
+    fail(`errata E 父节点不等于 locked S: ${errataParents.join(" ")}`);
+  }
+  const changes = readNameStatus(gitBuffer(cwd, ["diff", "--name-status", "-z", "--find-renames", source, locked]));
   const trusted = new Set(manifest.trustedSupervisorFiles);
   const changed = new Set();
   const violations = [];
@@ -158,7 +164,28 @@ function verifySupervisorRange(cwd, source, supervisor) {
   for (const path of trusted) {
     if (!changed.has(path)) violations.push(`unchanged ${path} · 锁定监督包缺项`);
   }
-  if (violations.length > 0) fail(`监督者 source..S 边界失败:\n${violations.join("\n")}`);
+  if (violations.length > 0) fail(`监督者 source..locked S 边界失败:\n${violations.join("\n")}`);
+
+  const errataChanges = readNameStatus(
+    gitBuffer(cwd, ["diff", "--name-status", "-z", "--find-renames", locked, supervisor]),
+  );
+  const allowedErrata = new Set(policy.errataChangedPaths);
+  const actualErrata = new Set();
+  const errataViolations = [];
+  for (const change of errataChanges) {
+    if (change.status !== "M") {
+      errataViolations.push(`${change.status} ${change.paths.join(" -> ")} · errata 只允许修改既有监督文件`);
+    }
+    for (const path of change.paths) {
+      actualErrata.add(path);
+      if (!allowedErrata.has(path)) errataViolations.push(`${change.status} ${path} · 不在 errata 白名单`);
+      if (!trusted.has(path)) errataViolations.push(`${change.status} ${path} · 不在可信监督文件集合`);
+    }
+  }
+  for (const path of allowedErrata) {
+    if (!actualErrata.has(path)) errataViolations.push(`unchanged ${path} · errata 缺项`);
+  }
+  if (errataViolations.length > 0) fail(`监督者 locked S..errata E 边界失败:\n${errataViolations.join("\n")}`);
 }
 
 function verifyRegularFile(cwd, path, violations) {
@@ -173,7 +200,7 @@ function verifyRegularFile(cwd, path, violations) {
 
 function scanForbiddenPatterns(cwd, changedPaths, violations) {
   for (const path of changedPaths) {
-    scanTextForbiddenPatterns(path, readFileSync(resolve(cwd, path), "utf8"), violations, "net S..I");
+    scanTextForbiddenPatterns(path, readFileSync(resolve(cwd, path), "utf8"), violations, "net E..I");
   }
 }
 

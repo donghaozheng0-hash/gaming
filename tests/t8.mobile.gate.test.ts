@@ -30,16 +30,17 @@ async function fixture(width: number, height: number, seed = 8): Promise<any> {
   const { calculateBattlefieldFraming } = await load(framingPath);
   const config = loadGameConfig();
   const map = generateMap({ config, seed });
-  const engine = new BAB.NullEngine({
+  const engineOptions = {
     renderWidth: width,
     renderHeight: height,
     textureSize: 512,
     deterministicLockstep: false,
     lockstepMaxSteps: 4,
-  });
+  };
+  const engine = new BAB.NullEngine(engineOptions);
   const scene = createBattleScene(engine, { config, map });
   scene.render();
-  return { BAB, calculateBattlefieldFraming, config, map, engine, scene, seed };
+  return { BAB, calculateBattlefieldFraming, config, map, engine, engineOptions, scene, seed };
 }
 
 function projectionProof(f: any, margin = battlefieldEdgeMarginPx): any {
@@ -209,7 +210,9 @@ describe("T8-INF-02 · 真实场景投影", () => {
     const f = await fixture(1280, 720);
     const radii: number[] = [];
     for (const [width, height] of [[390, 844], [844, 390], [390, 844]]) {
-      f.engine.setSize(width, height, true);
+      f.engineOptions.renderWidth = width;
+      f.engineOptions.renderHeight = height;
+      f.engine.onResizeObservable.notifyObservers(f.engine);
       f.scene.render();
       const proof = projectionProof(f);
       expect(proof.complete).toBe(true);

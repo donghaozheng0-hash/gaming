@@ -1,6 +1,6 @@
 # T8-INF-02 开工监督报告
 
-状态：`SPEC_LOCKED / 业务施工未开始`
+状态：`SPEC_LOCKED / ERRATA-01_LOCKED / 业务施工未开始`
 
 ## 已确认事实
 
@@ -25,3 +25,12 @@
 ## 当前结论
 
 用户已逐条批准监督线；监督包转为 `SPEC_LOCKED`。只有形成锁定 S 后，业务施工才可从 S 创建独立 engineer worktree。
+
+## ERRATA-01 · NullEngine resize 夹具
+
+- 发现时点：锁定 S `2f5407aa17b2b8b0f40dd8e488c8a57d8cf9c71a` 形成后、业务施工第一行代码写入前。
+- 复现证据：Babylon.js `9.14.0` 的无画布 `NullEngine.setSize()` 返回 `false`，调用前后 `getRenderWidth()/getRenderHeight()` 均保持 `1280×720`。
+- 影响：原第 5 项“同一 scene 横竖往返”无法观察尺寸变化，正常实现也会得到三个相同半径；施工者不得通过 monkey patch 引擎规避。
+- 修正：测试夹具保留传给 `NullEngine` 的 options，逐步更新其 `renderWidth/renderHeight` 并通知 resize observable，再渲染同一 scene。
+- 审计链：原 S 永久不改；唯一 supervisor errata E 必须直接接在 S 后，且只能修改 manifest、本报告、边界脚本与该测试。工程 I 必须从 E 继续。
+- 不变项：6/116 数量、全部阈值、固定 seed、resize 顺序、工程五路径白名单、三项必改文件、HUD/平台红线均不变。
