@@ -99,3 +99,9 @@ Next Codex task:
 - **判定**：**既有 PROJECT_BOOK 语义的可执行补全与实现小修，不是 T7 规则书、玩法数值、B3/B4 或框架变更**。PROJECT_BOOK、SUPERVISOR_MANUAL、brief、contract、manifest、scripts、配置、公式与 EventBus payload 均不修改。
 - **反搬门柱**：新夹具必须在冻结 I_r2 上针对已复现缺陷转红，并在 I_r3 最小修复后 `20/20`；原无刷新六跳、伤害锚点和其余 15 用例继续咬合。正式全量门禁、回放、负向探针、浏览器证据与两路 L4 必须全部重跑，r2 PASS 不得复用。
 - **角色纪律**：S_r2/I_r2 与旧证据冻结；S_r3 只拥有批准的四个监督路径。工程师从 S_r3 重放 r2 两项提交后，只能用第三个提交修改 `CombatSimulation.ts` 与 `combatEffects.ts`；其余五个业务 blob 与 I_r2 相同。任何监督文件变化立即 FAIL。
+
+### 2026-08-02 · T8-INF-01 · 无限主流程红灯尺子与独立浏览器证据（待用户批准）
+- **触发**：R9 已锁定“无限爬塔为唯一主流程”，旧 T8 三关主线 backlog 与契约已机器阻断；施工前必须把新主流程转成可执行尺子。
+- **新增尺子**：`tests/t8.infinite.gate.test.ts` 恰好 10 条；`verify-t8-boundary.mjs` 锁七路径与监督零改；`t8-quality-gate.mjs` 在临时 checkout 跑 balance/isolation/config/ts/T8 10/10/全量 110/110/build；`t8-browser-evidence.mjs` 独立生成双视口 WebGL2 证据。
+- **标准边界**：本批只验无限入口、单层真实战斗、胜负推进、本地最高深度和换层清理；副本、疲劳恢复、养成涨战力、登录与正式主界面明确不在本子任务。
+- **反搬门柱**：监督包批准锁定后保持 append-only；任何接口或路径错误只能新增 `SPEC_ERRATA_T8_INF_01_rN` 并重新批准，施工者不得修改尺子。

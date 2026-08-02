@@ -248,6 +248,34 @@
         "由施工者修改本契约或任何 R9 监督文件以解除阻断"
       ]
     },
+    "T8-INF-01": {
+      "title": "无限爬塔最小主循环（正式子任务；完整标准见 acceptance/iterations/T8）",
+      "requires": [
+        "dependencies",
+        "isolation",
+        "config tables",
+        "typescript",
+        "test",
+        "build"
+      ],
+      "evidence": [
+        "监督者生成的 1280×720 与 390×844 浏览器证据：无限入口、开始按钮中心命中、真实 T7 战场、WebGL2、零错误、零遮挡",
+        "专用 t8-quality-gate 证明 T8 10/10、全量 110/110，并绑定 source/S/I/tree"
+      ],
+      "definitionOfDone": [
+        "无限爬塔是唯一主流程，运行身份为 infinite:<depth>，不出现 1-x 主线语义",
+        "胜利只推进一层并保存最高深度；失败、重复和过期结算不能误推进",
+        "刷新恢复 highestClearedDepth+1；坏存档失败快而响",
+        "玩家战力与 R(d) 敌方战力通过可选兼容接缝解耦；T7/T7b 零回退",
+        "换层释放旧 scene、tick、DOM 与订阅，任何时刻只有一个活动战斗会话"
+      ],
+      "forbidden": [
+        "修改七路径白名单外文件、监督文件、配置、公式、旧 gate 或依赖",
+        "实现副本、疲劳恢复、养成涨战力、登录或正式主界面",
+        "Math.random/Date.now/performance.now/as any/@ts-ignore/skip/todo/only",
+        "推送、PR、合并、tag 或直接修改 main"
+      ]
+    },
     "T9": {
       "title": "无限模式配置层落地（承伤相对式 + infinite/dungeons/fatigue 三表）",
       "requires": [

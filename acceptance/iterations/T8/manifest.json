@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "version": "T8",
+  "taskId": "T8-INF-01",
+  "sourceCommit": "43f80719f996d8a58fb7271581771f49a84d318d",
+  "repository": {
+    "origin": "https://github.com/donghaozheng0-hash/gaming.git",
+    "forbiddenBranches": ["main", "master"]
+  },
+  "trustedSupervisorFiles": [
+    "acceptance/contracts.json",
+    "acceptance/iterations/T8/contract.json",
+    "acceptance/iterations/T8/manifest.json",
+    "docs/DESIGN_RULINGS.md",
+    "docs/WORKFLOW.md",
+    "docs/briefs/T8-INF-01.md",
+    "docs/iterations/T8/PROJECT_BOOK.md",
+    "docs/iterations/T8/REDLINES_T8_INF_01.md",
+    "docs/iterations/T8/DISPATCH_T8_INF_01.md",
+    "docs/iterations/T8/SUPERVISOR_MANUAL_T8_INF_01.md",
+    "scripts/verify-t8-boundary.mjs",
+    "scripts/t8-quality-gate.mjs",
+    "scripts/t8-browser-evidence.mjs",
+    "tests/t8.infinite.gate.test.ts"
+  ],
+  "protectedPrefixes": [
+    ".agents/",
+    ".claude/",
+    ".codex/",
+    ".github/",
+    "acceptance/",
+    "docs/",
+    "scripts/",
+    "tests/",
+    "src/config/",
+    "src/debug/",
+    "src/game/formulas/",
+    "src/render/"
+  ],
+  "protectedExactPaths": [
+    ".gitignore",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "index.html",
+    "package.json",
+    "package-lock.json",
+    "tsconfig.json",
+    "vite.config.ts",
+    "vitest.config.ts",
+    "src/app/BabylonApp.ts",
+    "src/game/battle/BattleController.ts",
+    "src/game/events/EventBus.ts",
+    "src/ui/BattleInteractionUI.ts",
+    "src/style.css"
+  ],
+  "engineerAllowedPaths": [
+    "src/main.ts",
+    "src/app/InfiniteGameRuntime.ts",
+    "src/app/LocalInfiniteProgressStore.ts",
+    "src/game/infinite/InfiniteRunController.ts",
+    "src/game/battle/combat/assembleBattle.ts",
+    "src/game/battle/combat/CombatSimulation.ts",
+    "src/ui/InfiniteRunUI.ts"
+  ],
+  "requiredDeliverables": [
+    "src/app/InfiniteGameRuntime.ts",
+    "src/app/LocalInfiniteProgressStore.ts",
+    "src/game/infinite/InfiniteRunController.ts",
+    "src/ui/InfiniteRunUI.ts"
+  ],
+  "candidatePolicy": {
+    "cleanWorktreeRequired": true,
+    "committedCandidateRequired": true,
+    "nonEmptyCommitRangeRequired": true,
+    "linearHistoryRequired": true,
+    "renamesCopiesDeletesForbidden": true,
+    "engineerEphemeralPaths": []
+  },
+  "testPolicy": {
+    "baselineFullTestCount": 100,
+    "expectedT8TestCount": 10,
+    "expectedFullTestCount": 110,
+    "zeroSkipTodoOnly": true
+  },
+  "browserEvidence": {
+    "fixedSeed": 8,
+    "requiredViewports": [
+      { "width": 1280, "height": 720, "deviceScaleFactor": 1 },
+      { "width": 390, "height": 844, "deviceScaleFactor": 1 }
+    ],
+    "requiresWebGL2": true,
+    "requiresCleanConsole": true,
+    "requiresCenterHit": true,
+    "requiresNoOverlap": true
+  },
+  "engineerGateStages": [
+    "role boundary",
+    "fresh candidate checkout",
+    "trusted dependency install",
+    "forbidden patterns",
+    "balance",
+    "isolation",
+    "config tables",
+    "typescript",
+    "t8 infinite gate",
+    "full regression",
+    "build"
+  ],
+  "finalAcceptanceStages": [
+    "engineer gate bound to I",
+    "browser evidence bound to I",
+    "L4 correctness",
+    "L4 scope and cleanup",
+    "supervisor evidence summary",
+    "user release approval outside automation"
+  ]
+}
