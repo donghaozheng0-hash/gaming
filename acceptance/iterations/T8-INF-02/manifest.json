@@ -29,12 +29,20 @@
   "supervisorPolicy": {
     "lockedBaselineCommit": "2f5407aa17b2b8b0f40dd8e488c8a57d8cf9c71a",
     "lockedBaselineDirectChildOfSourceRequired": true,
-    "singleErrataCommitRequired": true,
-    "errataChangedPaths": [
+    "firstErrataCommit": "112dff1faeee8e3ec800e7f3e149cf9570fd605d",
+    "firstErrataDirectChildOfLockedBaselineRequired": true,
+    "firstErrataChangedPaths": [
       "acceptance/iterations/T8-INF-02/manifest.json",
       "docs/iterations/T8/SUPERVISOR_REPORT_T8_INF_02_DRAFT.md",
       "scripts/verify-t8-inf-02-boundary.mjs",
       "tests/t8.mobile.gate.test.ts"
+    ],
+    "singleBrowserErrataCommitRequired": true,
+    "browserErrataChangedPaths": [
+      "acceptance/iterations/T8-INF-02/manifest.json",
+      "docs/iterations/T8/SUPERVISOR_REPORT_T8_INF_02_DRAFT.md",
+      "scripts/verify-t8-inf-02-boundary.mjs",
+      "scripts/t8-inf-02-browser-evidence.mjs"
     ],
     "businessSourceChangesForbidden": true,
     "lockedChangedPathsMustEqualTrustedSupervisorFiles": true

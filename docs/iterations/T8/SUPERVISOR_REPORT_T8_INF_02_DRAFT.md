@@ -1,6 +1,6 @@
 # T8-INF-02 开工监督报告
 
-状态：`SPEC_LOCKED / ERRATA-01_LOCKED / 业务施工未开始`
+状态：`SPEC_LOCKED / ERRATA-01-02_LOCKED / 业务施工已形成候选`
 
 ## 已确认事实
 
@@ -34,3 +34,12 @@
 - 修正：测试夹具保留传给 `NullEngine` 的 options，逐步更新其 `renderWidth/renderHeight` 并通知 resize observable，再渲染同一 scene。
 - 审计链：原 S 永久不改；唯一 supervisor errata E 必须直接接在 S 后，且只能修改 manifest、本报告、边界脚本与该测试。工程 I 必须从 E 继续。
 - 不变项：6/116 数量、全部阈值、固定 seed、resize 顺序、工程五路径白名单、三项必改文件、HUD/平台红线均不变。
+
+## ERRATA-02 · Playwright 多按钮 locator
+
+- 发现时点：工程 I `8c0ccb6cb3c9895e6fcc928789674e369ce947e6` 已通过 `ENGINEER_GATE_PASS` 后，production 浏览器走到画符选择器。
+- 复现证据：`.battle-ui-draw-selector button:not(:disabled)` 合法匹配冰棱、回春、焚天三个按钮；Playwright strict locator 在 `evaluate()` 前报 `resolved to 3 elements`。
+- 影响：脚本无法执行其既定语义“点击第一个可用画符按钮”，与 HUD 几何、触控和游戏实现无关；施工者不得禁用其余按钮迎合脚本。
+- 修正：`centerHit()` 与 `tapCenter()` 对 locator 显式调用 `.first()`，与脚本内 `document.querySelector()` 的首项检查保持一致。
+- 审计链：S、E1、旧 I 永久保留；唯一 browser errata E2 必须直接接 E1 且只能修改 manifest、本报告、边界脚本与浏览器证据脚本。新工程 I2 从 E2 移植相同三文件业务 diff。
+- 不变项：测试、阈值、触控步骤、截图阶段、工程白名单、玩法与平台声明均不变。

@@ -353,7 +353,7 @@ async function inspectDrawOverlay(page, viewportName) {
 
 async function tapCenter(page, selector) {
   if (!(await centerHit(page, selector))) fail(`${selector}: 触控前中心不可命中`);
-  const box = await page.locator(selector).boundingBox();
+  const box = await page.locator(selector).first().boundingBox();
   if (box === null) fail(`${selector}: 无触控矩形`);
   await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
 }
@@ -404,7 +404,7 @@ async function inspectWebgl2(page) {
 }
 
 async function centerHit(page, selector) {
-  return page.locator(selector).evaluate((element) => {
+  return page.locator(selector).first().evaluate((element) => {
     const rect = element.getBoundingClientRect();
     const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
     return hit === element || (hit instanceof Node && element.contains(hit));
