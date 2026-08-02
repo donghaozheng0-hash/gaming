@@ -19,6 +19,7 @@ import type { CombatLoadoutEntry, CombatSimulation } from "../game/battle/combat
 import type { GeneratedMap, Vec2 } from "../game/battle/map/MapGenerator";
 import type { EventBus } from "../game/events/EventBus";
 import { addCombatLayer } from "./combatLayer";
+import { calculateBattlefieldFraming } from "./battlefieldFraming";
 import { canvasToWorld } from "./mapping";
 
 type SceneConfig = GameConfig["visual"]["scene"];
@@ -60,13 +61,17 @@ export function createBattleScene(
       loadout: deps.loadout,
     });
   }
-  addCamera(scene, visualScene);
+  addCamera(scene, visualScene, paperSize);
   new HemisphericLight("light", new Vector3(0, 1, 0), scene);
 
   return scene;
 }
 
-function addCamera(scene: Scene, visualScene: SceneConfig): void {
+function addCamera(
+  scene: Scene,
+  visualScene: SceneConfig,
+  paperSize: { width: number; height: number },
+): void {
   const camera = new ArcRotateCamera(
     "camera",
     toRadians(visualScene.camera.alphaDeg),
@@ -75,7 +80,34 @@ function addCamera(scene: Scene, visualScene: SceneConfig): void {
     Vector3.Zero(),
     scene,
   );
+  camera.fov = 0.8;
   camera.setTarget(Vector3.Zero());
+
+  const engine = scene.getEngine();
+  let framedWidth = -1;
+  let framedHeight = -1;
+  const applyFraming = (): void => {
+    const renderWidth = engine.getRenderWidth();
+    const renderHeight = engine.getRenderHeight();
+    if (renderWidth === framedWidth && renderHeight === framedHeight) return;
+    if (renderWidth <= 16 || renderHeight <= 16) return;
+
+    camera.radius = calculateBattlefieldFraming({
+      baseRadiusWorldUnits: visualScene.camera.radiusWorldUnits,
+      paperWidthWorldUnits: paperSize.width,
+      paperHeightWorldUnits: paperSize.height,
+      cameraAlphaRadians: camera.alpha,
+      cameraBetaRadians: camera.beta,
+      verticalFovRadians: camera.fov,
+      renderWidthPx: renderWidth,
+      renderHeightPx: renderHeight,
+    }).radiusWorldUnits;
+    framedWidth = renderWidth;
+    framedHeight = renderHeight;
+  };
+
+  applyFraming();
+  scene.onBeforeRenderObservable.add(applyFraming);
 }
 
 function addRoutes(scene: Scene, material: StandardMaterial, map: GeneratedMap, config: GameConfig): void {

@@ -23,4 +23,71 @@ body {
   inset: 0;
   pointer-events: none;
   font-family: system-ui, sans-serif;
+  --futa-safe-top: max(18px, env(safe-area-inset-top, 0px));
+  --futa-safe-right: max(18px, env(safe-area-inset-right, 0px));
+  --futa-safe-bottom: max(18px, env(safe-area-inset-bottom, 0px));
+  --futa-safe-left: max(18px, env(safe-area-inset-left, 0px));
+  --futa-mobile-column-gap: 34px;
+}
+
+@media (max-width: 40rem) and (orientation: portrait) {
+  .battle-ui-root {
+    z-index: 22 !important;
+  }
+
+  .battle-ui-intel {
+    top: var(--futa-safe-top) !important;
+    right: auto !important;
+    left: var(--futa-safe-left) !important;
+    width: calc(
+      (100vw - var(--futa-safe-left) - var(--futa-safe-right) - var(--futa-mobile-column-gap)) / 2
+    ) !important;
+  }
+
+  .infinite-run-session {
+    top: var(--futa-safe-top) !important;
+    right: var(--futa-safe-right) !important;
+    width: calc(
+      (100vw - var(--futa-safe-left) - var(--futa-safe-right) - var(--futa-mobile-column-gap)) / 2
+    ) !important;
+    max-width: 160px !important;
+    transform: none !important;
+  }
+
+  .battle-ui-slots {
+    bottom: calc(var(--futa-safe-bottom) + 82px) !important;
+  }
+
+  .battle-ui-draw-entry {
+    bottom: var(--futa-safe-bottom) !important;
+    left: var(--futa-safe-left) !important;
+  }
+
+  .battle-ui-lingji {
+    right: var(--futa-safe-right) !important;
+    bottom: var(--futa-safe-bottom) !important;
+  }
+
+  .battle-ui-menu,
+  .battle-ui-draw-selector {
+    position: fixed !important;
+    top: 34% !important;
+    right: var(--futa-safe-right) !important;
+    bottom: auto !important;
+    left: var(--futa-safe-left) !important;
+    max-width: calc(100vw - var(--futa-safe-left) - var(--futa-safe-right));
+    max-height: 34vh;
+    overflow-y: auto;
+  }
+
+  .battle-ui-menu {
+    width: 320px !important;
+  }
+
+  .battle-ui-draw-overlay {
+    padding-top: max(24px, var(--futa-safe-top)) !important;
+    padding-right: max(24px, var(--futa-safe-right)) !important;
+    padding-bottom: max(24px, var(--futa-safe-bottom)) !important;
+    padding-left: max(24px, var(--futa-safe-left)) !important;
+  }
 }
