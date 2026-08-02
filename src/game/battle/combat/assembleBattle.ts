@@ -26,11 +26,14 @@ export function assembleBattle(opts: {
   config: GameConfig;
   seed: number;
   requiredPower: number;
+  playerPower?: number;
+  levelId?: string;
+  poolId?: string;
   loadout?: readonly CombatLoadoutEntry[];
   waveTemplateId?: string;
 }): BattleAssembly {
   const { config, seed, requiredPower } = opts;
-  const map = generateMap({ config, seed });
+  const map = generateMap({ config, seed, poolId: opts.poolId });
   const bus = new EventBus();
   const loadout = opts.loadout ?? buildDefaultLoadout(config, map);
   const simulation = new CombatSimulation({
@@ -40,10 +43,11 @@ export function assembleBattle(opts: {
     rng: createRng(seed),
     loadout,
     requiredPower,
+    playerPower: opts.playerPower,
     waveTemplateId: opts.waveTemplateId,
   });
   const run = new RunProgression({ config, bus, rng: createRng(seed), simulation, loadout });
-  const battle = new BattleController({ config, bus, simulation });
+  const battle = new BattleController({ config, bus, levelId: opts.levelId, simulation });
 
   return { map, bus, loadout, simulation, battle, run };
 }
