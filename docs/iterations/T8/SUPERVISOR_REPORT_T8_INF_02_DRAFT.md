@@ -1,6 +1,6 @@
 # T8-INF-02 开工监督报告
 
-状态：`SPEC_LOCKED / ERRATA-01-02_LOCKED / 业务施工已形成候选`
+状态：`SPEC_LOCKED / ERRATA-01-03_LOCKED / 业务施工待从 E3 重建候选`
 
 ## 已确认事实
 
@@ -43,3 +43,12 @@
 - 修正：`centerHit()` 与 `tapCenter()` 对 locator 显式调用 `.first()`，与脚本内 `document.querySelector()` 的首项检查保持一致。
 - 审计链：S、E1、旧 I 永久保留；唯一 browser errata E2 必须直接接 E1 且只能修改 manifest、本报告、边界脚本与浏览器证据脚本。新工程 I2 从 E2 移植相同三文件业务 diff。
 - 不变项：测试、阈值、触控步骤、截图阶段、工程白名单、玩法与平台声明均不变。
+
+## ERRATA-03 · 浏览器证据脚本成功路径收尾
+
+- 发现时点：I2 `9c0b82d249fe5a89bb831f9a0ee41788f33a5a41` 已打印 `MOBILE_BROWSER_PREACCEPTANCE_PASS`，19 张截图与 JSON 内容完成独立复核后。
+- 复现证据：preview 子进程仍持有事件循环，脚本不能自然结束；人工 `Ctrl-C` 后外层退出码为 `130`，并遗留该次生成的临时 candidate worktree。
+- 影响：实质画面与报告证据有效，但自动化技术终态不能判 PASS；人工中断不得冒充自然退出码 `0`。
+- 修正：成功路径主动向 preview 发送 `SIGTERM` 并限时等待，必要时升级为 `SIGKILL`；随后移除临时 worktree 与临时目录。只有全部收尾成功后才允许写入 PASS JSON、打印 PASS，并由脚本自然退出 `0`。
+- 审计链：S、E1、E2、I2 永久保留；cleanup errata E3 必须直接接 E2，且只能修改 manifest、本报告、边界脚本与浏览器证据脚本。新工程 I3 必须从 E3 移植与 I2 位级一致的三文件业务 diff。
+- 不变项：业务实现、测试、阈值、seed、viewport、截图阶段、工程白名单、玩法与平台声明均不变。

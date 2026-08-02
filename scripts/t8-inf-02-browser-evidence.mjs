@@ -32,6 +32,8 @@ if (!Array.isArray(fixedSeeds) || fixedSeeds.length === 0 || fixedSeeds.some((se
 const evidenceSeed = fixedSeeds[fixedSeeds.length - 1];
 let worktreeAdded = false;
 let server;
+let serverClosePromise;
+let serverCloseResult;
 process.once("exit", cleanup);
 
 run(process.execPath, [
@@ -52,6 +54,12 @@ if (!existsSync(resolve(candidate, "dist/t8-inf-02-evidence.html"))) fail("produ
 server = spawn(resolve(candidate, "node_modules/.bin/vite"), [
   "preview", "--host", "127.0.0.1", "--port", String(port), "--strictPort",
 ], { cwd: candidate, env: { ...process.env }, stdio: ["ignore", "pipe", "pipe"] });
+serverClosePromise = new Promise((resolvePromise) => {
+  server.once("close", (code, signal) => {
+    serverCloseResult = { code, signal };
+    resolvePromise(serverCloseResult);
+  });
+});
 let serverOutput = "";
 server.stdout.on("data", (chunk) => { serverOutput += chunk.toString(); });
 server.stderr.on("data", (chunk) => { serverOutput += chunk.toString(); });
@@ -149,6 +157,7 @@ const report = {
   actualGameCases,
   framingProofs,
 };
+await finalizeSuccessfulRun();
 safeWriteJson(resolve(reportDir, "browser-evidence.json"), report);
 console.log(`✓ MOBILE_BROWSER_PREACCEPTANCE_PASS · ${engineerCommit}`);
 console.log("  platformTarget=WECHAT_MINIGAME · platformComplete=false · wechatDevtoolsExecuted=false · realDeviceExecuted=false");
@@ -591,9 +600,52 @@ function gitText(cwd, commandArgs) {
 }
 
 function cleanup() {
-  if (server !== undefined && server.exitCode === null) server.kill("SIGTERM");
+  if (server !== undefined && serverCloseResult === undefined) server.kill("SIGTERM");
   if (worktreeAdded) spawnSync("git", ["worktree", "remove", "--force", candidate], { cwd: target, stdio: "ignore" });
   if (existsSync(temporaryRoot)) rmSync(temporaryRoot, { recursive: true, force: true });
+}
+
+async function finalizeSuccessfulRun() {
+  await stopPreviewServer();
+  if (worktreeAdded) {
+    const result = spawnSync("git", ["worktree", "remove", "--force", candidate], {
+      cwd: target,
+      encoding: "utf8",
+      env: { ...process.env, GIT_NO_REPLACE_OBJECTS: "1" },
+    });
+    if (result.status !== 0) fail(`临时 worktree 清理失败: ${result.stderr}`);
+    worktreeAdded = false;
+  }
+  if (existsSync(temporaryRoot)) rmSync(temporaryRoot, { recursive: true, force: true });
+  if (existsSync(temporaryRoot)) fail(`临时目录清理失败: ${temporaryRoot}`);
+}
+
+async function stopPreviewServer() {
+  if (server === undefined || serverCloseResult !== undefined) return;
+  const termSent = server.kill("SIGTERM");
+  if (!termSent && serverCloseResult === undefined) fail("preview 无法接收 SIGTERM");
+  if (await waitForPreviewClose(5_000)) return;
+  const killSent = server.kill("SIGKILL");
+  if (!killSent && serverCloseResult === undefined) fail("preview 超时且无法接收 SIGKILL");
+  if (!(await waitForPreviewClose(5_000))) fail("preview 在 SIGKILL 后仍未 close");
+}
+
+function waitForPreviewClose(timeoutMs) {
+  if (serverCloseResult !== undefined) return Promise.resolve(true);
+  if (serverClosePromise === undefined) fail("preview close 监听器未建立");
+  return new Promise((resolvePromise) => {
+    let settled = false;
+    const timer = setTimeout(() => {
+      settled = true;
+      resolvePromise(false);
+    }, timeoutMs);
+    serverClosePromise.then(() => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      resolvePromise(true);
+    });
+  });
 }
 
 function fail(message) {

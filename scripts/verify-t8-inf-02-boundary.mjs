@@ -137,11 +137,13 @@ function verifySupervisorRange(cwd, source, supervisor) {
   const policy = manifest.supervisorPolicy;
   const locked = gitText(cwd, ["rev-parse", "--verify", `${policy.lockedBaselineCommit}^{commit}`]);
   const firstErrata = gitText(cwd, ["rev-parse", "--verify", `${policy.firstErrataCommit}^{commit}`]);
+  const browserErrata = gitText(cwd, ["rev-parse", "--verify", `${policy.browserErrataCommit}^{commit}`]);
   const commits = gitText(cwd, ["rev-list", "--reverse", `${source}..${supervisor}`], true)
     .split("\n")
     .filter(Boolean);
-  if (commits.length !== 3 || commits[0] !== locked || commits[1] !== firstErrata || commits[2] !== supervisor) {
-    fail(`监督历史必须精确为 source -> locked S -> errata E1 -> browser errata E2: ${commits.join(", ") || "empty"}`);
+  if (commits.length !== 4 || commits[0] !== locked || commits[1] !== firstErrata ||
+      commits[2] !== browserErrata || commits[3] !== supervisor) {
+    fail(`监督历史必须精确为 source -> locked S -> errata E1 -> browser errata E2 -> cleanup errata E3: ${commits.join(", ") || "empty"}`);
   }
   const lockedParents = gitText(cwd, ["rev-list", "--parents", "-n", "1", locked]).split(/\s+/);
   if (lockedParents.length !== 2 || lockedParents[1] !== source) {
@@ -151,9 +153,13 @@ function verifySupervisorRange(cwd, source, supervisor) {
   if (firstErrataParents.length !== 2 || firstErrataParents[1] !== locked) {
     fail(`errata E1 父节点不等于 locked S: ${firstErrataParents.join(" ")}`);
   }
-  const browserErrataParents = gitText(cwd, ["rev-list", "--parents", "-n", "1", supervisor]).split(/\s+/);
+  const browserErrataParents = gitText(cwd, ["rev-list", "--parents", "-n", "1", browserErrata]).split(/\s+/);
   if (browserErrataParents.length !== 2 || browserErrataParents[1] !== firstErrata) {
     fail(`browser errata E2 父节点不等于 errata E1: ${browserErrataParents.join(" ")}`);
+  }
+  const cleanupErrataParents = gitText(cwd, ["rev-list", "--parents", "-n", "1", supervisor]).split(/\s+/);
+  if (cleanupErrataParents.length !== 2 || cleanupErrataParents[1] !== browserErrata) {
+    fail(`cleanup errata E3 父节点不等于 browser errata E2: ${cleanupErrataParents.join(" ")}`);
   }
   const changes = readNameStatus(gitBuffer(cwd, ["diff", "--name-status", "-z", "--find-renames", source, locked]));
   const trusted = new Set(manifest.trustedSupervisorFiles);
@@ -172,7 +178,8 @@ function verifySupervisorRange(cwd, source, supervisor) {
   if (violations.length > 0) fail(`监督者 source..locked S 边界失败:\n${violations.join("\n")}`);
 
   verifyErrataRange(cwd, locked, firstErrata, policy.firstErrataChangedPaths, trusted, "locked S..errata E1");
-  verifyErrataRange(cwd, firstErrata, supervisor, policy.browserErrataChangedPaths, trusted, "errata E1..browser errata E2");
+  verifyErrataRange(cwd, firstErrata, browserErrata, policy.browserErrataChangedPaths, trusted, "errata E1..browser errata E2");
+  verifyErrataRange(cwd, browserErrata, supervisor, policy.browserCleanupErrataChangedPaths, trusted, "browser errata E2..cleanup errata E3");
 }
 
 function verifyErrataRange(cwd, from, to, allowedPaths, trusted, label) {

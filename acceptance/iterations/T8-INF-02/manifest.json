@@ -38,7 +38,17 @@
       "tests/t8.mobile.gate.test.ts"
     ],
     "singleBrowserErrataCommitRequired": true,
+    "browserErrataCommit": "f63488e0d3a9c5f5ac2b61539c3fc5a72b8a7231",
+    "browserErrataDirectChildOfFirstErrataRequired": true,
     "browserErrataChangedPaths": [
+      "acceptance/iterations/T8-INF-02/manifest.json",
+      "docs/iterations/T8/SUPERVISOR_REPORT_T8_INF_02_DRAFT.md",
+      "scripts/verify-t8-inf-02-boundary.mjs",
+      "scripts/t8-inf-02-browser-evidence.mjs"
+    ],
+    "singleBrowserCleanupErrataCommitRequired": true,
+    "browserCleanupErrataDirectChildOfBrowserErrataRequired": true,
+    "browserCleanupErrataChangedPaths": [
       "acceptance/iterations/T8-INF-02/manifest.json",
       "docs/iterations/T8/SUPERVISOR_REPORT_T8_INF_02_DRAFT.md",
       "scripts/verify-t8-inf-02-boundary.mjs",
