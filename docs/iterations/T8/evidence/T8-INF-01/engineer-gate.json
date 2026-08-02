@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "taskId": "T8-INF-01",
+  "status": "ENGINEER_GATE_PASS",
+  "pass": true,
+  "finalAcceptancePass": false,
+  "startedAt": "2026-08-02T08:54:57.306Z",
+  "completedAt": "2026-08-02T08:55:08.351Z",
+  "sourceCommit": "43f80719f996d8a58fb7271581771f49a84d318d",
+  "supervisorCommit": "c2880714b95988122523024cc7fb93911d4de340",
+  "supervisorTree": "56b9550f23b15a6da8883de837334052d07d8bf3",
+  "engineerCommit": "e3d702753e2571b5642ea06e0a668821654cdc92",
+  "engineerTree": "fb09d4dd5970292d8e85fe7597186484bee70179",
+  "contractSha256": "afdf4426fc78b352bd3e81b43d148bfc5dcbea632345c7ccae22f5e7a031b0fc",
+  "manifestSha256": "72ce4a915e95face84083ff253e0ea1ae83e458b401704949bd82acc4be50e6c",
+  "testPolicy": {
+    "expectedT8TestCount": 10,
+    "expectedFullTestCount": 110,
+    "failures": 0,
+    "skipped": 0,
+    "todo": 0,
+    "only": 0
+  },
+  "remainingFinalStages": [
+    "engineer gate bound to I",
+    "browser evidence bound to I",
+    "L4 correctness",
+    "L4 scope and cleanup",
+    "supervisor evidence summary",
+    "user release approval outside automation"
+  ],
+  "results": [
+    {
+      "name": "role boundary",
+      "pass": true
+    },
+    {
+      "name": "fresh candidate checkout",
+      "pass": true
+    },
+    {
+      "name": "fresh candidate binding",
+      "pass": true
+    },
+    {
+      "name": "trusted dependency install",
+      "pass": true
+    },
+    {
+      "name": "locked T8 gate shape",
+      "pass": true
+    },
+    {
+      "name": "required deliverables",
+      "pass": true
+    },
+    {
+      "name": "forbidden patterns",
+      "pass": true
+    },
+    {
+      "name": "balance",
+      "pass": true
+    },
+    {
+      "name": "isolation",
+      "pass": true
+    },
+    {
+      "name": "config tables",
+      "pass": true
+    },
+    {
+      "name": "typescript",
+      "pass": true
+    },
+    {
+      "name": "t8 infinite gate",
+      "pass": true
+    },
+    {
+      "name": "full regression",
+      "pass": true
+    },
+    {
+      "name": "build",
+      "pass": true
+    }
+  ]
+}

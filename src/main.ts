@@ -1,10 +1,7 @@
 import "./style.css";
-import { BabylonApp } from "./app/BabylonApp";
+import { InfiniteGameRuntime } from "./app/InfiniteGameRuntime";
 import { loadGameConfig } from "./config";
 import { shouldLoadDebugPanel, shouldShowStyleboard } from "./debug/gate";
-import { assembleBattle } from "./game/battle/combat/assembleBattle";
-import { createBattleScene } from "./render/battleScene";
-import { mountBattleInteractionUi } from "./ui/BattleInteractionUI";
 
 const canvas = document.querySelector<HTMLCanvasElement>("#game-canvas");
 
@@ -12,22 +9,15 @@ if (!canvas) {
   throw new Error("Missing #game-canvas");
 }
 
-const app = new BabylonApp(canvas);
 const config = loadGameConfig();
 const seed = readSeed();
-const { map, bus, loadout, simulation, battle, run } = assembleBattle({
+const runtime = new InfiniteGameRuntime({
+  canvas,
   config,
-  seed,
-  requiredPower: config.balance.progressionCurves.endlessTower.basePower,
+  baseSeed: seed,
+  storage: window.localStorage,
 });
-
-await app.load((a) => createBattleScene(a.engine, { config, map, simulation, bus, loadout }));
-const cleanupBattleUi = mountBattleInteractionUi({ config, bus, simulation, run, loadout });
-battle.start();
-app.start();
-app.engine.runRenderLoop(() => {
-  battle.tick(app.engine.getDeltaTime());
-});
+runtime.start();
 
 // 外层 import.meta.env.DEV 是静态守门:生产构建时整块连同动态 chunk 被摇树剔除,
 // 因此内层 isDev 实参在此恒为 true(gate 的完整语义由尺子单测钉住)。
@@ -49,8 +39,7 @@ if (import.meta.env.DEV && shouldShowStyleboard(window.location.search, true)) {
 
 if (import.meta.env.DEV && import.meta.hot) {
   import.meta.hot.dispose(() => {
-    cleanupBattleUi();
-    app.dispose();
+    runtime.dispose();
   });
 }
 

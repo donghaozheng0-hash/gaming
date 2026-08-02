@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "taskId": "T8-INF-01",
+  "review": "L4 correctness",
+  "status": "PASS",
+  "blockers": [],
+  "highFindings": [],
+  "bindings": {
+    "sourceCommit": "43f80719f996d8a58fb7271581771f49a84d318d",
+    "supervisorCommit": "c2880714b95988122523024cc7fb93911d4de340",
+    "supervisorTree": "56b9550f23b15a6da8883de837334052d07d8bf3",
+    "engineerCommit": "e3d702753e2571b5642ea06e0a668821654cdc92",
+    "engineerTree": "fb09d4dd5970292d8e85fe7597186484bee70179"
+  },
+  "checks": [
+    "R(d) and depth seed are pure functions of injected config/baseSeed/depth",
+    "initial, winning, losing, stale and duplicate settlement paths are covered by the locked 10-test gate",
+    "victory persists the next progress before publishing it; failure leaves permanent progress unchanged",
+    "strict schema-v1 local storage rejects malformed JSON, wrong version, unknown keys and invalid values",
+    "optional playerPower separates player core derivation from encounter requiredPower while preserving old-call defaults",
+    "runtime settlement is bound to the active infinite:<depth> id and stops its tick before advancing progress",
+    "next-session cleanup removes old tick, settlement subscription, T7 HUD and Babylon scene before assembly"
+  ]
+}

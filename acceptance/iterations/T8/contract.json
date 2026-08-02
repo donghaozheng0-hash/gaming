@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "taskId": "T8-INF-01",
+  "title": "T8 无限爬塔最小主循环",
+  "sourceCommit": "43f80719f996d8a58fb7271581771f49a84d318d",
+  "definitionOfDone": [
+    "无限爬塔是唯一主流程，运行身份为 infinite:<depth>，不出现 1-x 主线语义",
+    "R(d) 与深度 seed 只由注入 config/baseSeed/depth 确定，同输入逐字复现",
+    "真实一层胜利只推进一次并保存最高深度，失败不推进，重复或过期结算抛错",
+    "刷新页面可从版本化本地存档恢复 highestClearedDepth+1；坏存档失败快而响",
+    "CombatSimulation 可选 playerPower 与 requiredPower 解耦且旧调用完全兼容",
+    "换层前释放旧 scene、tick、DOM 与订阅，任何时刻只有一个活动战斗会话",
+    "T8 gate 10/10、全量 110/110、balance/isolation/config/typescript/build 全绿",
+    "双视口真实浏览器显示无限入口并能进入 T7 战场，WebGL2 与 console/page/request 全绿"
+  ],
+  "testPolicy": {
+    "expectedT8TestCount": 10,
+    "expectedFullTestCount": 110,
+    "failures": 0,
+    "skipped": 0,
+    "todo": 0,
+    "only": 0
+  },
+  "browserEvidence": {
+    "fixedSeed": 8,
+    "viewports": [
+      { "width": 1280, "height": 720, "deviceScaleFactor": 1 },
+      { "width": 390, "height": 844, "deviceScaleFactor": 1 }
+    ],
+    "requiredSelectors": [
+      "[data-testid=infinite-mode-title]",
+      "[data-testid=infinite-depth]",
+      "[data-testid=infinite-highest]",
+      "[data-testid=infinite-start]",
+      "[data-testid=infinite-session]"
+    ],
+    "requiresWebGL2": true,
+    "requiresCleanConsole": true,
+    "requiresCenterHit": true,
+    "requiresNoOverlap": true
+  },
+  "forbidden": [
+    "任何监督文件或工程白名单外路径变化",
+    "把 1-x 称为主线、主流程或主进度",
+    "修改配置、公式、T7/T7b 规则、旧 gate 或依赖",
+    "实现副本、疲劳恢复、养成涨战力、登录或正式主界面",
+    "Math.random/Date.now/performance.now/as any/@ts-ignore/skip/todo/only",
+    "静默重置坏存档或重复结算推进两次",
+    "推送、PR、合并、tag 或直接修改 main"
+  ]
+}

@@ -1,6 +1,6 @@
 # Codex 第一批施工任务
 
-状态：Codex 根据 Claude 已接管的 `GAME_ARCHITECTURE.md`、`DATA_ARCHITECTURE.md`、`VISUAL_DIRECTION.md` 整理；待 Claude 下一轮监督确认。
+状态：T1～T7 与 T7b 已完成并合入 `main`；T8 仅有产品任务方向，正式监督版本包尚未签发。
 
 ## 执行规则
 
@@ -114,7 +114,14 @@
 
 > **完成（2026-07-19；施工提交 `c63b3d1`）**：原始 T7 质量门禁 PASS，11 个测试文件、80/80 用例通过；机器报告见 `reports/t7-original-quality-gate.json`，浏览器证据见 `screenshots/t7/01`–`14`，完整提交与边界索引见 `docs/iterations/T7_COMPLETION.md`。T7b 未启动且不在本次提交范围。
 
-## Task 8：首章 1-1 到 1-3 可玩切片
+> **T7b 后续完成（2026-07-26）**：T7b 最终工程提交 `87a7ad0` 已通过 20/20 增量、100/100 全量、确定性回放、四项负向探针、双视口 WebGL2 浏览器证据和两路独立 L4，并经 PR #2 合入 `main`（merge `ef5ec6e`）。发布事实见 `docs/iterations/T7B/RELEASE_RECORD_ef5ec6e.md`；原 T7 完成记录中的“T7b 未启动”只描述 `c63b3d1` 当时边界，不代表当前状态。
+
+## Task 8（历史 backlog，已失效）：首章 1-1 到 1-3 可玩切片
+
+> **R9 已于 2026-08-02 覆盖本节的“离散主线”定位。** 本节只保留为历史记录，
+> 永久不构成有效派工或目录授权。无限爬塔是唯一主流程；`1-1`～`1-3` 若进入 T8，
+> 只能作为教学副本。T8 必须由监督者重新锁定 brief、project book、redlines、
+> contract、manifest 与逐文件 allowlist，并经用户批准；下表全部内容禁止直接施工。
 
 | 项 | 内容 |
 |---|---|
@@ -124,3 +131,9 @@
 | 必须包含 | 1-1 自动战斗；1-2 相生摆位；1-3 克制对位。 |
 | 验收命令 | `npm run quality:gate:capture`。 |
 | 通过标准 | 三关可进可结算；截图/录像证明核心玩法成立；Claude 验收 PASS 后才能扩展到 1-20。 |
+
+## 2026-08-02 当前事实覆盖
+
+- `T8-INF-01` 已按 R9 的无限主流程重新签发并完成工程与监督验收；工程提交为 `e3d7027`，完整记录见 `docs/iterations/T8/ACCEPTANCE_T8_INF_01.md`。
+- 本次只完成无限入口、真实单层战斗、结算续层/重试和本地最高深度，不代表完整 T8。
+- 产品负责人在发布前指出手机竖屏战场被横屏构图裁切。下一任务固定为 `T8-INF-02` 手机完整战场；其方向见 `docs/iterations/T8/NEXT_T8_INF_02_MOBILE.md`，在新的监督包经用户批准前禁止直接施工。

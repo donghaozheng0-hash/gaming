@@ -49,6 +49,7 @@ export interface CombatSimulationDeps {
   rng: () => number;
   loadout: readonly CombatLoadoutEntry[];
   requiredPower: number;
+  playerPower?: number;
   waveTemplateId?: string;
 }
 
@@ -339,7 +340,7 @@ export class CombatSimulation {
     });
     this.effectPlanner = isEffectPlanner(effectPlanner) ? effectPlanner : null;
 
-    const coreStats = deriveCoreStats(deps.config, deps.requiredPower);
+    const coreStats = deriveCoreStats(deps.config, deps.playerPower ?? deps.requiredPower);
     this.coreMaxHpValue = coreStats.maxHp;
     this.coreHpValue = coreStats.maxHp;
     this.coreDef = coreStats.def;
