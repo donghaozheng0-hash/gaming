@@ -100,8 +100,8 @@ push 后以 `git rev-parse HEAD` 与远端（`git ls-remote origin main` 或 `gh
 
 ## 当前阶段
 
-- **阶段**：Sprint 0 → Sprint 1（可玩原型起步，见总设计 8.4）。
+- **阶段**：Sprint 1 可玩战斗闭环。T1～T7 与 T7b 已完成，T7b 经 PR #2 合入 `main`（`ef5ec6e`）。
 - **首测边界**：20 主线关 + 1 材料本 + 1 突破本 + 10 基础符 + 8 类怪；练气 1 → 筑基 9，1-20 做金丹预告。
 - **首测不做**：PvP、宗门、跨服、灵兽、灵宝、复杂词条、实时联机。
 - **验收基建（已就绪，2026-06-25）**：四层门禁金字塔已落地并自检通过——数值隔离机器门禁(`scripts/check-isolation.mjs`，已验证能抓硬编码/Babylon 引入)、黄金算例单测(`tests/golden.formulas.test.ts`，公式落地前自动 skip)、任务契约(`acceptance/contracts.json`)、`/code-review` L4。验收尺子归 Claude，Codex 不得改门禁与黄金测试。详见 `docs/ACCEPTANCE_GATE.md`。
-- **下一步**：放行 Codex 执行 `docs/CODEX_TASKS.md` 的 **Task 1（配置层骨架与 Schema）**，自检命令 `npm run quality:gate -- --task T1`，过 L1+L2 后 Claude 验收，再进 Task 2 公式与黄金算例。
+- **下一步**：先锁定 T8 独立监督版本包，再施工首章 1-1～1-3 可玩切片。T8 尚未签发，任何目录级 backlog 都不是施工授权；债 #4/#6 的调数另开 `T7b-BAL`，不得夹入 T8。

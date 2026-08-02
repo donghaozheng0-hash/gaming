@@ -1,6 +1,6 @@
 # Codex 第一批施工任务
 
-状态：Codex 根据 Claude 已接管的 `GAME_ARCHITECTURE.md`、`DATA_ARCHITECTURE.md`、`VISUAL_DIRECTION.md` 整理；待 Claude 下一轮监督确认。
+状态：T1～T7 与 T7b 已完成并合入 `main`；T8 仅有产品任务方向，正式监督版本包尚未签发。
 
 ## 执行规则
 
@@ -114,7 +114,13 @@
 
 > **完成（2026-07-19；施工提交 `c63b3d1`）**：原始 T7 质量门禁 PASS，11 个测试文件、80/80 用例通过；机器报告见 `reports/t7-original-quality-gate.json`，浏览器证据见 `screenshots/t7/01`–`14`，完整提交与边界索引见 `docs/iterations/T7_COMPLETION.md`。T7b 未启动且不在本次提交范围。
 
+> **T7b 后续完成（2026-07-26）**：T7b 最终工程提交 `87a7ad0` 已通过 20/20 增量、100/100 全量、确定性回放、四项负向探针、双视口 WebGL2 浏览器证据和两路独立 L4，并经 PR #2 合入 `main`（merge `ef5ec6e`）。发布事实见 `docs/iterations/T7B/RELEASE_RECORD_ef5ec6e.md`；原 T7 完成记录中的“T7b 未启动”只描述 `c63b3d1` 当时边界，不代表当前状态。
+
 ## Task 8：首章 1-1 到 1-3 可玩切片
+
+> 本节当前只是产品 backlog，不是有效派工或目录授权。T8 开工前必须由监督者另行锁定
+> brief、project book、redlines、contract、manifest 与逐文件 allowlist，并经用户批准；
+> 下表中的目录级“允许修改”不得直接交给施工者使用。
 
 | 项 | 内容 |
 |---|---|
