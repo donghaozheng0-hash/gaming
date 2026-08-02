@@ -105,3 +105,8 @@ Next Codex task:
 - **新增尺子**：`tests/t8.infinite.gate.test.ts` 恰好 10 条；`verify-t8-boundary.mjs` 锁七路径与监督零改；`t8-quality-gate.mjs` 在临时 checkout 跑 balance/isolation/config/ts/T8 10/10/全量 110/110/build；`t8-browser-evidence.mjs` 独立生成双视口 WebGL2 证据。
 - **标准边界**：本批只验无限入口、单层真实战斗、胜负推进、本地最高深度和换层清理；副本、疲劳恢复、养成涨战力、登录与正式主界面明确不在本子任务。
 - **反搬门柱**：监督包批准锁定后保持 append-only；任何接口或路径错误只能新增 `SPEC_ERRATA_T8_INF_01_rN` 并重新批准，施工者不得修改尺子。
+
+### 2026-08-02 · T8-INF-01 · 技术验收与用户发布许可
+- **可信链**：source `43f8071` → S `c288071` → I `e3d7027`；工程提交只改七路径，监督文件零改。
+- **结论**：T8 10/10、全量 110/110、balance/isolation/config/ts/build、双视口 Chrome WebGL2、零错误/零指定控件相交与两路 L4 全部 PASS；用户批准归档并创建 draft PR，禁止直接合并 main。
+- **产品观察**：`390×844` 虽满足旧合同的 DOM 零相交，但战场仍按横屏 framing 被明显裁切；这不是手机适配完成。债 #7 与 `T8-INF-02` 方向已追加，下一迭代必须优先修复完整竖屏战场。

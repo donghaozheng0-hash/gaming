@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "taskId": "T8-INF-01",
+  "review": "L4 scope and cleanup",
+  "status": "PASS",
+  "blockers": [],
+  "highFindings": [],
+  "bindings": {
+    "supervisorCommit": "c2880714b95988122523024cc7fb93911d4de340",
+    "engineerCommit": "e3d702753e2571b5642ea06e0a668821654cdc92"
+  },
+  "checks": [
+    "engineer history is one non-merge commit directly parented by the approved supervisor commit",
+    "diff is non-empty and contains exactly the seven approved regular files",
+    "docs, acceptance, scripts, tests, config, formulas, render, old controllers, old UI, dependencies and toolchain are unchanged",
+    "no rename, copy, delete, symlink, Git replace ref, untracked file or ignored build artifact exists in the candidate",
+    "no as-any, ts-ignore, random wall clock, TODO/FIXME, skip/todo/only or 1-x main-flow semantics appears in the seven paths",
+    "fresh-checkout quality gate passed all required stages and did not trust engineer node_modules or reports",
+    "desktop and mobile browser evidence each observed one battle UI, one infinite session, center-hit start and zero protected-control overlap"
+  ]
+}

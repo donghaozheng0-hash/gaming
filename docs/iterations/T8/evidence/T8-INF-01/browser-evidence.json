@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "taskId": "T8-INF-01",
+  "status": "BROWSER_EVIDENCE_PASS",
+  "pass": true,
+  "sourceCommit": "43f80719f996d8a58fb7271581771f49a84d318d",
+  "supervisorCommit": "c2880714b95988122523024cc7fb93911d4de340",
+  "supervisorTree": "56b9550f23b15a6da8883de837334052d07d8bf3",
+  "engineerCommit": "e3d702753e2571b5642ea06e0a668821654cdc92",
+  "engineerTree": "fb09d4dd5970292d8e85fe7597186484bee70179",
+  "url": "http://127.0.0.1:4178/?debug=0&seed=8",
+  "faviconPolicy": "supervisor route fulfills /favicon.ico with 204; pre-existing shell has no favicon",
+  "serverOutput": "  ➜  Local:   http://127.0.0.1:4178/\n",
+  "cases": [
+    {
+      "name": "1280x720",
+      "viewport": {
+        "width": 1280,
+        "height": 720,
+        "deviceScaleFactor": 1
+      },
+      "initial": {
+        "title": "无限爬塔",
+        "depth": "当前深度第 1 层",
+        "highest": "最高已通关0 层",
+        "body": "无限爬塔\n当前深度\n第 1 层\n最高已通关\n0 层\n本层需求战力\n2,000\n开始挑战"
+      },
+      "infiniteSemantics": true,
+      "startCenterHit": true,
+      "overlaps": [],
+      "webgl2": {
+        "ok": true,
+        "vendor": "Google Inc. (Apple)",
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)"
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "requestFailures": [],
+      "httpErrors": [],
+      "screenshot": "/Users/justin/Documents/微信小游戏/.worktrees/futa-supervisor-t8/reports/t8/e3d702753e2571b5642ea06e0a668821654cdc92/browser/1280x720.png",
+      "screenshotSha256": "9049edf929a6855bf9c26747a91592dc9ccca8f8de43101c2085b7dc89ed7615"
+    },
+    {
+      "name": "390x844",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "deviceScaleFactor": 1
+      },
+      "initial": {
+        "title": "无限爬塔",
+        "depth": "当前深度第 1 层",
+        "highest": "最高已通关0 层",
+        "body": "无限爬塔\n当前深度\n第 1 层\n最高已通关\n0 层\n本层需求战力\n2,000\n开始挑战"
+      },
+      "infiniteSemantics": true,
+      "startCenterHit": true,
+      "overlaps": [],
+      "webgl2": {
+        "ok": true,
+        "vendor": "Google Inc. (Apple)",
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)"
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "requestFailures": [],
+      "httpErrors": [],
+      "screenshot": "/Users/justin/Documents/微信小游戏/.worktrees/futa-supervisor-t8/reports/t8/e3d702753e2571b5642ea06e0a668821654cdc92/browser/390x844.png",
+      "screenshotSha256": "069e662d77f65b965e189ae0a5649154220dfc5640449b2d78902226358f76cf"
+    }
+  ]
+}

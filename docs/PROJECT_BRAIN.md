@@ -105,3 +105,8 @@ push 后以 `git rev-parse HEAD` 与远端（`git ls-remote origin main` 或 `gh
 - **首测不做**：PvP、宗门、跨服、灵兽、灵宝、复杂词条、实时联机。
 - **验收基建（已就绪，2026-06-25）**：四层门禁金字塔已落地并自检通过——数值隔离机器门禁(`scripts/check-isolation.mjs`，已验证能抓硬编码/Babylon 引入)、黄金算例单测(`tests/golden.formulas.test.ts`，公式落地前自动 skip)、任务契约(`acceptance/contracts.json`)、`/code-review` L4。验收尺子归 Claude，Codex 不得改门禁与黄金测试。详见 `docs/ACCEPTANCE_GATE.md`。
 - **下一步**：按 R9 重新锁定 T8 独立监督版本包，目标必须服务于“无限爬塔最小可玩主循环”；`1-1`～`1-3` 如纳入，只能作为教学副本切片。T8 尚未签发，旧目录级 backlog 与旧 T8 contract 均不是施工授权；债 #4/#6 的调数另开 `T7b-BAL`，不得夹入 T8。
+
+### 2026-08-02 当前事实追加
+
+- 上述“T8 尚未签发”只描述 R9 刚锁定时点。`T8-INF-01` 后续已完成监督包、七路径施工、10/10 增量、110/110 全量、双视口 WebGL2 和两路 L4，并获产品负责人发布许可；验收归档见 `docs/iterations/T8/ACCEPTANCE_T8_INF_01.md`。
+- 产品负责人同时裁定手机截图的战场裁切不可接受。下一子迭代必须先完成 `T8-INF-02` 手机完整战场，再扩展副本、疲劳或正式 UI；方向锁见 `docs/iterations/T8/NEXT_T8_INF_02_MOBILE.md`。

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "taskId": "T8-INF-01",
+  "status": "READY_FOR_USER_APPROVAL",
+  "technicalAcceptancePass": true,
+  "releaseAuthorized": false,
+  "bindings": {
+    "sourceCommit": "43f80719f996d8a58fb7271581771f49a84d318d",
+    "supervisorCommit": "c2880714b95988122523024cc7fb93911d4de340",
+    "supervisorTree": "56b9550f23b15a6da8883de837334052d07d8bf3",
+    "engineerCommit": "e3d702753e2571b5642ea06e0a668821654cdc92",
+    "engineerTree": "fb09d4dd5970292d8e85fe7597186484bee70179"
+  },
+  "evidence": {
+    "contractSha256": "afdf4426fc78b352bd3e81b43d148bfc5dcbea632345c7ccae22f5e7a031b0fc",
+    "manifestSha256": "72ce4a915e95face84083ff253e0ea1ae83e458b401704949bd82acc4be50e6c",
+    "engineerGateSha256": "a32c3e009906dbb8501ca25397b64f2af63d24e314a1c4a2a8d22a71156064cc",
+    "browserEvidenceSha256": "fbcd90e09dcc07a72733a89a393225dbb0775bc0ad01f4ff8c302f26aa4edb81",
+    "desktopScreenshotSha256": "9049edf929a6855bf9c26747a91592dc9ccca8f8de43101c2085b7dc89ed7615",
+    "mobileScreenshotSha256": "069e662d77f65b965e189ae0a5649154220dfc5640449b2d78902226358f76cf"
+  },
+  "results": {
+    "roleBoundary": "PASS",
+    "t8Tests": "10/10",
+    "fullRegression": "110/110",
+    "balanceIsolationConfigTypescriptBuild": "PASS",
+    "browser1280x720": "PASS",
+    "browser390x844": "PASS",
+    "webgl2": "PASS",
+    "consolePageRequestHttpErrors": 0,
+    "l4Correctness": "PASS",
+    "l4ScopeCleanup": "PASS"
+  },
+  "remaining": [
+    "user approval to archive evidence and publish; no push, PR, merge or main update is authorized yet"
+  ]
+}

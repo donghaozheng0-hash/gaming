@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "taskId": "T8-INF-01",
+  "status": "USER_RELEASE_APPROVED",
+  "approvedOn": "2026-08-02",
+  "authorizedActions": [
+    "archive acceptance evidence",
+    "push the release branch",
+    "open a draft pull request"
+  ],
+  "notAuthorized": [
+    "merge main",
+    "create a release tag",
+    "claim full T8 completion",
+    "claim mobile battlefield adaptation is complete"
+  ],
+  "requiredNextIteration": {
+    "taskId": "T8-INF-02",
+    "priority": "next",
+    "issue": "390x844 portrait view crops the landscape Babylon battlefield; the complete playable field is not visible"
+  }
+}
