@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "taskId": "T8-INF-02",
+  "title": "移动竖屏完整战场（微信目标预适配）",
+  "status": "SPEC_LOCKED",
+  "sourceCommit": "2d3e3e8ec3bba45413941f11d38b4c239719e938",
+  "platformClaim": "MOBILE_BROWSER_PREVALIDATED",
+  "definitionOfDone": [
+    "390×844、844×390、1280×720 均完整投影纸面边界、全部路线、阵眼与开放符位，并满足画面占用率下限",
+    "同一 scene resize/旋转往返和重新开局均自动重算 framing",
+    "framing 只取 engine render 尺寸、纸面几何和既有相机角度/FOV/基准半径，不读取设备名或 DOM",
+    "production 实际游戏可触控开局并展开灵机、画符选择器与画符纸；WebGL2、console/page/request/HTTP、中心命中、非模态 HUD 关闭/展开态零相交与安全区、模态画符纸全绿",
+    "T8-INF-02 6/6、T8-INF-01 10/10、全量 116/116、balance/isolation/config/typescript/build 全绿",
+    "工程 diff 非空且只在 5 个批准路径内；3 个必改路径形成实质 diff，监督文件零改",
+    "监督提交 S 是 source 的单个直接子提交，source→S 只含可信监督清单且业务代码零改",
+    "桌面、T7/T7b、T8-INF-01 玩法、配置、数值、进度与生命周期零回退",
+    "最终截图、机器报告与哈希归档到 docs/iterations/T8/evidence/T8-INF-02，供后续版本复查",
+    "最终报告不把浏览器预验收表述为微信开发者工具或真机 PASS"
+  ],
+  "testPolicy": {
+    "expectedMobileTestCount": 6,
+    "expectedPriorT8TestCount": 10,
+    "expectedFullTestCount": 116,
+    "failures": 0,
+    "skipped": 0,
+    "todo": 0,
+    "only": 0
+  },
+  "browserEvidence": {
+    "platformTarget": "WECHAT_MINIGAME",
+    "fixedSeeds": [1, 2, 8],
+    "battlefieldEdgeMarginPx": 8,
+    "hudSafeInsetPx": 18,
+    "minimumPaperUtilization": {
+      "portraitWidthRatio": 0.65,
+      "desktopWidthRatio": 0.45,
+      "desktopHeightRatio": 0.55
+    },
+    "actualGameViewports": [
+      { "width": 1280, "height": 720, "deviceScaleFactor": 1 },
+      { "width": 390, "height": 844, "deviceScaleFactor": 1 }
+    ],
+    "resizeSequence": [
+      { "width": 1280, "height": 720 },
+      { "width": 390, "height": 844 },
+      { "width": 844, "height": 390 },
+      { "width": 390, "height": 844 }
+    ],
+    "requiresProductionBuild": true,
+    "requiresWebGL2": true,
+    "requiresCleanErrors": true,
+    "requiresCenterHit": true,
+    "requiresNoHudOverlap": true,
+    "requiresExpandedHudStates": true,
+    "requiresDrawOverlay": true,
+    "requiresProjectedBattlefieldBounds": true,
+    "requiresHumanCompleteBattlefieldJudgment": true,
+    "requiresHumanHudVsBattlefieldOcclusionJudgment": true
+  },
+  "forbidden": [
+    "任何监督文件或五个工程白名单外路径变化",
+    "修改 HUD 内容/事件、配置、公式、战斗、地图、特效、无限进度或存档",
+    "设备型号或 390/844/1280/720 的业务特判",
+    "framing 新增 window/document/navigator/storage/wx，或任一实现新增 Math.random/Date.now/performance.now/as any/@ts-ignore/TODO",
+    "只证明 DOM 不相交，不证明 Babylon 战场完整",
+    "宣称微信运行时、微信开发者工具或真机已经通过",
+    "推送、PR、合并、tag 或直接修改 main"
+  ]
+}

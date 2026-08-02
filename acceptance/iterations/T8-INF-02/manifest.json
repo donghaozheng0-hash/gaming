@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "version": "T8",
+  "taskId": "T8-INF-02",
+  "status": "SPEC_LOCKED",
+  "sourceCommit": "2d3e3e8ec3bba45413941f11d38b4c239719e938",
+  "repository": {
+    "origin": "https://github.com/donghaozheng0-hash/gaming.git",
+    "forbiddenBranches": ["main", "master"]
+  },
+  "trustedSupervisorFiles": [
+    "acceptance/contracts.json",
+    "acceptance/iterations/T8-INF-02/contract.json",
+    "acceptance/iterations/T8-INF-02/manifest.json",
+    "docs/DESIGN_RULINGS.md",
+    "docs/WORKFLOW.md",
+    "docs/CODEX_TASKS.md",
+    "docs/briefs/T8-INF-02.md",
+    "docs/iterations/T8/PROJECT_BOOK_T8_INF_02.md",
+    "docs/iterations/T8/REDLINES_T8_INF_02.md",
+    "docs/iterations/T8/DISPATCH_T8_INF_02.md",
+    "docs/iterations/T8/SUPERVISOR_MANUAL_T8_INF_02.md",
+    "docs/iterations/T8/SUPERVISOR_REPORT_T8_INF_02_DRAFT.md",
+    "scripts/verify-t8-inf-02-boundary.mjs",
+    "scripts/t8-inf-02-quality-gate.mjs",
+    "scripts/t8-inf-02-browser-evidence.mjs",
+    "tests/t8.mobile.gate.test.ts"
+  ],
+  "supervisorPolicy": {
+    "singleDirectChildOfSourceRequired": true,
+    "businessSourceChangesForbidden": true,
+    "changedPathsMustEqualTrustedSupervisorFiles": true
+  },
+  "protectedPrefixes": [
+    ".agents/",
+    ".claude/",
+    ".codex/",
+    ".github/",
+    "acceptance/",
+    "docs/",
+    "scripts/",
+    "tests/",
+    "src/config/",
+    "src/debug/",
+    "src/game/"
+  ],
+  "protectedExactPaths": [
+    ".gitignore",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "index.html",
+    "package.json",
+    "package-lock.json",
+    "tsconfig.json",
+    "vite.config.ts",
+    "vitest.config.ts",
+    "src/main.ts",
+    "src/app/BabylonApp.ts",
+    "src/app/InfiniteGameRuntime.ts",
+    "src/app/babylon.ts",
+    "src/render/mapping.ts",
+    "src/render/combatLayer.ts",
+    "src/render/combatEffects.ts"
+  ],
+  "engineerAllowedPaths": [
+    "src/render/battleScene.ts",
+    "src/render/battlefieldFraming.ts",
+    "src/ui/BattleInteractionUI.ts",
+    "src/ui/InfiniteRunUI.ts",
+    "src/style.css"
+  ],
+  "requiredChangedPaths": [
+    "src/render/battleScene.ts",
+    "src/render/battlefieldFraming.ts",
+    "src/style.css"
+  ],
+  "optionalChangedPaths": [
+    "src/ui/BattleInteractionUI.ts",
+    "src/ui/InfiniteRunUI.ts"
+  ],
+  "requiredDeliverables": [
+    "src/render/battlefieldFraming.ts"
+  ],
+  "candidatePolicy": {
+    "cleanWorktreeRequired": true,
+    "committedCandidateRequired": true,
+    "nonEmptyCommitRangeRequired": true,
+    "linearHistoryRequired": true,
+    "renamesCopiesDeletesForbidden": true,
+    "engineerEphemeralPaths": []
+  },
+  "testPolicy": {
+    "baselineFullTestCount": 110,
+    "expectedMobileTestCount": 6,
+    "expectedPriorT8TestCount": 10,
+    "expectedFullTestCount": 116,
+    "zeroSkipTodoOnly": true
+  },
+  "browserEvidence": {
+    "platformTarget": "WECHAT_MINIGAME",
+    "fixedSeeds": [1, 2, 8],
+    "battlefieldEdgeMarginPx": 8,
+    "hudSafeInsetPx": 18,
+    "minimumPaperUtilization": {
+      "portraitWidthRatio": 0.65,
+      "desktopWidthRatio": 0.45,
+      "desktopHeightRatio": 0.55
+    },
+    "requiredViewports": [
+      { "width": 1280, "height": 720, "deviceScaleFactor": 1 },
+      { "width": 390, "height": 844, "deviceScaleFactor": 1 }
+    ],
+    "resizeSequence": [
+      { "width": 1280, "height": 720 },
+      { "width": 390, "height": 844 },
+      { "width": 844, "height": 390 },
+      { "width": 390, "height": 844 }
+    ],
+    "requiresProjectedBattlefieldBounds": true,
+    "requiresExpandedHudStates": true,
+    "requiresDrawOverlay": true,
+    "platformClaim": "MOBILE_BROWSER_PREVALIDATED"
+  },
+  "engineerGateStages": [
+    "role boundary",
+    "fresh candidate checkout",
+    "trusted dependency install",
+    "forbidden patterns",
+    "balance",
+    "isolation",
+    "config tables",
+    "typescript",
+    "t8 mobile gate",
+    "prior t8 infinite gate",
+    "full regression",
+    "build"
+  ],
+  "finalAcceptanceStages": [
+    "engineer gate bound to I",
+    "production actual-game evidence bound to I",
+    "projected battlefield geometry and resize evidence bound to I",
+    "L4 correctness",
+    "L4 scope and cleanup",
+    "supervisor-owned evidence archive bound to I",
+    "user release approval outside automation"
+  ]
+}

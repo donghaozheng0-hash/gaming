@@ -276,6 +276,37 @@
         "推送、PR、合并、tag 或直接修改 main"
       ]
     },
+    "T8-INF-02": {
+      "title": "移动竖屏完整战场（微信目标预适配）",
+      "requires": [
+        "dependencies",
+        "isolation",
+        "config tables",
+        "typescript",
+        "test",
+        "build"
+      ],
+      "evidence": [
+        "production 实际页面 1280×720 与 390×844 截图；WebGL2、零错误、触控开局、灵机/画符展开态、全部 HUD 零越界且在安全区",
+        "supervisor production 临时入口投影完整纸面、全部路线、阵眼、开放符位，并证明三地图与同一 scene resize 往返",
+        "T8-INF-02 6/6、T8-INF-01 10/10、全量 116/116"
+      ],
+      "definitionOfDone": [
+        "手机竖屏完整显示纸面、路线、阵眼和全部开放符位，并满足画面占用率下限；不能靠隐藏内容或无限缩远通过",
+        "framing 只由 engine render 尺寸、纸面几何与既有相机角度/FOV/基准半径确定；无设备型号或固定 viewport 分支",
+        "同一 scene 在竖横屏往返与重新开局后自动重算，桌面构图不回退",
+        "最多修改 5 个批准路径，3 个必改、2 个 UI TypeScript 仅在 CSS 不足时可改；玩法、HUD 行为、配置、数值和进度零变化",
+        "监督提交是 source 的单个直接子提交且只含可信监督清单；施工提交不改任何监督文件",
+        "结论明确标记 MOBILE_BROWSER_PREVALIDATED，不冒充微信运行时完成"
+      ],
+      "forbidden": [
+        "修改五路径白名单外文件、监督文件、旧 gate、配置或依赖",
+        "在 framing 实现中新增 window/document/navigator/storage/wx，或在 HUD 中新增平台 API/设备型号判断",
+        "按 390/844/1280/720 写业务特判，或要求玩家手动缩放相机",
+        "修改战斗、地图、HUD 内容/事件、无限进度、副本、疲劳、登录或平台接入",
+        "push、PR、merge、tag 或直接修改 main"
+      ]
+    },
     "T9": {
       "title": "无限模式配置层落地（承伤相对式 + infinite/dungeons/fatigue 三表）",
       "requires": [
