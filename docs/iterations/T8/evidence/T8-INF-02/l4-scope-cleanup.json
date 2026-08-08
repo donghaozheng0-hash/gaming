@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "taskId": "T8-INF-02",
+  "review": "L4 commit chain, scope, report binding and cleanup",
+  "reviewMode": "independent read-only",
+  "status": "PASS",
+  "blockers": [],
+  "highFindings": [],
+  "bindings": {
+    "sourceCommit": "2d3e3e8ec3bba45413941f11d38b4c239719e938",
+    "supervisorCommit": "f47201898a68460140d4b4ebe1e13170a81054cc",
+    "supervisorTree": "6dd15edbc7f1a159d857b775889cf288656adc48",
+    "engineerCommit": "231da329404bbb958d96175af4e3e3753b46cd8f",
+    "engineerTree": "cf51ca7f3c434aae3017dd10fd9be259d7cc0c68",
+    "engineerGateSha256": "88b6d8dad7a765a987d90dd54cd90fa470bbc35b33febc06b387eb85cb2c9d83",
+    "browserEvidenceSha256": "f547115f4a6a27856c708ea07b1feffabbbc9caab39acf9ff45c15b9766e1765"
+  },
+  "commitChain": [
+    "2d3e3e8ec3bba45413941f11d38b4c239719e938",
+    "2f5407aa17b2b8b0f40dd8e488c8a57d8cf9c71a",
+    "112dff1faeee8e3ec800e7f3e149cf9570fd605d",
+    "f63488e0d3a9c5f5ac2b61539c3fc5a72b8a7231",
+    "4de2cf82806c126e5d79fcc23871b3d6184c560e",
+    "f47201898a68460140d4b4ebe1e13170a81054cc",
+    "231da329404bbb958d96175af4e3e3753b46cd8f"
+  ],
+  "checks": [
+    "the chain is linear and every supervisor errata plus I4 has the required direct parent",
+    "E4 changes exactly manifest, supervisor report, browser evidence script and boundary script as four modifications",
+    "I4 changes exactly src/render/battleScene.ts, src/render/battlefieldFraming.ts and src/style.css",
+    "the three I4 business blobs are byte-identical to the reviewed I3 business blobs",
+    "engineer-gate and browser-evidence bind the exact E4 and I4 commits and trees",
+    "contract and manifest hashes in engineer-gate match the E4 files",
+    "engineer gate contains 15 passing stages with 6/6, 10/10 and 116/116 tests",
+    "browser evidence naturally exited with outer code 0 after preview shutdown and cleanup",
+    "no T8-INF-02 temporary browser worktree, temporary directory or listener on port 4182 remains",
+    "supervisor tracked and untracked state is clean apart from expected ignored build, dependency and report artifacts; engineer worktree is fully clean"
+  ],
+  "transparentExclusion": "An older clean temporary worktree with the distinct futa-t8-browser prefix belongs to T8-INF-01/e3d7027 and was not created or modified by this acceptance run."
+}

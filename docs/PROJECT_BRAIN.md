@@ -110,3 +110,9 @@ push 后以 `git rev-parse HEAD` 与远端（`git ls-remote origin main` 或 `gh
 
 - 上述“T8 尚未签发”只描述 R9 刚锁定时点。`T8-INF-01` 后续已完成监督包、七路径施工、10/10 增量、110/110 全量、双视口 WebGL2 和两路 L4，并获产品负责人发布许可；验收归档见 `docs/iterations/T8/ACCEPTANCE_T8_INF_01.md`。
 - 产品负责人同时裁定手机截图的战场裁切不可接受。下一子迭代必须先完成 `T8-INF-02` 手机完整战场，再扩展副本、疲劳或正式 UI；方向锁见 `docs/iterations/T8/NEXT_T8_INF_02_MOBILE.md`。
+
+### 2026-08-08 当前事实追加
+
+- `T8-INF-02` 工程与浏览器技术验收已在 I4 `231da329404bbb958d96175af4e3e3753b46cd8f` 通过：6/6 增量、10/10 前序 T8、116/116 全量，以及 7 张实际游戏、12 张三 seed 四视口 framing 证据和三路独立 L4 全绿。
+- 手机完整战场的浏览器侧技术债已关闭；结论严格为 `MOBILE_BROWSER_PREVALIDATED`。微信开发者工具、真机与平台完整性仍未验，不得外推为微信小游戏完成。
+- 当前停在本地验收归档与产品负责人发布批准；未经批准不 push、不建 PR、不合并 `main`。

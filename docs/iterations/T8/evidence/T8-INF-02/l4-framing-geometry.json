@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "taskId": "T8-INF-02",
+  "review": "L4 framing geometry and rendered-pixel integrity",
+  "reviewMode": "independent read-only",
+  "status": "PASS",
+  "blockers": [],
+  "highFindings": [],
+  "bindings": {
+    "sourceCommit": "2d3e3e8ec3bba45413941f11d38b4c239719e938",
+    "supervisorCommit": "f47201898a68460140d4b4ebe1e13170a81054cc",
+    "supervisorTree": "6dd15edbc7f1a159d857b775889cf288656adc48",
+    "engineerCommit": "231da329404bbb958d96175af4e3e3753b46cd8f",
+    "engineerTree": "cf51ca7f3c434aae3017dd10fd9be259d7cc0c68",
+    "browserEvidenceSha256": "f547115f4a6a27856c708ea07b1feffabbbc9caab39acf9ff45c15b9766e1765"
+  },
+  "evidence": {
+    "seeds": [1, 2, 8],
+    "resizeSequence": ["1280x720", "390x844", "844x390", "390x844"],
+    "screenshotsReviewed": 12,
+    "screenshotHashesMatched": "12/12",
+    "pixelProofsRecomputedAndMatched": "12/12",
+    "allPassedOnAttempt": 1,
+    "visiblePixelRange": {
+      "minimum": 5210,
+      "maximum": 18478,
+      "portraitOrLandscapeRequired": 1646,
+      "desktopRequired": 4608
+    },
+    "minimumObservedBoundsRatios": {
+      "width": 0.4052,
+      "height": 0.29028,
+      "requiredWidth": 0.2,
+      "requiredHeight": 0.2
+    },
+    "closestProjectedMarginsPx": {
+      "desktop": 70.48,
+      "portrait": 11.17,
+      "landscape": 41.72,
+      "required": 8
+    },
+    "paperUtilization": {
+      "desktopWidth": 0.4919,
+      "desktopHeight": 0.6312,
+      "portraitWidth": 0.9105,
+      "requiredDesktopWidth": 0.45,
+      "requiredDesktopHeight": 0.55,
+      "requiredPortraitWidth": 0.65
+    }
+  },
+  "checks": [
+    "all 12 PNG files are non-blank and visibly contain the paper border, route, core and all open slots",
+    "seed 1 zigzag, seed 2 dual-entry merge and seed 8 straight route are visually distinguishable",
+    "each seed restores the final portrait frame byte-for-byte and proof-for-proof to its first portrait frame",
+    "missingRequired and non-renderable mesh counts are zero, paperBorder count is four and complete is true",
+    "all three framing cases use WebGL2 and all console, page, request and HTTP error arrays are empty"
+  ],
+  "platformBoundary": {
+    "claim": "MOBILE_BROWSER_PREVALIDATED",
+    "platformComplete": false,
+    "wechatDevtoolsExecuted": false,
+    "realDeviceExecuted": false
+  }
+}

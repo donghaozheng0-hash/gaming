@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "taskId": "T8-INF-02",
+  "status": "ENGINEER_GATE_PASS",
+  "pass": true,
+  "finalAcceptancePass": false,
+  "platformClaim": "MOBILE_BROWSER_PREVALIDATED",
+  "startedAt": "2026-08-08T00:47:03.354Z",
+  "completedAt": "2026-08-08T00:47:14.876Z",
+  "sourceCommit": "2d3e3e8ec3bba45413941f11d38b4c239719e938",
+  "supervisorCommit": "f47201898a68460140d4b4ebe1e13170a81054cc",
+  "supervisorTree": "6dd15edbc7f1a159d857b775889cf288656adc48",
+  "engineerCommit": "231da329404bbb958d96175af4e3e3753b46cd8f",
+  "engineerTree": "cf51ca7f3c434aae3017dd10fd9be259d7cc0c68",
+  "contractSha256": "fef63643e99ed765811918f738749c20a190463389aea5f8eb88664ce26a8565",
+  "manifestSha256": "7ca46f5979ee692452f8cd1130d22207eef22e0f17c83e83c06263b7f3687a83",
+  "testPolicy": {
+    "expectedMobileTestCount": 6,
+    "expectedPriorT8TestCount": 10,
+    "expectedFullTestCount": 116,
+    "failures": 0,
+    "skipped": 0,
+    "todo": 0,
+    "only": 0
+  },
+  "remainingFinalStages": [
+    "engineer gate bound to I",
+    "production actual-game evidence bound to I",
+    "projected battlefield geometry and resize evidence bound to I",
+    "L4 correctness",
+    "L4 scope and cleanup",
+    "supervisor-owned evidence archive bound to I",
+    "user release approval outside automation"
+  ],
+  "results": [
+    {
+      "name": "role boundary",
+      "pass": true
+    },
+    {
+      "name": "fresh candidate checkout",
+      "pass": true
+    },
+    {
+      "name": "fresh candidate binding",
+      "pass": true
+    },
+    {
+      "name": "trusted dependency install",
+      "pass": true
+    },
+    {
+      "name": "locked mobile gate shape",
+      "pass": true
+    },
+    {
+      "name": "required deliverables",
+      "pass": true
+    },
+    {
+      "name": "forbidden patterns",
+      "pass": true
+    },
+    {
+      "name": "balance",
+      "pass": true
+    },
+    {
+      "name": "isolation",
+      "pass": true
+    },
+    {
+      "name": "config tables",
+      "pass": true
+    },
+    {
+      "name": "typescript",
+      "pass": true
+    },
+    {
+      "name": "t8 mobile gate",
+      "pass": true
+    },
+    {
+      "name": "prior t8 infinite gate",
+      "pass": true
+    },
+    {
+      "name": "full regression",
+      "pass": true
+    },
+    {
+      "name": "build",
+      "pass": true
+    }
+  ]
+}

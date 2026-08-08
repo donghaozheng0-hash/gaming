@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "taskId": "T8-INF-02",
+  "review": "L4 actual-game mobile UI",
+  "reviewMode": "independent read-only",
+  "status": "PASS",
+  "blockers": [],
+  "highFindings": [],
+  "bindings": {
+    "sourceCommit": "2d3e3e8ec3bba45413941f11d38b4c239719e938",
+    "supervisorCommit": "f47201898a68460140d4b4ebe1e13170a81054cc",
+    "supervisorTree": "6dd15edbc7f1a159d857b775889cf288656adc48",
+    "engineerCommit": "231da329404bbb958d96175af4e3e3753b46cd8f",
+    "engineerTree": "cf51ca7f3c434aae3017dd10fd9be259d7cc0c68",
+    "browserEvidenceSha256": "f547115f4a6a27856c708ea07b1feffabbbc9caab39acf9ff45c15b9766e1765"
+  },
+  "evidence": {
+    "screenshotsReviewed": 7,
+    "screenshotHashesMatched": "7/7",
+    "desktopScreenshots": 2,
+    "mobileScreenshots": 5,
+    "desktopViewport": "1280x720",
+    "mobileViewport": "390x844"
+  },
+  "checks": [
+    "desktop prep and combat keep the paper, routes, core and open slots readable without HUD occlusion",
+    "mobile prep and combat show the complete battlefield with two top panels, three rune cards and bottom controls separated",
+    "lingji and draw-selector expanded states are readable, inside the 18px safe area and do not intersect protected controls",
+    "draw paper rect is (24,110)-(366,734), remains in bounds and its center is hit-testable",
+    "draw overlay contains a visible continuous V-shaped stroke",
+    "startCenterHit and touchStartWorked are true in both actual-game viewports",
+    "all missing, hidden, overlap, safe-area and center-miss arrays are empty",
+    "WebGL2 is active and console, page, request and HTTP error arrays are empty"
+  ],
+  "platformBoundary": {
+    "claim": "MOBILE_BROWSER_PREVALIDATED",
+    "platformComplete": false,
+    "wechatDevtoolsExecuted": false,
+    "realDeviceExecuted": false,
+    "automatedFinalAcceptancePass": false
+  }
+}

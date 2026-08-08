@@ -143,3 +143,9 @@
 - 状态：用户已批准，监督包 `SPEC_LOCKED`；只可从锁定 S 创建独立工程树施工。
 - 唯一目标：让真实 T8 战场随 viewport/aspect 自动完整入镜，并保持桌面、T7/T7b 与 T8-INF-01 零回退。
 - 工程候选白名单只允许 5 个精确路径：2 个场景 framing 文件、2 个现有 HUD 文件与 `src/style.css`；正式以锁定 manifest 为准。
+
+### 2026-08-08 技术验收追加
+
+- 最终可信候选为 I4 `231da329404bbb958d96175af4e3e3753b46cd8f`；只改 `battleScene.ts`、新增 `battlefieldFraming.ts`、修改 `style.css`，监督文件零触碰。
+- T8-INF-02 6/6、T8-INF-01 10/10、全量 116/116 与 balance/isolation/config/TypeScript/build 全绿。
+- 7 张实际游戏与 12 张 framing PNG 全量通过独立 L4；结论仅为 `MOBILE_BROWSER_PREVALIDATED`，待产品负责人批准后方可推送，微信开发者工具与真机仍未执行。
