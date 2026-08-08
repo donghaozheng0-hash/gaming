@@ -47,8 +47,17 @@
       "scripts/t8-inf-02-browser-evidence.mjs"
     ],
     "singleBrowserCleanupErrataCommitRequired": true,
+    "browserCleanupErrataCommit": "4de2cf82806c126e5d79fcc23871b3d6184c560e",
     "browserCleanupErrataDirectChildOfBrowserErrataRequired": true,
     "browserCleanupErrataChangedPaths": [
+      "acceptance/iterations/T8-INF-02/manifest.json",
+      "docs/iterations/T8/SUPERVISOR_REPORT_T8_INF_02_DRAFT.md",
+      "scripts/verify-t8-inf-02-boundary.mjs",
+      "scripts/t8-inf-02-browser-evidence.mjs"
+    ],
+    "singleBrowserVisualIntegrityErrataCommitRequired": true,
+    "browserVisualIntegrityErrataDirectChildOfBrowserCleanupErrataRequired": true,
+    "browserVisualIntegrityErrataChangedPaths": [
       "acceptance/iterations/T8-INF-02/manifest.json",
       "docs/iterations/T8/SUPERVISOR_REPORT_T8_INF_02_DRAFT.md",
       "scripts/verify-t8-inf-02-boundary.mjs",
@@ -131,6 +140,15 @@
       "portraitWidthRatio": 0.65,
       "desktopWidthRatio": 0.45,
       "desktopHeightRatio": 0.55
+    },
+    "framingScreenshotIntegrity": {
+      "maximumAttempts": 3,
+      "renderFramesAfterResize": 3,
+      "channelDifferenceThreshold": 16,
+      "minimumDifferentPixelCount": 512,
+      "minimumDifferentPixelRatio": 0.005,
+      "minimumBoundsWidthRatio": 0.2,
+      "minimumBoundsHeightRatio": 0.2
     },
     "requiredViewports": [
       { "width": 1280, "height": 720, "deviceScaleFactor": 1 },

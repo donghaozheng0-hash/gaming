@@ -1,6 +1,6 @@
 # T8-INF-02 开工监督报告
 
-状态：`SPEC_LOCKED / ERRATA-01-03_LOCKED / 业务施工待从 E3 重建候选`
+状态：`SPEC_LOCKED / ERRATA-01-04_LOCKED / 业务施工待从 E4 重建候选`
 
 ## 已确认事实
 
@@ -52,3 +52,12 @@
 - 修正：成功路径主动向 preview 发送 `SIGTERM` 并限时等待，必要时升级为 `SIGKILL`；随后移除临时 worktree 与临时目录。只有全部收尾成功后才允许写入 PASS JSON、打印 PASS，并由脚本自然退出 `0`。
 - 审计链：S、E1、E2、I2 永久保留；cleanup errata E3 必须直接接 E2，且只能修改 manifest、本报告、边界脚本与浏览器证据脚本。新工程 I3 必须从 E3 移植与 I2 位级一致的三文件业务 diff。
 - 不变项：业务实现、测试、阈值、seed、viewport、截图阶段、工程白名单、玩法与平台声明均不变。
+
+## ERRATA-04 · Framing PNG 可见像素完整性
+
+- 发现时点：I3 `c0c7b0fc84e9a995a692ea755432e2ba743915eb` 的工程门与浏览器自动门均 PASS 且自然退出 `0` 后，独立 L4 逐张检查 12 张 framing PNG。
+- 复现证据：`framing-seed-1-1-1280x720.png` 的 `921600/921600` 像素均为同一背景色，纸边、路线、阵眼与符位全部不可见；同一项 JSON 却记录 `complete:true`。其余 11 张前景像素占比为 `1.5828%–2.0050%`，与首帧合成竞态一致；业务 framing 数值未回退。
+- 影响：几何对象与投影坐标正确不能替代最终 PNG 可见；I3 的实际游戏 7 张和其余 11 张 framing 图仍可作诊断证据，但整批技术验收保持 FAIL。
+- 修正：每次 viewport 变更后等待至少 3 个新 scene render，再经 `requestAnimationFrame → WebGL2.finish → requestAnimationFrame` 稳定合成；直接解码 Playwright 最终 PNG 字节，要求相对背景的前景像素不少于 `max(512, 0.5%)`，且前景包围盒宽高均不少于 viewport 的 `20%`。最多重试 3 次，只有像素证明通过的 Buffer 才落盘；任一图失败即禁止写 PASS JSON。
+- 审计链：S、E1、E2、E3、I3 永久保留；visual integrity errata E4 必须直接接 E3，且只能修改 manifest、本报告、边界脚本与浏览器证据脚本。新工程 I4 必须从 E4 移植与 I3 位级一致的三文件业务 diff。
+- 不变项：业务实现、6/10/116 测试、几何与 HUD 阈值、seed、viewport、工程白名单、玩法与平台声明均不变。

@@ -22,12 +22,25 @@ const supervisorCommit = gitText(supervisorRoot, ["rev-parse", "HEAD"]);
 const supervisorTree = gitText(supervisorRoot, ["rev-parse", "HEAD^{tree}"]);
 const reportDir = resolve(supervisorRoot, "reports/t8-inf-02", engineerCommit);
 const imageDir = resolve(reportDir, "browser");
+const reportPath = resolve(reportDir, "browser-evidence.json");
+if (existsSync(reportPath)) fail(`浏览器 PASS 报告已存在，禁止覆盖: ${reportPath}`);
 const temporaryRoot = mkdtempSync(resolve(tmpdir(), "futa-t8-inf-02-browser-"));
 const candidate = resolve(temporaryRoot, "candidate");
 const port = 4182;
 const fixedSeeds = manifest.browserEvidence.fixedSeeds;
 if (!Array.isArray(fixedSeeds) || fixedSeeds.length === 0 || fixedSeeds.some((seed) => !Number.isInteger(seed))) {
   fail("manifest fixedSeeds 非法");
+}
+const framingScreenshotIntegrity = manifest.browserEvidence.framingScreenshotIntegrity;
+if (framingScreenshotIntegrity === undefined ||
+    !Number.isInteger(framingScreenshotIntegrity.maximumAttempts) || framingScreenshotIntegrity.maximumAttempts < 1 ||
+    !Number.isInteger(framingScreenshotIntegrity.renderFramesAfterResize) || framingScreenshotIntegrity.renderFramesAfterResize < 1 ||
+    !Number.isInteger(framingScreenshotIntegrity.channelDifferenceThreshold) || framingScreenshotIntegrity.channelDifferenceThreshold < 1 ||
+    !Number.isInteger(framingScreenshotIntegrity.minimumDifferentPixelCount) || framingScreenshotIntegrity.minimumDifferentPixelCount < 1 ||
+    !(framingScreenshotIntegrity.minimumDifferentPixelRatio > 0 && framingScreenshotIntegrity.minimumDifferentPixelRatio < 1) ||
+    !(framingScreenshotIntegrity.minimumBoundsWidthRatio > 0 && framingScreenshotIntegrity.minimumBoundsWidthRatio <= 1) ||
+    !(framingScreenshotIntegrity.minimumBoundsHeightRatio > 0 && framingScreenshotIntegrity.minimumBoundsHeightRatio <= 1)) {
+  fail("manifest framingScreenshotIntegrity 非法");
 }
 const evidenceSeed = fixedSeeds[fixedSeeds.length - 1];
 let worktreeAdded = false;
@@ -119,6 +132,10 @@ for (const framingProof of framingProofs) {
   }
   for (const step of framingProof.sequence) {
     if (!step.proof.complete) fail(`framing seed ${framingProof.seed}/${step.name}: 战场投影不完整 ${JSON.stringify(step.proof)}`);
+    if (!step.screenshotPixelProof.pass || step.screenshotPixelProof.width !== step.viewport.width ||
+        step.screenshotPixelProof.height !== step.viewport.height) {
+      fail(`framing seed ${framingProof.seed}/${step.name}: PNG 可见像素证明失败 ${JSON.stringify(step.screenshotPixelProof)}`);
+    }
     const minimum = manifest.browserEvidence.minimumPaperUtilization;
     if (step.viewport.width < step.viewport.height && step.proof.paperWidthRatio < minimum.portraitWidthRatio) {
       fail(`framing seed ${framingProof.seed}/${step.name}: 竖屏战场过小 ${step.proof.paperWidthRatio}`);
@@ -158,10 +175,10 @@ const report = {
   framingProofs,
 };
 await finalizeSuccessfulRun();
-safeWriteJson(resolve(reportDir, "browser-evidence.json"), report);
+safeWriteJson(reportPath, report);
 console.log(`✓ MOBILE_BROWSER_PREACCEPTANCE_PASS · ${engineerCommit}`);
 console.log("  platformTarget=WECHAT_MINIGAME · platformComplete=false · wechatDevtoolsExecuted=false · realDeviceExecuted=false");
-console.log(`report: ${resolve(reportDir, "browser-evidence.json")}`);
+console.log(`report: ${reportPath}`);
 
 async function captureActualGame(browserInstance, viewport) {
   const name = `${viewport.width}x${viewport.height}`;
@@ -377,24 +394,139 @@ async function captureFramingHarness(browserInstance, seed) {
   await page.waitForFunction(() => globalThis.__T8_INF_02_PROOF__?.ready === true, undefined, { timeout: 10_000 });
   const sequence = [];
   for (const viewport of manifest.browserEvidence.resizeSequence) {
+    const previousRenderSerial = await page.evaluate(() => globalThis.__T8_INF_02_PROOF__?.renderSerial ?? 0);
     await page.setViewportSize(viewport);
     await page.waitForFunction(
-      ({ width, height }) => {
+      ({ width, height, minimumRenderSerial }) => {
         const proof = globalThis.__T8_INF_02_PROOF__;
-        return proof?.renderWidth === width && proof?.renderHeight === height;
+        return proof?.ready === true && proof.complete === true &&
+          proof.renderWidth === width && proof.renderHeight === height &&
+          proof.renderSerial >= minimumRenderSerial;
       },
-      viewport,
+      {
+        ...viewport,
+        minimumRenderSerial: previousRenderSerial + framingScreenshotIntegrity.renderFramesAfterResize,
+      },
       { timeout: 10_000 },
     );
     const proof = await page.evaluate(() => globalThis.__T8_INF_02_PROOF__);
     const name = `${viewport.width}x${viewport.height}`;
     const imagePath = join(imageDir, `framing-seed-${seed}-${sequence.length + 1}-${name}.png`);
-    await page.screenshot({ path: imagePath });
-    sequence.push({ name, viewport, proof, screenshot: imagePath, screenshotSha256: sha256(imagePath) });
+    const { buffer, pixelProof } = await captureValidatedFramingScreenshot(page, `${seed}/${name}`);
+    writeFileSync(imagePath, buffer);
+    sequence.push({
+      name,
+      viewport,
+      proof,
+      screenshot: imagePath,
+      screenshotSha256: sha256(imagePath),
+      screenshotPixelProof: pixelProof,
+    });
   }
   const webgl2 = await inspectWebgl2(page);
   await context.close();
   return { seed, webgl2, errors, sequence };
+}
+
+async function captureValidatedFramingScreenshot(page, label) {
+  let lastProof;
+  for (let attempt = 1; attempt <= framingScreenshotIntegrity.maximumAttempts; attempt += 1) {
+    if (attempt > 1) await waitForAdditionalRenderFrames(page);
+    await settleCompositedFrame(page);
+    const buffer = await page.screenshot({ type: "png" });
+    const measured = await inspectScreenshotPixels(page, buffer);
+    lastProof = { attempt, ...measured };
+    if (lastProof.pass) return { buffer, pixelProof: lastProof };
+  }
+  fail(`${label}: framing PNG 连续 ${framingScreenshotIntegrity.maximumAttempts} 次不可见 ${JSON.stringify(lastProof)}`);
+}
+
+async function waitForAdditionalRenderFrames(page) {
+  const previous = await page.evaluate(() => globalThis.__T8_INF_02_PROOF__?.renderSerial ?? 0);
+  await page.waitForFunction(
+    (minimumRenderSerial) => {
+      const proof = globalThis.__T8_INF_02_PROOF__;
+      return proof?.ready === true && proof.complete === true && proof.renderSerial >= minimumRenderSerial;
+    },
+    previous + framingScreenshotIntegrity.renderFramesAfterResize,
+    { timeout: 10_000 },
+  );
+}
+
+async function settleCompositedFrame(page) {
+  await page.evaluate(async () => {
+    await new Promise((resolvePromise) => requestAnimationFrame(() => resolvePromise()));
+    const canvas = document.querySelector("canvas");
+    if (!(canvas instanceof HTMLCanvasElement)) throw new Error("framing canvas missing");
+    const gl = canvas.getContext("webgl2");
+    if (gl === null) throw new Error("framing WebGL2 context missing");
+    gl.finish();
+    await new Promise((resolvePromise) => requestAnimationFrame(() => resolvePromise()));
+  });
+}
+
+async function inspectScreenshotPixels(page, buffer) {
+  return page.evaluate(async ({ encodedPng, policy }) => {
+    const response = await fetch(`data:image/png;base64,${encodedPng}`);
+    const bitmap = await createImageBitmap(await response.blob());
+    const probe = document.createElement("canvas");
+    probe.width = bitmap.width;
+    probe.height = bitmap.height;
+    const context = probe.getContext("2d", { willReadFrequently: true });
+    if (context === null) throw new Error("PNG pixel probe 2D context missing");
+    context.drawImage(bitmap, 0, 0);
+    bitmap.close();
+    const pixels = context.getImageData(0, 0, probe.width, probe.height).data;
+    const background = [pixels[0], pixels[1], pixels[2]];
+    let differentPixelCount = 0;
+    let left = probe.width;
+    let top = probe.height;
+    let right = -1;
+    let bottom = -1;
+    for (let index = 0; index < pixels.length; index += 4) {
+      const difference = Math.max(
+        Math.abs(pixels[index] - background[0]),
+        Math.abs(pixels[index + 1] - background[1]),
+        Math.abs(pixels[index + 2] - background[2]),
+      );
+      if (difference < policy.channelDifferenceThreshold) continue;
+      const pixelIndex = index / 4;
+      const x = pixelIndex % probe.width;
+      const y = Math.floor(pixelIndex / probe.width);
+      differentPixelCount += 1;
+      left = Math.min(left, x);
+      top = Math.min(top, y);
+      right = Math.max(right, x);
+      bottom = Math.max(bottom, y);
+    }
+    const totalPixels = probe.width * probe.height;
+    const requiredDifferentPixelCount = Math.max(
+      policy.minimumDifferentPixelCount,
+      Math.ceil(totalPixels * policy.minimumDifferentPixelRatio),
+    );
+    const bounds = differentPixelCount === 0
+      ? null
+      : { left, top, right, bottom, width: right - left + 1, height: bottom - top + 1 };
+    const boundsWidthRatio = bounds === null ? 0 : bounds.width / probe.width;
+    const boundsHeightRatio = bounds === null ? 0 : bounds.height / probe.height;
+    return {
+      width: probe.width,
+      height: probe.height,
+      background,
+      differentPixelCount,
+      differentPixelRatio: differentPixelCount / totalPixels,
+      requiredDifferentPixelCount,
+      bounds,
+      boundsWidthRatio,
+      boundsHeightRatio,
+      pass: differentPixelCount >= requiredDifferentPixelCount &&
+        boundsWidthRatio >= policy.minimumBoundsWidthRatio &&
+        boundsHeightRatio >= policy.minimumBoundsHeightRatio,
+    };
+  }, {
+    encodedPng: buffer.toString("base64"),
+    policy: framingScreenshotIntegrity,
+  });
 }
 
 async function inspectWebgl2(page) {
@@ -511,7 +643,8 @@ function projectProof() {
     point.x >= margin && point.x <= width - margin && point.y >= margin && point.y <= height - margin && point.z >= 0 && point.z <= 1
   );
   globalThis.__T8_INF_02_PROOF__ = {
-    ready: true,
+    ready: supervisorReady,
+    renderSerial,
     renderWidth: width,
     renderHeight: height,
     cameraRadius: camera.radius,
@@ -525,9 +658,17 @@ function projectProof() {
   };
 }
 
-engine.runRenderLoop(() => { scene.render(); projectProof(); });
+let renderSerial = 0;
+let supervisorReady = false;
+engine.runRenderLoop(() => {
+  scene.render();
+  renderSerial += 1;
+  projectProof();
+});
 addEventListener("resize", () => engine.resize(true));
 engine.resize(true);
+await scene.whenReadyAsync();
+supervisorReady = true;
 `;
 }
 
