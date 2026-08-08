@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "taskId": "T8-INF-02",
+  "status": "USER_RELEASE_APPROVED",
+  "approvedOn": "2026-08-08",
+  "approvedArchiveCommit": "511407068f318b4b69b5a3279656f848b00ec047",
+  "authorizedActions": [
+    "push branch codex/t8-inf-02-release-r1 to origin"
+  ],
+  "notAuthorized": [
+    "create a pull request",
+    "merge main",
+    "create a release tag",
+    "claim full T8 completion",
+    "claim WeChat DevTools, real-device or complete platform acceptance"
+  ],
+  "platformBoundary": {
+    "claim": "MOBILE_BROWSER_PREVALIDATED",
+    "platformComplete": false,
+    "wechatDevtoolsExecuted": false,
+    "realDeviceExecuted": false
+  }
+}

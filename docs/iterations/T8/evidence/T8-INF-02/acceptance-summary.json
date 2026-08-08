@@ -1,10 +1,18 @@
 {
   "schemaVersion": 1,
   "taskId": "T8-INF-02",
-  "status": "READY_FOR_USER_APPROVAL",
+  "status": "USER_RELEASE_APPROVED",
   "technicalAcceptancePass": true,
   "platformAcceptancePass": false,
-  "releaseAuthorized": false,
+  "releaseAuthorized": true,
+  "authorizedActions": [
+    "push branch codex/t8-inf-02-release-r1 to origin"
+  ],
+  "notAuthorizedActions": [
+    "create a pull request",
+    "merge main",
+    "create a release tag"
+  ],
   "bindings": {
     "sourceCommit": "2d3e3e8ec3bba45413941f11d38b4c239719e938",
     "supervisorChain": [
@@ -25,7 +33,8 @@
     "supervisorReportSha256": "65b4f5e9c2b9bfb30a40e0f1394cf7eef02dbef97aa905da077919de78c7345b",
     "engineerGateSha256": "88b6d8dad7a765a987d90dd54cd90fa470bbc35b33febc06b387eb85cb2c9d83",
     "browserEvidenceSha256": "f547115f4a6a27856c708ea07b1feffabbbc9caab39acf9ff45c15b9766e1765",
-    "acceptanceRecordSha256": "12a72794a465065ba3ee81fc6a87646a3a46fa1bbdc369bc1d9f0f6cc71c14e9",
+    "acceptanceRecordSha256": "52bcd0129e701475622a1767e43d6a373e8a18452f0bd6759d7006ca2cf4abe2",
+    "userReleaseApprovalSha256": "1781607fe513110b69ed1864fb016d4a27327d5ce3571edc313674214e5ffeba",
     "l4MobileUiSha256": "64ce583479d8244d1b68b388f35c797444dba707279ad8842be7e9cf4490d766",
     "l4FramingGeometrySha256": "1145578e55b564d9df3fa005671bc07e2a3bbfd4877d21a0a65a66ea853ea9bf",
     "l4ScopeCleanupSha256": "a93250989299d8d10c7684b06a8910a1160a585b064c223e267c9a5ec926307d",
@@ -64,7 +73,7 @@
     "automatedFinalAcceptancePass": false
   },
   "remaining": [
-    "explicit product-owner approval is required before push or pull request creation",
+    "pull request creation, main merge and release tagging require separate product-owner approval",
     "WeChat DevTools and real-device acceptance remain separate future platform stages",
     "this completes T8-INF-02 browser technical acceptance, not the whole T8 roadmap"
   ]

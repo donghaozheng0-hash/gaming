@@ -115,4 +115,4 @@ push 后以 `git rev-parse HEAD` 与远端（`git ls-remote origin main` 或 `gh
 
 - `T8-INF-02` 工程与浏览器技术验收已在 I4 `231da329404bbb958d96175af4e3e3753b46cd8f` 通过：6/6 增量、10/10 前序 T8、116/116 全量，以及 7 张实际游戏、12 张三 seed 四视口 framing 证据和三路独立 L4 全绿。
 - 手机完整战场的浏览器侧技术债已关闭；结论严格为 `MOBILE_BROWSER_PREVALIDATED`。微信开发者工具、真机与平台完整性仍未验，不得外推为微信小游戏完成。
-- 当前停在本地验收归档与产品负责人发布批准；未经批准不 push、不建 PR、不合并 `main`。
+- 本地验收归档完成；产品负责人已于 2026-08-08 批准仅推送 `codex/t8-inf-02-release-r1`。创建 PR、合并 `main`、打 tag 仍须另行批准。

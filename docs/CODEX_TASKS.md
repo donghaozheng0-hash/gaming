@@ -148,4 +148,4 @@
 
 - 最终可信候选为 I4 `231da329404bbb958d96175af4e3e3753b46cd8f`；只改 `battleScene.ts`、新增 `battlefieldFraming.ts`、修改 `style.css`，监督文件零触碰。
 - T8-INF-02 6/6、T8-INF-01 10/10、全量 116/116 与 balance/isolation/config/TypeScript/build 全绿。
-- 7 张实际游戏与 12 张 framing PNG 全量通过独立 L4；结论仅为 `MOBILE_BROWSER_PREVALIDATED`，待产品负责人批准后方可推送，微信开发者工具与真机仍未执行。
+- 7 张实际游戏与 12 张 framing PNG 全量通过独立 L4；结论仅为 `MOBILE_BROWSER_PREVALIDATED`。产品负责人已于 2026-08-08 批准推送 `codex/t8-inf-02-release-r1`；PR、`main` 合并与 tag 未获授权，微信开发者工具与真机仍未执行。

@@ -1,6 +1,6 @@
 # T8-INF-02 验收归档
 
-状态：TECHNICAL_ACCEPTANCE_PASS / READY_FOR_USER_RELEASE_APPROVAL
+状态：TECHNICAL_ACCEPTANCE_PASS / USER_RELEASE_APPROVED / PUSH_ONLY
 日期：2026-08-08
 
 ## 1. 可信提交链
@@ -55,6 +55,7 @@ E1～E4 均为追加式监督勘误，没有改写旧提交。I4 只修改三个
 - [L4 framing 几何与像素](evidence/T8-INF-02/l4-framing-geometry.json)
 - [L4 范围与清理](evidence/T8-INF-02/l4-scope-cleanup.json)
 - [验收汇总](evidence/T8-INF-02/acceptance-summary.json)
+- [用户发布许可](evidence/T8-INF-02/user-release-approval.json)
 - [手机 PREP](evidence/T8-INF-02/browser/390x844-prep.png)
 - [手机 COMBAT](evidence/T8-INF-02/browser/390x844-combat.png)
 - [手机画符轨迹](evidence/T8-INF-02/browser/390x844-draw-overlay.png)
@@ -64,4 +65,4 @@ E1～E4 均为追加式监督勘误，没有改写旧提交。I4 只修改三个
 
 ## 5. 发布边界
 
-本归档只表示本地技术验收完成。`releaseAuthorized=false`；在产品负责人明确批准前，不得 push、创建 PR、合并 `main`、打 tag 或宣称完整 T8 / 微信平台发布完成。
+产品负责人已于 2026-08-08 明确批准把 `codex/t8-inf-02-release-r1` 推送到 `origin`。本次授权仅限 push；不授权创建 PR、合并 `main`、打 tag，亦不授权宣称完整 T8 或微信平台发布完成。
