@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "taskId": "UI-MVP-01",
+  "displayMilestone": "T9 UI MVP",
+  "status": "TECHNICAL_ACCEPTANCE_PASS",
+  "technicalAcceptancePass": true,
+  "platformAcceptancePass": false,
+  "releaseAuthorized": false,
+  "authorizedActions": [],
+  "notAuthorizedActions": [
+    "push any branch",
+    "create a pull request",
+    "merge main",
+    "create a release tag"
+  ],
+  "archivePolicy": {
+    "changedPathCount": 23,
+    "supervisorStatusFilesAppendOnly": [
+      "docs/PROJECT_BRAIN.md",
+      "docs/CODEX_TASKS.md",
+      "docs/TECH_DEBT.md",
+      "docs/WORKFLOW.md"
+    ],
+    "newAcceptanceRecord": "docs/iterations/UI-MVP-01/ACCEPTANCE.md",
+    "evidenceRoot": "docs/iterations/UI-MVP-01/evidence",
+    "evidenceFileCount": 18,
+    "lockedIterationArtifactsChanged": 0,
+    "businessSourcePathsChanged": 0,
+    "engineerChangesToSupervisorFiles": 0
+  },
+  "bindings": {
+    "sourceCommit": "fe8ed80cb5a5e7b88a06c9cd1c1b0e3cf9788e7a",
+    "supervisorCommit": "6a9aa887bda1c17d0b14f74f72eaca34acf101e0",
+    "supervisorTree": "efe82f601b500cd0e38f97686d0476796be11620",
+    "engineerCommit": "9206219a75a74d913c85c01730bbda0859b7576a",
+    "engineerTree": "2e4e25821b24bbc53c728ec893b89849eba9fa23"
+  },
+  "evidence": {
+    "contractSha256": "d58e71591aff1577275951b54de86ac525581ef5796fae89d5533738446406b9",
+    "manifestSha256": "4767b3620ec8d009a026008dfea5df4090de4b7618c93b92dae23323afa8cce9",
+    "lockedSupervisorReportDraftSha256": "fc8c3fac2624c5e5e117e5f42dd60f657f10ea8dcf57af050fcc1298d4424972",
+    "engineerGateSha256": "d46eb7b6a9fcbc73bccf5fa3b9e749b5428ee35175137403d974e1e8cb360ca8",
+    "browserEvidenceSha256": "abe17ff45b54776977cd5aefe506392fa73b47f6d8da756267cea93d353eea9d",
+    "l4CorrectnessLifecycleSha256": "0a78e06bc3147c022450c3ad5780e984c5085b2729d632c482abe6371f070b55",
+    "l4ScopeAntiFakeSha256": "0a869f7eafee6155867b2cb8bb07ff2d5f413c1d62d5df7eecf873a08b8d2bf4",
+    "l4VisualMobileSha256": "ba7d93649ca250e8422db94074c0216ac43295de0b56a5d8787c7f858415a317",
+    "browserPngCount": 12,
+    "browserPngHashesMatched": "12/12",
+    "screenshotSha256": {
+      "desktop-splash.png": "e433c0ac6e75c11c3b8424f71117a9d046fbe361d38b80aa8c02670e7e4cdf72",
+      "desktop-local-login.png": "5bc4bc9f6442a8d3b30ad42d72511630033114aeac54b49a3a8edf5169a6a8ff",
+      "desktop-home.png": "f6fae99df7747b522cef81cbfcdbbcb76088a4f7799e56b9c9eb9b9b15764dcb",
+      "desktop-infinite-entry.png": "9cf99435635ff41a6d249692581e92942623863c2a997604f05127efcf5bce5f",
+      "desktop-battle.png": "1fbfb4f407239cca5f1e4fdbd1927003680c4b4cb1fef79ff499bcbba5281ded",
+      "mobile-splash.png": "b707f7685b8f922f5ddba33eeb60d05a8022ad6dc141ae4e3a522b8edd710cf2",
+      "mobile-local-login.png": "c9afbd9fe36b3ea786a01b8b53df75a618f9f520ba120d04f11aa4bebbd4f6b6",
+      "mobile-home.png": "2c4588e24046fcc24f5c7e2e2d7949220aed58c4cf2fff523ee09c172c5a877e",
+      "mobile-home-restored.png": "c151bcd44c0a0c4a2592602af4712f439023b787be75d75886b6e9da2d27fd3c",
+      "mobile-home-rotated.png": "ac4a00fee7e23c85354ce6c4e213c4a166c4733cefac966a1e4a5ed91e09cd26",
+      "mobile-infinite-entry.png": "dbc635be8a4c33a0e2b6d1a6e648f233362766a9fed59b7d3b828c4964f9222e",
+      "mobile-battle.png": "1445f05af3669094a992dc6445f3446bf67387e6dc70efa4d7466497bb4a8a51"
+    }
+  },
+  "results": {
+    "roleBoundary": "PASS",
+    "engineerChangedPaths": "6/6 exact allowlist; 3 added and 3 modified",
+    "supervisorFilesChangedByEngineer": 0,
+    "uiMvpTests": "8/8",
+    "priorRegression": "116/116",
+    "fullRegression": "124/124",
+    "engineerGateStages": "16/16",
+    "balanceIsolationConfigTypescriptBuild": "PASS",
+    "browserScreenshots": "12/12 PASS",
+    "browserPixelProofs": "12/12 PASS",
+    "desktopMouseJourney": "PASS",
+    "mobileTouchReloadRotationJourney": "PASS",
+    "webgl2Journeys": "2/2 PASS",
+    "consolePageRequestHttpErrors": 0,
+    "l4CorrectnessLifecycle": "PASS",
+    "l4ScopeAntiFake": "PASS",
+    "l4VisualMobile": "PASS",
+    "temporaryResourcesRemaining": 0
+  },
+  "platformBoundary": {
+    "target": "WECHAT_MINIGAME",
+    "claim": "MOBILE_BROWSER_PREVALIDATED",
+    "platformComplete": false,
+    "wechatDevtoolsExecuted": false,
+    "realDeviceExecuted": false,
+    "realWechatLoginExecuted": false,
+    "automatedFinalAcceptancePass": false
+  },
+  "nonBlockingFindings": [
+    {
+      "id": "UI-MVP-01-NB-01",
+      "finding": "A synchronous InfiniteGameRuntime.start() failure is loud and disposes the failed runtime, but requires page reload to restore the shell.",
+      "tracking": "TECH_DEBT #8"
+    }
+  ],
+  "remaining": [
+    "product-owner approval is required before any GitHub push",
+    "pull request creation, main merge and release tagging require separate approval",
+    "WeChat DevTools, real-device and real WeChat login acceptance remain separate future platform stages"
+  ]
+}

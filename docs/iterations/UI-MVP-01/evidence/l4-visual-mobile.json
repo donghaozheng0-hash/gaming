@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "taskId": "UI-MVP-01",
+  "review": "L4_VISUAL_MOBILE",
+  "status": "PASS",
+  "blockingFindings": [],
+  "sourceCommit": "fe8ed80cb5a5e7b88a06c9cd1c1b0e3cf9788e7a",
+  "supervisorCommit": "6a9aa887bda1c17d0b14f74f72eaca34acf101e0",
+  "supervisorTree": "efe82f601b500cd0e38f97686d0476796be11620",
+  "engineerCommit": "9206219a75a74d913c85c01730bbda0859b7576a",
+  "engineerTree": "2e4e25821b24bbc53c728ec893b89849eba9fa23",
+  "screenshotsReviewed": 12,
+  "viewports": [
+    { "width": 1280, "height": 720, "journey": "full mouse path" },
+    { "width": 390, "height": 844, "journey": "full touch path plus reload" },
+    { "width": 844, "height": 390, "journey": "restored home rotation" }
+  ],
+  "checks": {
+    "inkPaperVermilionLanguage": true,
+    "localExperienceDisclosureVisible": true,
+    "homeDepthSevenHighestSix": true,
+    "primaryActionsReadableAndReachable": true,
+    "portraitPrimaryActionsInLowerHalf": true,
+    "noVisibleClipOverflowOrOverlap": true,
+    "homeReloadAndRotationStable": true,
+    "desktopAndPortraitBattlefieldComplete": true,
+    "t8RuntimeAndHudBlobsUnchanged": true,
+    "screenshotHashesMatch": 12,
+    "pixelProofsMatch": 12,
+    "webgl2Journeys": 2,
+    "browserErrorCount": 0
+  },
+  "platformClaim": "MOBILE_BROWSER_PREVALIDATED",
+  "platformComplete": false,
+  "wechatDevtoolsExecuted": false,
+  "realDeviceExecuted": false,
+  "realWechatLoginExecuted": false
+}

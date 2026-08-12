@@ -122,3 +122,10 @@ push 后以 `git rev-parse HEAD` 与远端（`git ls-remote origin main` 或 `gh
 - 下一产品显示里程碑为“T9 UI MVP”，唯一 machine taskId 为 `UI-MVP-01`；历史 `T9` 已用于无限配置层，禁止复用任务号。
 - 目标只含启动页、本地体验登录页、主界面与现有无限爬塔入口衔接。真实微信登录与小游戏运行时另开 `WX-RUNTIME-01`。
 - 用户已于 2026-08-12 批准 18 条红线；监督包状态为 `SPEC_LOCKED`，只可从唯一 supervisor 提交 S 建立独立工程树施工。
+
+### 2026-08-12 · UI-MVP-01 技术验收追加
+
+- 可信链为 source `fe8ed80` → S `6a9aa887` → I `9206219`；I 只改锁定 6 路径，施工者对监督文件零改。
+- 启动页、本地体验登录、主界面、现有无限爬塔与真实战斗已连通；UI 8/8、前序 116/116、全量 124/124、16 阶段 fresh-checkout 门禁与三路 L4 全绿。
+- 12 张桌面/手机 production 浏览器证据通过；结论仅为 `MOBILE_BROWSER_PREVALIDATED`。微信开发者工具、真机与真实微信登录仍未执行。
+- 本地验收归档状态为 `READY_FOR_USER_RELEASE_APPROVAL`；尚未授权任何 push、PR、`main` 合并或 tag。

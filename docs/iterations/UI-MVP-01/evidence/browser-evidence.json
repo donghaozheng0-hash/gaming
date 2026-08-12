@@ -1,0 +1,741 @@
+{
+  "schemaVersion": 1,
+  "taskId": "UI-MVP-01",
+  "status": "MOBILE_BROWSER_PREACCEPTANCE_PASS",
+  "pass": true,
+  "automatedFinalAcceptancePass": false,
+  "platformTarget": "WECHAT_MINIGAME",
+  "platformClaim": "MOBILE_BROWSER_PREVALIDATED",
+  "platformComplete": false,
+  "wechatDevtoolsExecuted": false,
+  "realDeviceExecuted": false,
+  "realWechatLoginExecuted": false,
+  "sourceCommit": "fe8ed80cb5a5e7b88a06c9cd1c1b0e3cf9788e7a",
+  "supervisorCommit": "6a9aa887bda1c17d0b14f74f72eaca34acf101e0",
+  "supervisorTree": "efe82f601b500cd0e38f97686d0476796be11620",
+  "engineerCommit": "9206219a75a74d913c85c01730bbda0859b7576a",
+  "engineerTree": "2e4e25821b24bbc53c728ec893b89849eba9fa23",
+  "contractSha256": "d58e71591aff1577275951b54de86ac525581ef5796fae89d5533738446406b9",
+  "manifestSha256": "4767b3620ec8d009a026008dfea5df4090de4b7618c93b92dae23323afa8cce9",
+  "engineerGateSha256": "d46eb7b6a9fcbc73bccf5fa3b9e749b5428ee35175137403d974e1e8cb360ca8",
+  "browserRuntime": {
+    "gameUrl": "http://127.0.0.1:51178/?debug=0&seed=8",
+    "chromeVersion": "151.0.7922.77",
+    "headless": true,
+    "previewClose": {
+      "code": 143,
+      "signal": null
+    }
+  },
+  "screenshotCount": 12,
+  "screenshots": [
+    {
+      "name": "desktop-splash.png",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "phase": "splash",
+      "sha256": "e433c0ac6e75c11c3b8424f71117a9d046fbe361d38b80aa8c02670e7e4cdf72",
+      "pixelProof": {
+        "width": 1280,
+        "height": 720,
+        "background": [
+          227,
+          223,
+          212
+        ],
+        "differentPixelCount": 52847,
+        "differentPixelRatio": 0.05734266493055556,
+        "requiredDifferentPixelCount": 4608,
+        "bounds": {
+          "minX": 64,
+          "minY": 82,
+          "maxX": 1175,
+          "maxY": 663,
+          "widthRatio": 0.86875,
+          "heightRatio": 0.8083333333333333
+        },
+        "pass": true,
+        "attempts": 1
+      }
+    },
+    {
+      "name": "desktop-local-login.png",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "phase": "local-login",
+      "sha256": "5bc4bc9f6442a8d3b30ad42d72511630033114aeac54b49a3a8edf5169a6a8ff",
+      "pixelProof": {
+        "width": 1280,
+        "height": 720,
+        "background": [
+          227,
+          223,
+          212
+        ],
+        "differentPixelCount": 51548,
+        "differentPixelRatio": 0.05593315972222222,
+        "requiredDifferentPixelCount": 4608,
+        "bounds": {
+          "minX": 102,
+          "minY": 82,
+          "maxX": 1175,
+          "maxY": 663,
+          "widthRatio": 0.8390625,
+          "heightRatio": 0.8083333333333333
+        },
+        "pass": true,
+        "attempts": 1
+      }
+    },
+    {
+      "name": "desktop-home.png",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "phase": "home",
+      "sha256": "f6fae99df7747b522cef81cbfcdbbcb76088a4f7799e56b9c9eb9b9b15764dcb",
+      "pixelProof": {
+        "width": 1280,
+        "height": 720,
+        "background": [
+          227,
+          223,
+          212
+        ],
+        "differentPixelCount": 49863,
+        "differentPixelRatio": 0.054104817708333336,
+        "requiredDifferentPixelCount": 4608,
+        "bounds": {
+          "minX": 64,
+          "minY": 70,
+          "maxX": 1175,
+          "maxY": 663,
+          "widthRatio": 0.86875,
+          "heightRatio": 0.825
+        },
+        "pass": true,
+        "attempts": 1
+      }
+    },
+    {
+      "name": "desktop-infinite-entry.png",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "phase": "infinite-entry",
+      "sha256": "9cf99435635ff41a6d249692581e92942623863c2a997604f05127efcf5bce5f",
+      "pixelProof": {
+        "width": 1280,
+        "height": 720,
+        "background": [
+          9,
+          9,
+          16
+        ],
+        "differentPixelCount": 65876,
+        "differentPixelRatio": 0.07148003472222222,
+        "requiredDifferentPixelCount": 4608,
+        "bounds": {
+          "minX": 480,
+          "minY": 257,
+          "maxX": 799,
+          "maxY": 462,
+          "widthRatio": 0.25,
+          "heightRatio": 0.2861111111111111
+        },
+        "pass": true,
+        "attempts": 1
+      }
+    },
+    {
+      "name": "desktop-battle.png",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "phase": "battle",
+      "sha256": "1fbfb4f407239cca5f1e4fdbd1927003680c4b4cb1fef79ff499bcbba5281ded",
+      "pixelProof": {
+        "width": 1280,
+        "height": 720,
+        "background": [
+          242,
+          236,
+          221
+        ],
+        "differentPixelCount": 27852,
+        "differentPixelRatio": 0.030221354166666665,
+        "requiredDifferentPixelCount": 4608,
+        "bounds": {
+          "minX": 18,
+          "minY": 18,
+          "maxX": 1261,
+          "maxY": 701,
+          "widthRatio": 0.971875,
+          "heightRatio": 0.95
+        },
+        "pass": true,
+        "attempts": 1
+      }
+    },
+    {
+      "name": "mobile-splash.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "splash",
+      "sha256": "b707f7685b8f922f5ddba33eeb60d05a8022ad6dc141ae4e3a522b8edd710cf2",
+      "pixelProof": {
+        "width": 390,
+        "height": 844,
+        "background": [
+          234,
+          229,
+          216
+        ],
+        "differentPixelCount": 44941,
+        "differentPixelRatio": 0.13653238546603474,
+        "requiredDifferentPixelCount": 1646,
+        "bounds": {
+          "minX": 0,
+          "minY": 90,
+          "maxX": 370,
+          "maxY": 776,
+          "widthRatio": 0.9512820512820512,
+          "heightRatio": 0.8139810426540285
+        },
+        "pass": true,
+        "attempts": 1
+      }
+    },
+    {
+      "name": "mobile-local-login.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "local-login",
+      "sha256": "c9afbd9fe36b3ea786a01b8b53df75a618f9f520ba120d04f11aa4bebbd4f6b6",
+      "pixelProof": {
+        "width": 390,
+        "height": 844,
+        "background": [
+          234,
+          229,
+          216
+        ],
+        "differentPixelCount": 50962,
+        "differentPixelRatio": 0.15482440150686597,
+        "requiredDifferentPixelCount": 1646,
+        "bounds": {
+          "minX": 0,
+          "minY": 90,
+          "maxX": 371,
+          "maxY": 776,
+          "widthRatio": 0.9538461538461539,
+          "heightRatio": 0.8139810426540285
+        },
+        "pass": true,
+        "attempts": 1
+      }
+    },
+    {
+      "name": "mobile-home.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "home",
+      "sha256": "2c4588e24046fcc24f5c7e2e2d7949220aed58c4cf2fff523ee09c172c5a877e",
+      "pixelProof": {
+        "width": 390,
+        "height": 844,
+        "background": [
+          234,
+          229,
+          216
+        ],
+        "differentPixelCount": 46464,
+        "differentPixelRatio": 0.14115931461903025,
+        "requiredDifferentPixelCount": 1646,
+        "bounds": {
+          "minX": 0,
+          "minY": 79,
+          "maxX": 371,
+          "maxY": 776,
+          "widthRatio": 0.9538461538461539,
+          "heightRatio": 0.8270142180094787
+        },
+        "pass": true,
+        "attempts": 1
+      }
+    },
+    {
+      "name": "mobile-home-restored.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "home-restored",
+      "sha256": "c151bcd44c0a0c4a2592602af4712f439023b787be75d75886b6e9da2d27fd3c",
+      "pixelProof": {
+        "width": 390,
+        "height": 844,
+        "background": [
+          234,
+          229,
+          216
+        ],
+        "differentPixelCount": 46464,
+        "differentPixelRatio": 0.14115931461903025,
+        "requiredDifferentPixelCount": 1646,
+        "bounds": {
+          "minX": 0,
+          "minY": 79,
+          "maxX": 371,
+          "maxY": 776,
+          "widthRatio": 0.9538461538461539,
+          "heightRatio": 0.8270142180094787
+        },
+        "pass": true,
+        "attempts": 1
+      }
+    },
+    {
+      "name": "mobile-home-rotated.png",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "phase": "home-rotated",
+      "sha256": "ac4a00fee7e23c85354ce6c4e213c4a166c4733cefac966a1e4a5ed91e09cd26",
+      "pixelProof": {
+        "width": 844,
+        "height": 390,
+        "background": [
+          225,
+          223,
+          211
+        ],
+        "differentPixelCount": 41318,
+        "differentPixelRatio": 0.12552558026491675,
+        "requiredDifferentPixelCount": 1646,
+        "bounds": {
+          "minX": 18,
+          "minY": 52,
+          "maxX": 825,
+          "maxY": 359,
+          "widthRatio": 0.957345971563981,
+          "heightRatio": 0.7897435897435897
+        },
+        "pass": true,
+        "attempts": 1
+      }
+    },
+    {
+      "name": "mobile-infinite-entry.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "infinite-entry",
+      "sha256": "dbc635be8a4c33a0e2b6d1a6e648f233362766a9fed59b7d3b828c4964f9222e",
+      "pixelProof": {
+        "width": 390,
+        "height": 844,
+        "background": [
+          9,
+          9,
+          16
+        ],
+        "differentPixelCount": 65876,
+        "differentPixelRatio": 0.20013367359338924,
+        "requiredDifferentPixelCount": 1646,
+        "bounds": {
+          "minX": 35,
+          "minY": 319,
+          "maxX": 354,
+          "maxY": 524,
+          "widthRatio": 0.8205128205128205,
+          "heightRatio": 0.24407582938388625
+        },
+        "pass": true,
+        "attempts": 1
+      }
+    },
+    {
+      "name": "mobile-battle.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "battle",
+      "sha256": "1445f05af3669094a992dc6445f3446bf67387e6dc70efa4d7466497bb4a8a51",
+      "pixelProof": {
+        "width": 390,
+        "height": 844,
+        "background": [
+          242,
+          236,
+          221
+        ],
+        "differentPixelCount": 16820,
+        "differentPixelRatio": 0.05109976910924778,
+        "requiredDifferentPixelCount": 1646,
+        "bounds": {
+          "minX": 18,
+          "minY": 18,
+          "maxX": 378,
+          "maxY": 825,
+          "widthRatio": 0.9256410256410257,
+          "heightRatio": 0.957345971563981
+        },
+        "pass": true,
+        "attempts": 1
+      }
+    }
+  ],
+  "journeys": [
+    {
+      "name": "desktop",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "touchFlow": false,
+      "sessionReloadProof": false,
+      "rotationProof": false,
+      "shellInfiniteExclusive": true,
+      "battleReached": true,
+      "infiniteProgressPreservedBeforeBattle": true,
+      "battleCanvasPixelProof": {
+        "width": 1280,
+        "height": 720,
+        "background": [
+          242,
+          236,
+          221
+        ],
+        "differentPixelCount": 18089,
+        "differentPixelRatio": 0.019627821180555557,
+        "requiredDifferentPixelCount": 4608,
+        "bounds": {
+          "minX": 335,
+          "minY": 185,
+          "maxX": 975,
+          "maxY": 644,
+          "widthRatio": 0.50078125,
+          "heightRatio": 0.6388888888888888
+        },
+        "pass": true,
+        "attempts": 1
+      },
+      "webgl2": {
+        "ok": true,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "cssRect": {
+          "width": 1280,
+          "height": 720
+        },
+        "canvasSize": {
+          "width": 1280,
+          "height": 720
+        },
+        "drawingBuffer": {
+          "width": 1280,
+          "height": 720
+        }
+      },
+      "layoutProofs": [
+        {
+          "phase": "splash",
+          "missing": [],
+          "hidden": [],
+          "clipped": [],
+          "outsideSafeArea": [],
+          "centerMisses": [],
+          "overlaps": [],
+          "phaseLeaks": [],
+          "rootExclusionPass": true,
+          "lowerHalfMiss": false,
+          "overflow": false,
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          }
+        },
+        {
+          "phase": "local-login",
+          "missing": [],
+          "hidden": [],
+          "clipped": [],
+          "outsideSafeArea": [],
+          "centerMisses": [],
+          "overlaps": [],
+          "phaseLeaks": [],
+          "rootExclusionPass": true,
+          "lowerHalfMiss": false,
+          "overflow": false,
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          }
+        },
+        {
+          "phase": "home",
+          "missing": [],
+          "hidden": [],
+          "clipped": [],
+          "outsideSafeArea": [],
+          "centerMisses": [],
+          "overlaps": [],
+          "phaseLeaks": [],
+          "rootExclusionPass": true,
+          "lowerHalfMiss": false,
+          "overflow": false,
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          }
+        },
+        {
+          "phase": "infinite-entry",
+          "missing": [],
+          "hidden": [],
+          "clipped": [],
+          "outsideSafeArea": [],
+          "centerMisses": [],
+          "overlaps": [],
+          "phaseLeaks": [],
+          "rootExclusionPass": true,
+          "lowerHalfMiss": false,
+          "overflow": false,
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          }
+        },
+        {
+          "phase": "battle",
+          "missing": [],
+          "hidden": [],
+          "clipped": [],
+          "outsideSafeArea": [],
+          "centerMisses": [],
+          "overlaps": [],
+          "phaseLeaks": [],
+          "rootExclusionPass": true,
+          "lowerHalfMiss": false,
+          "overflow": false,
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          }
+        }
+      ],
+      "errors": {
+        "console": [],
+        "page": [],
+        "request": [],
+        "http": []
+      }
+    },
+    {
+      "name": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "touchFlow": true,
+      "sessionReloadProof": true,
+      "rotationProof": true,
+      "shellInfiniteExclusive": true,
+      "battleReached": true,
+      "infiniteProgressPreservedBeforeBattle": true,
+      "battleCanvasPixelProof": {
+        "width": 390,
+        "height": 844,
+        "background": [
+          242,
+          236,
+          221
+        ],
+        "differentPixelCount": 5741,
+        "differentPixelRatio": 0.01744136590108154,
+        "requiredDifferentPixelCount": 1646,
+        "bounds": {
+          "minX": 19,
+          "minY": 311,
+          "maxX": 378,
+          "maxY": 555,
+          "widthRatio": 0.9230769230769231,
+          "heightRatio": 0.2902843601895735
+        },
+        "pass": true,
+        "attempts": 1
+      },
+      "webgl2": {
+        "ok": true,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "cssRect": {
+          "width": 390,
+          "height": 844
+        },
+        "canvasSize": {
+          "width": 390,
+          "height": 844
+        },
+        "drawingBuffer": {
+          "width": 390,
+          "height": 844
+        }
+      },
+      "layoutProofs": [
+        {
+          "phase": "splash",
+          "missing": [],
+          "hidden": [],
+          "clipped": [],
+          "outsideSafeArea": [],
+          "centerMisses": [],
+          "overlaps": [],
+          "phaseLeaks": [],
+          "rootExclusionPass": true,
+          "lowerHalfMiss": false,
+          "overflow": false,
+          "viewport": {
+            "width": 390,
+            "height": 844
+          }
+        },
+        {
+          "phase": "local-login",
+          "missing": [],
+          "hidden": [],
+          "clipped": [],
+          "outsideSafeArea": [],
+          "centerMisses": [],
+          "overlaps": [],
+          "phaseLeaks": [],
+          "rootExclusionPass": true,
+          "lowerHalfMiss": false,
+          "overflow": false,
+          "viewport": {
+            "width": 390,
+            "height": 844
+          }
+        },
+        {
+          "phase": "home",
+          "missing": [],
+          "hidden": [],
+          "clipped": [],
+          "outsideSafeArea": [],
+          "centerMisses": [],
+          "overlaps": [],
+          "phaseLeaks": [],
+          "rootExclusionPass": true,
+          "lowerHalfMiss": false,
+          "overflow": false,
+          "viewport": {
+            "width": 390,
+            "height": 844
+          }
+        },
+        {
+          "phase": "home-restored",
+          "missing": [],
+          "hidden": [],
+          "clipped": [],
+          "outsideSafeArea": [],
+          "centerMisses": [],
+          "overlaps": [],
+          "phaseLeaks": [],
+          "rootExclusionPass": true,
+          "lowerHalfMiss": false,
+          "overflow": false,
+          "viewport": {
+            "width": 390,
+            "height": 844
+          }
+        },
+        {
+          "phase": "home-rotated",
+          "missing": [],
+          "hidden": [],
+          "clipped": [],
+          "outsideSafeArea": [],
+          "centerMisses": [],
+          "overlaps": [],
+          "phaseLeaks": [],
+          "rootExclusionPass": true,
+          "lowerHalfMiss": false,
+          "overflow": false,
+          "viewport": {
+            "width": 844,
+            "height": 390
+          }
+        },
+        {
+          "phase": "infinite-entry",
+          "missing": [],
+          "hidden": [],
+          "clipped": [],
+          "outsideSafeArea": [],
+          "centerMisses": [],
+          "overlaps": [],
+          "phaseLeaks": [],
+          "rootExclusionPass": true,
+          "lowerHalfMiss": false,
+          "overflow": false,
+          "viewport": {
+            "width": 390,
+            "height": 844
+          }
+        },
+        {
+          "phase": "battle",
+          "missing": [],
+          "hidden": [],
+          "clipped": [],
+          "outsideSafeArea": [],
+          "centerMisses": [],
+          "overlaps": [],
+          "phaseLeaks": [],
+          "rootExclusionPass": true,
+          "lowerHalfMiss": false,
+          "overflow": false,
+          "viewport": {
+            "width": 390,
+            "height": 844
+          }
+        }
+      ],
+      "errors": {
+        "console": [],
+        "page": [],
+        "request": [],
+        "http": []
+      }
+    }
+  ],
+  "cleanup": {
+    "previewClosed": true,
+    "candidateRemoved": true,
+    "temporaryRootRemoved": true
+  },
+  "remainingFinalStages": [
+    "L4 architecture and lifecycle",
+    "L4 visual and mobile",
+    "L4 scope and anti-fake-completion",
+    "supervisor-owned evidence archive bound to I",
+    "user release approval outside automation"
+  ]
+}
