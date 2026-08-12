@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "taskId": "UI-MVP-01",
+  "displayVersion": "T9 UI MVP",
+  "title": "启动页、本地体验登录、主界面与无限爬塔衔接",
+  "status": "SPEC_LOCKED",
+  "sourceCommit": "fe8ed80cb5a5e7b88a06c9cd1c1b0e3cf9788e7a",
+  "platformClaim": "MOBILE_BROWSER_PREVALIDATED",
+  "definitionOfDone": [
+    "production 真实链路为启动页→本地体验登录页→主界面→现有无限爬塔入口→真实战斗",
+    "有效本地会话刷新后仍先显示启动页；点击入塔直接恢复主界面且不再显示登录页；坏 JSON、坏版本与坏字段失败快而响",
+    "主界面只把无限爬塔作为可玩主入口，并显示既有 currentDepth/highestClearedDepth",
+    "登录页明确本地体验且微信账号尚未接入，不调用或模拟 wx.login",
+    "工程 diff 恰在 6 个批准路径内，3 个新模块接入 main 真实调用链，监督文件零改",
+    "UI-MVP-01 8/8、旧回归 116/116、全量 124/124 与 balance/isolation/config/typescript/build 全绿",
+    "1280×720 与 390×844 全路径无裁切、滚动、非模态交叠或中心点击穿透；844×390 的 home-rotated 不丢状态且可继续操作；手机 touch 全路径通过",
+    "shell 与 infinite root 不共存；WebGL2、console/page/request/HTTP 错误全零；T8 完整战场无可见回退",
+    "监督者保存 12 张 production 截图、机器报告、哈希和 L4 结论后才可提交用户过目",
+    "最终报告不把浏览器预验收表述为微信开发者工具、真机、小游戏构建或真实微信登录 PASS"
+  ],
+  "testPolicy": {
+    "expectedUiMvpTestCount": 8,
+    "expectedPriorFullTestCount": 116,
+    "expectedFullTestCount": 124,
+    "failures": 0,
+    "skipped": 0,
+    "todo": 0,
+    "only": 0
+  },
+  "sessionContract": {
+    "storageKey": "futa.player.session.v1",
+    "schemaVersion": 1,
+    "kind": "local-guest",
+    "displayNameMinCodePoints": 1,
+    "displayNameMaxCodePoints": 8,
+    "invalidPayloadPolicy": "THROW",
+    "randomIdentityForbidden": true,
+    "wechatAccountIntegrated": false
+  },
+  "browserEvidence": {
+    "platformTarget": "WECHAT_MINIGAME",
+    "actualGameViewports": [
+      { "width": 1280, "height": 720, "deviceScaleFactor": 1 },
+      { "width": 390, "height": 844, "deviceScaleFactor": 1 },
+      { "width": 844, "height": 390, "deviceScaleFactor": 1 }
+    ],
+    "hudSafeInsetPx": 18,
+    "expectedScreenshotCount": 12,
+    "screenshotMatrix": [
+      "desktop-splash.png",
+      "desktop-local-login.png",
+      "desktop-home.png",
+      "desktop-infinite-entry.png",
+      "desktop-battle.png",
+      "mobile-splash.png",
+      "mobile-local-login.png",
+      "mobile-home.png",
+      "mobile-home-restored.png",
+      "mobile-home-rotated.png",
+      "mobile-infinite-entry.png",
+      "mobile-battle.png"
+    ],
+    "requiredPhases": ["splash", "local-login", "home", "home-restored", "home-rotated", "infinite-entry", "battle"],
+    "requiresTouchFlow": true,
+    "requiresCenterHit": true,
+    "requiresNoOverflow": true,
+    "requiresNoPersistentOverlap": true,
+    "requiresShellInfiniteExclusion": true,
+    "requiresSessionReloadProof": true,
+    "requiresProductionBuild": true,
+    "requiresWebGL2InBattle": true,
+    "requiresCleanErrors": true,
+    "requiresScreenshotPixelIntegrity": true,
+    "requiresHumanInkStyleJudgment": true,
+    "requiresHumanBattlefieldRegressionJudgment": true
+  },
+  "forbidden": [
+    "任何监督文件或 6 个工程白名单外路径变化",
+    "修改玩法、数值、配置、地图、战斗、渲染、HUD、无限进度结构、依赖或旧测试",
+    "把 1-x、副本或章节写成主流程，或在本批实现副本、养成、疲劳",
+    "调用、模拟或宣称 wx.login/微信授权/微信运行时完成",
+    "硬编码颜色、设备型号、精确 viewport 业务分支、随机身份或墙钟身份",
+    "Math.random、Date.now、performance.now、as any、@ts-ignore、TODO/FIXME、skip/todo/only",
+    "推送、PR、合并、tag 或直接修改 main"
+  ]
+}

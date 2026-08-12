@@ -149,3 +149,10 @@
 - 最终可信候选为 I4 `231da329404bbb958d96175af4e3e3753b46cd8f`；只改 `battleScene.ts`、新增 `battlefieldFraming.ts`、修改 `style.css`，监督文件零触碰。
 - T8-INF-02 6/6、T8-INF-01 10/10、全量 116/116 与 balance/isolation/config/TypeScript/build 全绿。
 - 7 张实际游戏与 12 张 framing PNG 全量通过独立 L4；结论仅为 `MOBILE_BROWSER_PREVALIDATED`。产品负责人已于 2026-08-08 批准推送 `codex/t8-inf-02-release-r1`；PR、`main` 合并与 tag 未获授权，微信开发者工具与真机仍未执行。
+
+## UI-MVP-01 · T9 UI MVP（监督锁定）
+
+- 状态：用户于 2026-08-12 批准，`SPEC_LOCKED / READY_FOR_ENGINEERING`；只可从唯一 S 建立独立工程树施工。
+- 目标：启动页 → 本地体验登录页 → 主界面 → 现有无限爬塔入口；真实微信登录另开 `WX-RUNTIME-01`。
+- 工程精确上限为 6 个路径：`index.html`、`src/main.ts`、两个 app 新模块、一个 UI 新模块、`src/style.css`；正式以锁定 manifest 为准。
+- R9/R10、116 条旧回归、监督文件不可碰与浏览器平台声明均不变；施工者只能触碰锁定 manifest 的 6 个路径。

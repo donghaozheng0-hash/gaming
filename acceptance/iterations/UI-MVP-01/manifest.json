@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "displayVersion": "T9 UI MVP",
+  "taskId": "UI-MVP-01",
+  "status": "SPEC_LOCKED",
+  "sourceCommit": "fe8ed80cb5a5e7b88a06c9cd1c1b0e3cf9788e7a",
+  "repository": {
+    "origin": "https://github.com/donghaozheng0-hash/gaming.git",
+    "forbiddenBranches": ["main", "master"]
+  },
+  "trustedSupervisorFiles": [
+    "acceptance/contracts.json",
+    "acceptance/iterations/UI-MVP-01/contract.json",
+    "acceptance/iterations/UI-MVP-01/manifest.json",
+    "docs/PROJECT_BRAIN.md",
+    "docs/CODEX_TASKS.md",
+    "docs/briefs/UI-MVP-01.md",
+    "docs/iterations/UI-MVP-01/PROJECT_BOOK.md",
+    "docs/iterations/UI-MVP-01/REDLINES.md",
+    "docs/iterations/UI-MVP-01/DISPATCH.md",
+    "docs/iterations/UI-MVP-01/SUPERVISOR_MANUAL.md",
+    "docs/iterations/UI-MVP-01/SUPERVISOR_REPORT_DRAFT.md",
+    "scripts/verify-ui-mvp-01-boundary.mjs",
+    "scripts/ui-mvp-01-quality-gate.mjs",
+    "scripts/ui-mvp-01-browser-evidence.mjs",
+    "tests/ui.mvp.gate.test.ts"
+  ],
+  "supervisorPolicy": {
+    "singleLockedSupervisorCommitRequired": true,
+    "lockedSupervisorDirectChildOfSourceRequired": true,
+    "lockedChangedPathsMustEqualTrustedSupervisorFiles": true,
+    "businessSourceChangesForbidden": true
+  },
+  "protectedPrefixes": [
+    ".agents/",
+    ".claude/",
+    ".codex/",
+    ".github/",
+    "acceptance/",
+    "docs/",
+    "scripts/",
+    "tests/",
+    "src/config/",
+    "src/debug/",
+    "src/game/",
+    "src/render/"
+  ],
+  "protectedExactPaths": [
+    ".gitignore",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "package.json",
+    "package-lock.json",
+    "tsconfig.json",
+    "vite.config.ts",
+    "vitest.config.ts",
+    "src/app/BabylonApp.ts",
+    "src/app/InfiniteGameRuntime.ts",
+    "src/app/LocalInfiniteProgressStore.ts",
+    "src/app/babylon.ts",
+    "src/ui/BattleInteractionUI.ts",
+    "src/ui/InfiniteRunUI.ts"
+  ],
+  "engineerAllowedPaths": [
+    "index.html",
+    "src/main.ts",
+    "src/app/AppShellController.ts",
+    "src/app/LocalPlayerSessionStore.ts",
+    "src/ui/AppShellUI.ts",
+    "src/style.css"
+  ],
+  "requiredChangedPaths": [
+    "index.html",
+    "src/main.ts",
+    "src/app/AppShellController.ts",
+    "src/app/LocalPlayerSessionStore.ts",
+    "src/ui/AppShellUI.ts",
+    "src/style.css"
+  ],
+  "requiredAddedPaths": [
+    "src/app/AppShellController.ts",
+    "src/app/LocalPlayerSessionStore.ts",
+    "src/ui/AppShellUI.ts"
+  ],
+  "requiredModifiedPaths": [
+    "index.html",
+    "src/main.ts",
+    "src/style.css"
+  ],
+  "optionalChangedPaths": [],
+  "requiredDeliverables": [
+    "src/app/AppShellController.ts",
+    "src/app/LocalPlayerSessionStore.ts",
+    "src/ui/AppShellUI.ts"
+  ],
+  "candidatePolicy": {
+    "cleanWorktreeRequired": true,
+    "committedCandidateRequired": true,
+    "singleEngineerCommitRequired": true,
+    "linearHistoryRequired": true,
+    "renamesCopiesDeletesForbidden": true,
+    "engineerEphemeralPaths": []
+  },
+  "testPolicy": {
+    "baselineFullTestCount": 116,
+    "expectedUiMvpTestCount": 8,
+    "expectedFullTestCount": 124,
+    "zeroSkipTodoOnly": true
+  },
+  "browserEvidence": {
+    "platformTarget": "WECHAT_MINIGAME",
+    "platformClaim": "MOBILE_BROWSER_PREVALIDATED",
+    "hudSafeInsetPx": 18,
+    "expectedScreenshotCount": 12,
+    "screenshotMatrix": [
+      "desktop-splash.png",
+      "desktop-local-login.png",
+      "desktop-home.png",
+      "desktop-infinite-entry.png",
+      "desktop-battle.png",
+      "mobile-splash.png",
+      "mobile-local-login.png",
+      "mobile-home.png",
+      "mobile-home-restored.png",
+      "mobile-home-rotated.png",
+      "mobile-infinite-entry.png",
+      "mobile-battle.png"
+    ],
+    "requiredViewports": [
+      { "width": 1280, "height": 720, "deviceScaleFactor": 1 },
+      { "width": 390, "height": 844, "deviceScaleFactor": 1 },
+      { "width": 844, "height": 390, "deviceScaleFactor": 1 }
+    ],
+    "requiredPhases": ["splash", "local-login", "home", "home-restored", "home-rotated", "infinite-entry", "battle"],
+    "screenshotPixelIntegrity": {
+      "maximumAttempts": 3,
+      "channelDifferenceThreshold": 16,
+      "minimumDifferentPixelCount": 512,
+      "minimumDifferentPixelRatio": 0.005,
+      "minimumBoundsWidthRatio": 0.2,
+      "minimumBoundsHeightRatio": 0.2
+    }
+  },
+  "engineerGateStages": [
+    "role boundary",
+    "fresh candidate checkout",
+    "fresh candidate binding",
+    "trusted dependency install",
+    "locked ui gate shape",
+    "required deliverables",
+    "forbidden patterns",
+    "balance",
+    "isolation",
+    "config tables",
+    "typescript",
+    "ui mvp gate",
+    "prior full regression",
+    "full regression",
+    "build",
+    "fresh candidate unchanged"
+  ],
+  "finalAcceptanceStages": [
+    "engineer gate bound to I",
+    "production shell path and persistence evidence bound to I",
+    "production infinite entry and battle evidence bound to I",
+    "L4 architecture and lifecycle",
+    "L4 visual and mobile",
+    "L4 scope and anti-fake-completion",
+    "supervisor-owned evidence archive bound to I",
+    "user release approval outside automation"
+  ]
+}

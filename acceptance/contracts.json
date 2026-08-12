@@ -307,6 +307,36 @@
         "push、PR、merge、tag 或直接修改 main"
       ]
     },
+    "UI-MVP-01": {
+      "title": "T9 UI MVP：启动页、本地体验登录、主界面与无限爬塔衔接",
+      "requires": [
+        "dependencies",
+        "isolation",
+        "config tables",
+        "typescript",
+        "test",
+        "build"
+      ],
+      "evidence": [
+        "production 真实链路 splash→localLogin→home→infinite-entry→battle 与刷新恢复",
+        "1280×720、390×844、844×390 共 12 张截图；安全区、中心命中、零溢出/交叠、WebGL2 与零错误",
+        "UI-MVP-01 8/8、旧回归 116/116、全量 124/124"
+      ],
+      "definitionOfDone": [
+        "本地会话 schema v1 可持久化且坏数据失败快而响；页面明确未接入微信账号",
+        "主界面唯一可玩 CTA 为无限爬塔并显示既有深度；不出现 1-x 主线语义",
+        "main 初始只挂 shell，launchInfinite 后恰一次启动现有 InfiniteGameRuntime 且 shell 被卸载",
+        "只修改 manifest 的 6 个工程路径；玩法、数值、配置、战斗、渲染、无限进度与旧监督包零改",
+        "桌面和手机同版通过；结论只为 MOBILE_BROWSER_PREVALIDATED"
+      ],
+      "forbidden": [
+        "修改工程白名单外路径、监督文件、旧 gate、配置、依赖或玩法",
+        "调用、模拟或宣称 wx.login/微信授权/微信运行时完成",
+        "把 1-x、副本或章节写成主流程",
+        "硬编码颜色、设备/viewport 特判、随机/墙钟身份、as any、@ts-ignore、TODO/FIXME",
+        "push、PR、merge、tag 或直接修改 main"
+      ]
+    },
     "T9": {
       "title": "无限模式配置层落地（承伤相对式 + infinite/dungeons/fatigue 三表）",
       "requires": [
