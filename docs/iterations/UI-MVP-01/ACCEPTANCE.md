@@ -1,6 +1,6 @@
 # UI-MVP-01 技术验收归档
 
-状态：**TECHNICAL_ACCEPTANCE_PASS / READY_FOR_USER_RELEASE_APPROVAL**
+状态：**TECHNICAL_ACCEPTANCE_PASS / USER_RELEASE_APPROVED / PUSH_ONLY**
 日期：2026-08-12
 
 ## 1. 可信链与施工边界
@@ -41,6 +41,7 @@ I 是 S 的单一直接子提交，只修改锁定的 6 个工程路径（3 新�
 ## 4. 证据
 
 - [验收汇总](evidence/acceptance-summary.json)
+- [用户发布许可](evidence/user-release-approval.json)
 - [工程门报告](evidence/engineer-gate.json)
 - [浏览器报告](evidence/browser-evidence.json)
 - [L4 正确性与生命周期](evidence/l4-correctness-lifecycle.json)
@@ -60,4 +61,6 @@ I 是 S 的单一直接子提交，只修改锁定的 6 个工程路径（3 新�
 
 - 债 #8：若 `InfiniteGameRuntime.start()` 同步抛错，会响亮失败并清理失败 runtime，但当前需刷新页面才能恢复壳层；正常桌面与手机流程均未触发，不阻断本轮目标。
 - 本结论严格为 `MOBILE_BROWSER_PREVALIDATED`。微信开发者工具、真机、真实微信登录均未执行，`platformComplete=false`。
-- 当前 `releaseAuthorized=false`：未授权 push、PR、合并 `main` 或 tag。任何 GitHub 动作须由产品负责人另行批准。
+- 产品负责人已于 2026-08-12 批准仅将 `codex/ui-mvp-01-release` 推送到 `origin`。
+- 本次许可不代表当前 UI 视觉已定稿；产品负责人明确指出画面仍偏素、缺少目标水墨感，后续视觉迭代另行锁定。
+- 未授权创建 PR、合并 `main` 或 tag；微信平台结论亦未扩大。

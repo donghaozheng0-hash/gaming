@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "taskId": "UI-MVP-01",
+  "status": "USER_RELEASE_APPROVED",
+  "approvedOn": "2026-08-12",
+  "approvedArchiveCommit": "27007f1824c9abbb9b844fe81a49ec379f871e3f",
+  "approvedArchiveTree": "b0960ac5527854d540aa32155060ea5d1367e6cb",
+  "approvedAcceptanceRecordSha256": "42e2dfeb34281a4584c62d03f40f92a85135ad1c9aaf252a4b2d94806d539943",
+  "approvedAcceptanceSummarySha256": "6e230f4499d00be210c27143f3f16fd989663ed0aeaf3e65e201ad67b957a629",
+  "authorizedActions": [
+    "push branch codex/ui-mvp-01-release to origin"
+  ],
+  "notAuthorized": [
+    "create a pull request",
+    "merge main",
+    "create a release tag",
+    "claim the current UI visual direction is final",
+    "claim WeChat DevTools, real-device, real-login or complete platform acceptance"
+  ],
+  "productFeedback": {
+    "currentShell": "Functionally approved, but visually too plain and not yet sufficiently ink-painting styled.",
+    "nextIteration": "Prioritize in-game visual UI: monster prototypes, battlefield background, five-element embodiment and player guardian point.",
+    "deferred": "Refine the login UI together with a later unified visual pass."
+  },
+  "platformBoundary": {
+    "claim": "MOBILE_BROWSER_PREVALIDATED",
+    "platformComplete": false,
+    "wechatDevtoolsExecuted": false,
+    "realDeviceExecuted": false,
+    "realWechatLoginExecuted": false
+  }
+}

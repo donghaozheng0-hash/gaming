@@ -128,4 +128,4 @@ push 后以 `git rev-parse HEAD` 与远端（`git ls-remote origin main` 或 `gh
 - 可信链为 source `fe8ed80` → S `6a9aa887` → I `9206219`；I 只改锁定 6 路径，施工者对监督文件零改。
 - 启动页、本地体验登录、主界面、现有无限爬塔与真实战斗已连通；UI 8/8、前序 116/116、全量 124/124、16 阶段 fresh-checkout 门禁与三路 L4 全绿。
 - 12 张桌面/手机 production 浏览器证据通过；结论仅为 `MOBILE_BROWSER_PREVALIDATED`。微信开发者工具、真机与真实微信登录仍未执行。
-- 本地验收归档状态为 `READY_FOR_USER_RELEASE_APPROVAL`；尚未授权任何 push、PR、`main` 合并或 tag。
+- 产品负责人已批准仅推送 `codex/ui-mvp-01-release`；PR、`main` 合并与 tag 仍未授权。当前壳层功能通过但视觉偏素，下一迭代优先升级游戏内水墨表现，登录 UI 延后统一精修。

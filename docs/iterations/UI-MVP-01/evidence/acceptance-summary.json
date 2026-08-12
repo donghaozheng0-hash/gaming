@@ -2,16 +2,19 @@
   "schemaVersion": 1,
   "taskId": "UI-MVP-01",
   "displayMilestone": "T9 UI MVP",
-  "status": "TECHNICAL_ACCEPTANCE_PASS",
+  "status": "USER_RELEASE_APPROVED",
   "technicalAcceptancePass": true,
   "platformAcceptancePass": false,
-  "releaseAuthorized": false,
-  "authorizedActions": [],
+  "releaseAuthorized": true,
+  "authorizedActions": [
+    "push branch codex/ui-mvp-01-release to origin"
+  ],
   "notAuthorizedActions": [
-    "push any branch",
     "create a pull request",
     "merge main",
-    "create a release tag"
+    "create a release tag",
+    "claim the current UI visual direction is final",
+    "claim WeChat platform acceptance"
   ],
   "archivePolicy": {
     "changedPathCount": 23,
@@ -28,12 +31,26 @@
     "businessSourcePathsChanged": 0,
     "engineerChangesToSupervisorFiles": 0
   },
+  "approvalPolicy": {
+    "changedPathCount": 5,
+    "changedPaths": [
+      "docs/PROJECT_BRAIN.md",
+      "docs/CODEX_TASKS.md",
+      "docs/iterations/UI-MVP-01/ACCEPTANCE.md",
+      "docs/iterations/UI-MVP-01/evidence/acceptance-summary.json",
+      "docs/iterations/UI-MVP-01/evidence/user-release-approval.json"
+    ],
+    "authorizedActionCount": 1,
+    "pushOnly": true
+  },
   "bindings": {
     "sourceCommit": "fe8ed80cb5a5e7b88a06c9cd1c1b0e3cf9788e7a",
     "supervisorCommit": "6a9aa887bda1c17d0b14f74f72eaca34acf101e0",
     "supervisorTree": "efe82f601b500cd0e38f97686d0476796be11620",
     "engineerCommit": "9206219a75a74d913c85c01730bbda0859b7576a",
-    "engineerTree": "2e4e25821b24bbc53c728ec893b89849eba9fa23"
+    "engineerTree": "2e4e25821b24bbc53c728ec893b89849eba9fa23",
+    "approvedArchiveCommit": "27007f1824c9abbb9b844fe81a49ec379f871e3f",
+    "approvedArchiveTree": "b0960ac5527854d540aa32155060ea5d1367e6cb"
   },
   "evidence": {
     "contractSha256": "d58e71591aff1577275951b54de86ac525581ef5796fae89d5533738446406b9",
@@ -44,6 +61,9 @@
     "l4CorrectnessLifecycleSha256": "0a78e06bc3147c022450c3ad5780e984c5085b2729d632c482abe6371f070b55",
     "l4ScopeAntiFakeSha256": "0a869f7eafee6155867b2cb8bb07ff2d5f413c1d62d5df7eecf873a08b8d2bf4",
     "l4VisualMobileSha256": "ba7d93649ca250e8422db94074c0216ac43295de0b56a5d8787c7f858415a317",
+    "approvedArchiveAcceptanceSha256": "42e2dfeb34281a4584c62d03f40f92a85135ad1c9aaf252a4b2d94806d539943",
+    "approvedArchiveSummarySha256": "6e230f4499d00be210c27143f3f16fd989663ed0aeaf3e65e201ad67b957a629",
+    "userReleaseApprovalSha256": "0801189786bc3010420fbc3aa3d41856e4a43b956d9fef9455ee84cb3b186bb0",
     "browserPngCount": 12,
     "browserPngHashesMatched": "12/12",
     "screenshotSha256": {
@@ -98,8 +118,9 @@
     }
   ],
   "remaining": [
-    "product-owner approval is required before any GitHub push",
+    "the authorized push must be verified against the remote full commit hash",
     "pull request creation, main merge and release tagging require separate approval",
-    "WeChat DevTools, real-device and real WeChat login acceptance remain separate future platform stages"
+    "WeChat DevTools, real-device and real WeChat login acceptance remain separate future platform stages",
+    "the current shell is functionally accepted but its visual direction is not final; in-game ink visual work continues in the next iteration"
   ]
 }
