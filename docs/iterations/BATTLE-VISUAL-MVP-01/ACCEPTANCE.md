@@ -1,6 +1,6 @@
 # BATTLE-VISUAL-MVP-01 技术验收归档
 
-状态：**TECHNICAL_ACCEPTANCE_PASS / READY_FOR_USER_RELEASE_APPROVAL**
+状态：**TECHNICAL_ACCEPTANCE_PASS / USER_RELEASE_APPROVED / PUSH_ONLY**
 日期：2026-08-13
 
 ## 1. 可信链与施工边界
@@ -32,6 +32,7 @@ I 是 E4 的单亲直接子提交，只修改锁定的 11 个工程路径（4 �
 ## 4. 证据
 
 - [验收汇总](evidence/acceptance-summary.json)
+- [用户发布许可](evidence/user-release-approval.json)
 - [工程门报告](evidence/engineer-gate.json)
 - [浏览器报告](evidence/browser-evidence.json)
 - [L4 正确性与生命周期](evidence/l4-correctness-lifecycle.json)
@@ -51,4 +52,5 @@ I 是 E4 的单亲直接子提交，只修改锁定的 11 个工程路径（4 �
 - 密集怪群在路线拐点会短时融合为墨团；不阻断压力与漏怪风险辨识，最终资产阶段继续优化个体分离。
 - 新笔触与五套元素 glyph 增加渲染负荷；微信开发者工具和真机阶段必须补帧时、draw-call 与内存压测。
 - 结论严格为 `MOBILE_BROWSER_PREVALIDATED`。微信开发者工具、真机、真实微信登录均未执行，`platformComplete=false`。
-- 当前 `releaseAuthorized=false`：未授权 push、PR、合并 `main` 或 tag；任何 GitHub 动作须由产品负责人另行批准。
+- 产品负责人已于 2026-08-13 批准仅将 `codex/battle-visual-mvp-01-release` 推送到 `origin`。
+- 未授权创建 PR、合并 `main` 或 tag；最终美术、多地图运行时与微信平台结论均未扩大。

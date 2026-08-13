@@ -165,7 +165,7 @@
 
 ## BATTLE-VISUAL-MVP-01 · 游戏内水墨视觉纵切片
 
-- 状态：`TECHNICAL_ACCEPTANCE_PASS / READY_FOR_USER_RELEASE_APPROVAL`。
+- 状态：`TECHNICAL_ACCEPTANCE_PASS / USER_RELEASE_APPROVED / PUSH_ONLY`。
 - 工程 I `f2c0530` 精确修改 11 个白名单路径（4A+7M），监督文件零改；14/14 增量、124/124 前序、138/138 全量、16/16 工程门均 PASS。
 - 12 张真实游戏与 2 张 production factory/renderer 图鉴、三 seed 四视口 framing、WebGL2/零错误和三路 L4 全绿。
-- 仅完成首张水墨战场纵切片与视觉雏形；多地图运行时、最终资产、微信开发者工具/真机性能均未完成。发布前禁止 push、PR、`main` 合并与 tag。
+- 仅批准推送 `codex/battle-visual-mvp-01-release`；PR、`main` 合并与 tag 未授权。多地图运行时、最终资产、微信开发者工具/真机性能均未完成。

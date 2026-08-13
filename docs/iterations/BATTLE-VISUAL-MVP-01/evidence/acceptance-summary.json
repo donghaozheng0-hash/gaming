@@ -2,16 +2,20 @@
   "schemaVersion": 1,
   "taskId": "BATTLE-VISUAL-MVP-01",
   "displayMilestone": "Battle Visual MVP 01",
-  "status": "TECHNICAL_ACCEPTANCE_PASS",
+  "status": "USER_RELEASE_APPROVED",
   "technicalAcceptancePass": true,
   "platformAcceptancePass": false,
-  "releaseAuthorized": false,
-  "authorizedActions": [],
+  "releaseAuthorized": true,
+  "authorizedActions": [
+    "push branch codex/battle-visual-mvp-01-release to origin"
+  ],
   "notAuthorizedActions": [
-    "push any branch",
     "create a pull request",
     "merge main",
-    "create a release tag"
+    "create a release tag",
+    "claim final art completion",
+    "claim multiple-map runtime completion",
+    "claim WeChat platform acceptance"
   ],
   "archivePolicy": {
     "changedPathCount": 25,
@@ -28,6 +32,18 @@
     "businessSourcePathsChanged": 0,
     "engineerChangesToSupervisorFiles": 0
   },
+  "approvalPolicy": {
+    "changedPathCount": 5,
+    "changedPaths": [
+      "docs/PROJECT_BRAIN.md",
+      "docs/CODEX_TASKS.md",
+      "docs/iterations/BATTLE-VISUAL-MVP-01/ACCEPTANCE.md",
+      "docs/iterations/BATTLE-VISUAL-MVP-01/evidence/acceptance-summary.json",
+      "docs/iterations/BATTLE-VISUAL-MVP-01/evidence/user-release-approval.json"
+    ],
+    "authorizedActionCount": 1,
+    "pushOnly": true
+  },
   "bindings": {
     "sourceCommit": "d772c1c8532638ff8e313c7044aa9ead398f3af6",
     "supervisorChain": [
@@ -40,7 +56,9 @@
     "supervisorCommit": "a48bad81751e8d2b49ede0c37f0818644b2d558d",
     "supervisorTree": "3a9184990eeeaa12c4733ecdce3d9bdedd9f1b6b",
     "engineerCommit": "f2c0530b21a7d8a50bdf50199420bf41b8ba3158",
-    "engineerTree": "84f27197a00f770bcd604fee6fddf26f0bbe3ef5"
+    "engineerTree": "84f27197a00f770bcd604fee6fddf26f0bbe3ef5",
+    "approvedArchiveCommit": "13567635af1aa52b145103ca54c66726b1145997",
+    "approvedArchiveTree": "fa8e6d5e6d211843dab79d8b18aac7e97c57140f"
   },
   "evidence": {
     "contractSha256": "183e00f46f187b1d856a0b14d4ee94788730a1a912439f223d4f057d10b246e7",
@@ -51,6 +69,9 @@
     "l4CorrectnessLifecycleSha256": "51d63af5dcf1960da539d778613e13c216e6b1c62610f7d38afd4886ec09558e",
     "l4ScopeAntiFakeSha256": "07e66361fcf9c01fcb7926a1133aede9bd822f03f5869fa89c1e297d15a0cdfd",
     "l4VisualRecognitionSha256": "048bf3806844d548b88af2d434b1210bb9df08c2c0968bda845a00e581ce411d",
+    "approvedArchiveAcceptanceSha256": "24b8c2488ecf06af3ccaa45e6b68cc485e1e3d81b93c520da607a8b74bca4ef2",
+    "approvedArchiveSummarySha256": "5d9c8a4ba5727e1425b84936661d2643e25c603855df59b16f7d28ca60dbad4a",
+    "userReleaseApprovalSha256": "a2d0bd32557ba8031c19ff1ebe3ca1439a4b9af428f223a5931578cddcdc482f",
     "browserPngCount": 14,
     "actualGameplayPngCount": 12,
     "supervisorHarnessPngCount": 2,
@@ -107,7 +128,7 @@
     "WeChat DevTools and real-device frame-time, draw-call and memory validation remain required."
   ],
   "remaining": [
-    "product-owner approval is required before any GitHub push",
+    "the authorized push must be verified against the remote full commit hash",
     "pull request creation, main merge and release tagging require separate approval",
     "final art, multiple-map runtime and WeChat platform acceptance remain future iterations"
   ]

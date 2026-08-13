@@ -135,4 +135,4 @@ push 后以 `git rev-parse HEAD` 与远端（`git ls-remote origin main` 或 `gh
 - 可信链为 source `d772c1c` → S/E1/E2/E3/E4 `ce1edf6`/`6225262`/`e22ac1e`/`06cfce5`/`a48bad8` → I `f2c0530`；I 只改锁定 11 路径，施工者对监督文件零改。
 - “云山符境”程序化水墨纵切片、八怪雏形、五行双编码、阵眼三态与横屏 HUD 避让已通过 138/138、14 张浏览器证据和三个 L4 语义门。
 - 多地图调度尚未实现；已锁定的长期地图宪法继续约束后续地图族、路径、阻隔、地脉与特殊层。本结论仅为 `MOBILE_BROWSER_PREVALIDATED`，不代表最终美术或微信平台完成。
-- 本地技术归档已完成，仍待产品负责人发布批准；当前禁止 push、PR、合并 `main` 与 tag。
+- 产品负责人已批准仅推送 `codex/battle-visual-mvp-01-release`；PR、合并 `main` 与 tag 仍未授权，最终美术、多地图运行时与微信平台结论均未扩大。

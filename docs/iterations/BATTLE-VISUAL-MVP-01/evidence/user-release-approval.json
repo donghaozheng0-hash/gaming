@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "taskId": "BATTLE-VISUAL-MVP-01",
+  "status": "USER_RELEASE_APPROVED",
+  "approvedOn": "2026-08-13",
+  "approvedArchiveCommit": "13567635af1aa52b145103ca54c66726b1145997",
+  "approvedArchiveTree": "fa8e6d5e6d211843dab79d8b18aac7e97c57140f",
+  "approvedAcceptanceRecordSha256": "24b8c2488ecf06af3ccaa45e6b68cc485e1e3d81b93c520da607a8b74bca4ef2",
+  "approvedAcceptanceSummarySha256": "5d9c8a4ba5727e1425b84936661d2643e25c603855df59b16f7d28ca60dbad4a",
+  "authorizedActions": [
+    "push branch codex/battle-visual-mvp-01-release to origin"
+  ],
+  "notAuthorized": [
+    "create a pull request",
+    "merge main",
+    "create a release tag",
+    "claim final art completion",
+    "claim multiple-map runtime completion",
+    "claim WeChat DevTools, real-device or complete platform acceptance"
+  ],
+  "platformBoundary": {
+    "claim": "MOBILE_BROWSER_PREVALIDATED",
+    "platformComplete": false,
+    "wechatDevtoolsExecuted": false,
+    "realDeviceExecuted": false,
+    "realWechatLoginExecuted": false
+  }
+}
