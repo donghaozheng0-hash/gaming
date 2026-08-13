@@ -20,6 +20,7 @@ export { CubeTexture } from "@babylonjs/core/Materials/Textures/cubeTexture";
 
 export { Mesh } from "@babylonjs/core/Meshes/mesh";
 export { AbstractMesh } from "@babylonjs/core/Meshes/abstractMesh";
+export { TransformNode } from "@babylonjs/core/Meshes/transformNode";
 
 export { CreateBox } from "@babylonjs/core/Meshes/Builders/boxBuilder";
 export { CreateSphere } from "@babylonjs/core/Meshes/Builders/sphereBuilder";
@@ -27,6 +28,7 @@ export { CreateGround } from "@babylonjs/core/Meshes/Builders/groundBuilder";
 export { CreatePlane } from "@babylonjs/core/Meshes/Builders/planeBuilder";
 export { CreateCylinder } from "@babylonjs/core/Meshes/Builders/cylinderBuilder";
 export { CreateTorus } from "@babylonjs/core/Meshes/Builders/torusBuilder";
+export { CreateTube } from "@babylonjs/core/Meshes/Builders/tubeBuilder";
 
 export { SceneLoader } from "@babylonjs/core/Loading/sceneLoader";
 export { Animation } from "@babylonjs/core/Animations/animation";

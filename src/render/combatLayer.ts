@@ -3,7 +3,6 @@ import {
   Color3,
   CreateBox,
   CreateCylinder,
-  CreateSphere,
   Mesh,
   Scene,
   StandardMaterial,
@@ -18,7 +17,9 @@ import type {
 import type { GeneratedMap, Vec2 } from "../game/battle/map/MapGenerator";
 import type { EventBus } from "../game/events/EventBus";
 import { addCombatEffects } from "./combatEffects";
+import { updateGuardianCoreState } from "./inkBattlefield";
 import { canvasToWorld } from "./mapping";
+import { createMonsterInkView, type MonsterInkViewHandle } from "./monsterInkView";
 
 interface CombatLayerDeps {
   config: GameConfig;
@@ -41,7 +42,7 @@ interface HpBar {
 
 export function addCombatLayer(scene: Scene, deps: CombatLayerDeps): void {
   const combatEffects = addCombatEffects(scene, { config: deps.config, bus: deps.bus });
-  const monsterMeshes = new Map<number, Mesh>();
+  const monsterMeshes = new Map<number, MonsterInkViewHandle>();
   const materialCache = new Map<string, StandardMaterial>();
   const shotLines: ShotLine[] = [];
   const hpBar = addCoreHpBar(scene, deps.config, deps.map, materialCache);
@@ -84,14 +85,20 @@ export function addCombatLayer(scene: Scene, deps: CombatLayerDeps): void {
   });
 
   scene.onBeforeRenderObservable.add(() => {
-    updateMonsterMeshes(scene, deps.config, deps.simulation.getMonsterViews(), monsterMeshes, materialCache);
+    updateMonsterMeshes(scene, deps.config, deps.simulation.getMonsterViews(), monsterMeshes);
     updateCoreHpBar(deps.simulation, hpBar);
+    const snapshot = deps.simulation.snapshot();
+    if (scene.getNodeByName("core") !== null) {
+      updateGuardianCoreState(scene, snapshot.coreHp, snapshot.coreMaxHp);
+    }
     updateShotLines(shotLines, scene.getEngine().getDeltaTime() / 1000);
   });
 
   scene.onDisposeObservable.add(() => {
     unsubscribeFired();
     combatEffects.dispose();
+    for (const handle of monsterMeshes.values()) handle.dispose();
+    monsterMeshes.clear();
   });
 }
 
@@ -180,52 +187,22 @@ function updateMonsterMeshes(
   scene: Scene,
   config: GameConfig,
   views: readonly CombatMonsterView[],
-  monsterMeshes: Map<number, Mesh>,
-  materialCache: Map<string, StandardMaterial>,
+  monsterMeshes: Map<number, MonsterInkViewHandle>,
 ): void {
   const aliveIds = new Set(views.map((view) => view.entityId));
 
-  for (const [entityId, mesh] of monsterMeshes) {
+  for (const [entityId, handle] of monsterMeshes) {
     if (!aliveIds.has(entityId)) {
-      mesh.dispose();
+      handle.dispose();
       monsterMeshes.delete(entityId);
     }
   }
 
   for (const view of views) {
-    const mesh = monsterMeshes.get(view.entityId) ?? createMonsterMesh(scene, config, view, materialCache);
-    mesh.position = canvasPointToVector(
-      view.position,
-      config,
-      config.visual.scene.combat.monsterLiftCanvasUnits * config.visual.scene.worldUnitsPerCanvasUnit,
-    );
-    monsterMeshes.set(view.entityId, mesh);
+    const handle = monsterMeshes.get(view.entityId) ?? createMonsterInkView(scene, config, view);
+    handle.update(view);
+    monsterMeshes.set(view.entityId, handle);
   }
-}
-
-function createMonsterMesh(
-  scene: Scene,
-  config: GameConfig,
-  view: CombatMonsterView,
-  materialCache: Map<string, StandardMaterial>,
-): Mesh {
-  const radius = config.visual.scene.combat.monsterRadiusCanvasUnits * config.visual.scene.worldUnitsPerCanvasUnit;
-  const mesh = CreateSphere(
-    `monster-${view.entityId}`,
-    {
-      diameter: radius * 2,
-      segments: 16,
-    },
-    scene,
-  );
-  mesh.material = materialForElement(scene, config, view.element, materialCache);
-  mesh.metadata = {
-    entityId: view.entityId,
-    monsterId: view.monsterId,
-    element: view.element,
-  };
-
-  return mesh;
 }
 
 function updateCoreHpBar(simulation: CombatSimulation, hpBar: HpBar): void {
@@ -274,21 +251,6 @@ function materialForRune(
   }
 
   return materialForColor(scene, `rune-${runeId}-material`, palette.secondary ?? palette.primary, materialCache);
-}
-
-function materialForElement(
-  scene: Scene,
-  config: GameConfig,
-  element: string,
-  materialCache: Map<string, StandardMaterial>,
-): StandardMaterial {
-  const palette = config.visual.palette.elements[element];
-
-  if (palette === undefined) {
-    throw new Error(`visual.palette.elements missing "${element}"`);
-  }
-
-  return materialForColor(scene, `element-${element}-material`, palette.primary, materialCache);
 }
 
 function materialForColor(

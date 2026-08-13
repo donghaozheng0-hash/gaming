@@ -1,4 +1,5 @@
 import {
+  assertArray,
   assertExactKeys,
   assertNumber,
   assertPlainObject,
@@ -32,6 +33,8 @@ export interface VisualSceneConfig {
   slotRadiusCanvasUnits: number;
   coreRadiusCanvasUnits: number;
   paperMarginCanvasUnits: number;
+  inkBattlefield: InkBattlefieldVisualConfig;
+  monsterInk: MonsterInkVisualConfig;
   combat: {
     monsterRadiusCanvasUnits: number;
     monsterLiftCanvasUnits: number;
@@ -54,6 +57,50 @@ export interface VisualSceneConfig {
       segments: number;
     };
   };
+}
+
+export interface InkBattlefieldVisualConfig {
+  colors: {
+    paper: string;
+    paperShadow: string;
+    ink: string;
+    routeWash: string;
+    mountain: string;
+    mist: string;
+    warning: string;
+  };
+  mountainLayerOpacities: number[];
+  mistOpacity: number;
+  paperFiberOpacity: number;
+  obstacleOpacity: number;
+  routeWashOpacity: number;
+  routeDryBrushWidthRatio: number;
+  mountainHeightCanvasUnits: number;
+  mountainDepthCanvasUnits: number;
+  obstacleRadiusCanvasUnits: number;
+  coreCriticalMaxRatio: number;
+  coreDamagedMaxRatio: number;
+}
+
+export interface MonsterInkProfile {
+  silhouette: string;
+  scale: number;
+  eyeCount: number;
+  limbCount: number;
+  bodyLength: number;
+  bodyHeight: number;
+  headScale: number;
+  posture: number;
+}
+
+export interface MonsterInkVisualConfig {
+  inkColor: string;
+  eyeColor: string;
+  shieldColor: string;
+  shieldOpacity: number;
+  elementWashOpacity: number;
+  strokeRadiusRatio: number;
+  profiles: Record<string, MonsterInkProfile>;
 }
 
 export interface VisualBattleUiConfig {
@@ -170,6 +217,8 @@ function validateSceneConfig(value: unknown): VisualSceneConfig {
     "slotRadiusCanvasUnits",
     "coreRadiusCanvasUnits",
     "paperMarginCanvasUnits",
+    "inkBattlefield",
+    "monsterInk",
     "combat",
   ]);
 
@@ -183,8 +232,160 @@ function validateSceneConfig(value: unknown): VisualSceneConfig {
     slotRadiusCanvasUnits: assertPositiveNumber(obj.slotRadiusCanvasUnits, "visual.scene.slotRadiusCanvasUnits"),
     coreRadiusCanvasUnits: assertPositiveNumber(obj.coreRadiusCanvasUnits, "visual.scene.coreRadiusCanvasUnits"),
     paperMarginCanvasUnits: assertPositiveNumber(obj.paperMarginCanvasUnits, "visual.scene.paperMarginCanvasUnits"),
+    inkBattlefield: validateInkBattlefieldConfig(
+      requireField(obj, "inkBattlefield", "visual.scene"),
+    ),
+    monsterInk: validateMonsterInkConfig(requireField(obj, "monsterInk", "visual.scene")),
     combat: validateCombatSceneConfig(requireField(obj, "combat", "visual.scene")),
   };
+}
+
+function validateInkBattlefieldConfig(value: unknown): InkBattlefieldVisualConfig {
+  const obj = assertPlainObject(value, "visual.scene.inkBattlefield");
+  assertExactKeys(obj, "visual.scene.inkBattlefield", [
+    "colors",
+    "mountainLayerOpacities",
+    "mistOpacity",
+    "paperFiberOpacity",
+    "obstacleOpacity",
+    "routeWashOpacity",
+    "routeDryBrushWidthRatio",
+    "mountainHeightCanvasUnits",
+    "mountainDepthCanvasUnits",
+    "obstacleRadiusCanvasUnits",
+    "coreCriticalMaxRatio",
+    "coreDamagedMaxRatio",
+  ]);
+  const colorsObject = assertPlainObject(obj.colors, "visual.scene.inkBattlefield.colors");
+  assertExactKeys(colorsObject, "visual.scene.inkBattlefield.colors", [
+    "paper",
+    "paperShadow",
+    "ink",
+    "routeWash",
+    "mountain",
+    "mist",
+    "warning",
+  ]);
+  const colors = {
+    paper: assertHexColor(colorsObject.paper, "visual.scene.inkBattlefield.colors.paper"),
+    paperShadow: assertHexColor(colorsObject.paperShadow, "visual.scene.inkBattlefield.colors.paperShadow"),
+    ink: assertHexColor(colorsObject.ink, "visual.scene.inkBattlefield.colors.ink"),
+    routeWash: assertHexColor(colorsObject.routeWash, "visual.scene.inkBattlefield.colors.routeWash"),
+    mountain: assertHexColor(colorsObject.mountain, "visual.scene.inkBattlefield.colors.mountain"),
+    mist: assertHexColor(colorsObject.mist, "visual.scene.inkBattlefield.colors.mist"),
+    warning: assertHexColor(colorsObject.warning, "visual.scene.inkBattlefield.colors.warning"),
+  };
+  const mountainLayerOpacities = assertArray(
+    obj.mountainLayerOpacities,
+    "visual.scene.inkBattlefield.mountainLayerOpacities",
+    assertUnitNumber,
+  );
+  if (mountainLayerOpacities.length !== 3) {
+    fail("visual.scene.inkBattlefield.mountainLayerOpacities", "expected exactly three layers");
+  }
+  const coreCriticalMaxRatio = assertUnitNumber(
+    obj.coreCriticalMaxRatio,
+    "visual.scene.inkBattlefield.coreCriticalMaxRatio",
+  );
+  const coreDamagedMaxRatio = assertUnitNumber(
+    obj.coreDamagedMaxRatio,
+    "visual.scene.inkBattlefield.coreDamagedMaxRatio",
+  );
+  if (coreCriticalMaxRatio >= coreDamagedMaxRatio) {
+    fail("visual.scene.inkBattlefield", "coreCriticalMaxRatio must be below coreDamagedMaxRatio");
+  }
+  return {
+    colors,
+    mountainLayerOpacities,
+    mistOpacity: assertUnitNumber(obj.mistOpacity, "visual.scene.inkBattlefield.mistOpacity"),
+    paperFiberOpacity: assertUnitNumber(
+      obj.paperFiberOpacity,
+      "visual.scene.inkBattlefield.paperFiberOpacity",
+    ),
+    obstacleOpacity: assertUnitNumber(obj.obstacleOpacity, "visual.scene.inkBattlefield.obstacleOpacity"),
+    routeWashOpacity: assertUnitNumber(obj.routeWashOpacity, "visual.scene.inkBattlefield.routeWashOpacity"),
+    routeDryBrushWidthRatio: assertPositiveNumber(
+      obj.routeDryBrushWidthRatio,
+      "visual.scene.inkBattlefield.routeDryBrushWidthRatio",
+    ),
+    mountainHeightCanvasUnits: assertPositiveNumber(
+      obj.mountainHeightCanvasUnits,
+      "visual.scene.inkBattlefield.mountainHeightCanvasUnits",
+    ),
+    mountainDepthCanvasUnits: assertPositiveNumber(
+      obj.mountainDepthCanvasUnits,
+      "visual.scene.inkBattlefield.mountainDepthCanvasUnits",
+    ),
+    obstacleRadiusCanvasUnits: assertPositiveNumber(
+      obj.obstacleRadiusCanvasUnits,
+      "visual.scene.inkBattlefield.obstacleRadiusCanvasUnits",
+    ),
+    coreCriticalMaxRatio,
+    coreDamagedMaxRatio,
+  };
+}
+
+function validateMonsterInkConfig(value: unknown): MonsterInkVisualConfig {
+  const obj = assertPlainObject(value, "visual.scene.monsterInk");
+  assertExactKeys(obj, "visual.scene.monsterInk", [
+    "inkColor",
+    "eyeColor",
+    "shieldColor",
+    "shieldOpacity",
+    "elementWashOpacity",
+    "strokeRadiusRatio",
+    "profiles",
+  ]);
+  return {
+    inkColor: assertHexColor(obj.inkColor, "visual.scene.monsterInk.inkColor"),
+    eyeColor: assertHexColor(obj.eyeColor, "visual.scene.monsterInk.eyeColor"),
+    shieldColor: assertHexColor(obj.shieldColor, "visual.scene.monsterInk.shieldColor"),
+    shieldOpacity: assertUnitNumber(obj.shieldOpacity, "visual.scene.monsterInk.shieldOpacity"),
+    elementWashOpacity: assertUnitNumber(
+      obj.elementWashOpacity,
+      "visual.scene.monsterInk.elementWashOpacity",
+    ),
+    strokeRadiusRatio: assertPositiveNumber(obj.strokeRadiusRatio, "visual.scene.monsterInk.strokeRadiusRatio"),
+    profiles: assertRecord(obj.profiles, "visual.scene.monsterInk.profiles", validateMonsterInkProfile),
+  };
+}
+
+function validateMonsterInkProfile(value: unknown, path: string): MonsterInkProfile {
+  const obj = assertPlainObject(value, path);
+  assertExactKeys(obj, path, [
+    "silhouette",
+    "scale",
+    "eyeCount",
+    "limbCount",
+    "bodyLength",
+    "bodyHeight",
+    "headScale",
+    "posture",
+  ]);
+  const eyeCount = assertPositiveInteger(obj.eyeCount, `${path}.eyeCount`);
+  const limbCount = assertPositiveInteger(obj.limbCount, `${path}.limbCount`);
+  return {
+    silhouette: assertString(obj.silhouette, `${path}.silhouette`),
+    scale: assertPositiveNumber(obj.scale, `${path}.scale`),
+    eyeCount,
+    limbCount,
+    bodyLength: assertPositiveNumber(obj.bodyLength, `${path}.bodyLength`),
+    bodyHeight: assertPositiveNumber(obj.bodyHeight, `${path}.bodyHeight`),
+    headScale: assertPositiveNumber(obj.headScale, `${path}.headScale`),
+    posture: assertNumber(obj.posture, `${path}.posture`),
+  };
+}
+
+function assertHexColor(value: unknown, path: string): string {
+  const color = assertString(value, path);
+  if (!/^#[0-9A-F]{6}$/i.test(color)) fail(path, "expected six-digit hex color");
+  return color;
+}
+
+function assertPositiveInteger(value: unknown, path: string): number {
+  const number = assertPositiveNumber(value, path);
+  if (!Number.isInteger(number)) fail(path, "expected positive integer");
+  return number;
 }
 
 function validateCombatSceneConfig(value: unknown): VisualSceneConfig["combat"] {

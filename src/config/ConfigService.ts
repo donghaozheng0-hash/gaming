@@ -87,8 +87,22 @@ export function createGameConfig(raw: RawGameConfig): GameConfig {
   };
 
   validateLevelReferences(config);
+  validateMonsterVisualProfiles(config);
 
   return deepFreeze(config);
+}
+
+function validateMonsterVisualProfiles(config: GameConfig): void {
+  const monsterIds = config.monsters.monsters.map((monster) => monster.id).sort();
+  const profileIds = Object.keys(config.visual.scene.monsterInk.profiles).sort();
+  if (
+    monsterIds.length !== profileIds.length ||
+    monsterIds.some((monsterId, index) => monsterId !== profileIds[index])
+  ) {
+    throw new Error(
+      `[config] visual.scene.monsterInk.profiles: expected exactly monster IDs ${monsterIds.join(", ")}`,
+    );
+  }
 }
 
 function validateLevelReferences(config: GameConfig): void {

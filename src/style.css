@@ -274,7 +274,71 @@ body {
   font-size: 1.05rem;
 }
 
+.battle-ui-intel,
+.infinite-run-session {
+  top: var(--futa-safe-top) !important;
+  box-sizing: border-box !important;
+  width: min(142px, calc(50vw - 26px)) !important;
+  padding: 6px 8px !important;
+  font-size: clamp(10px, 1.3vw, 12px) !important;
+  line-height: 1.12 !important;
+  opacity: 0.88;
+  transform: none !important;
+}
+
+.battle-ui-intel {
+  right: auto !important;
+  left: var(--futa-safe-left) !important;
+}
+
+.infinite-run-session {
+  right: var(--futa-safe-right) !important;
+}
+
+.battle-ui-intel-row {
+  margin-top: 3px !important;
+  gap: 3px 6px !important;
+}
+
+.battle-ui-element-chip {
+  min-height: 16px !important;
+  gap: 3px !important;
+}
+
+.battle-ui-element-chip > span:first-child {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+.infinite-run-session > * {
+  margin-top: 2px !important;
+  margin-bottom: 0 !important;
+}
+
 @media (orientation: landscape) and (max-height: 32rem) {
+  .battle-ui-slots {
+    top: calc(var(--futa-safe-top) + 82px) !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: var(--futa-safe-left) !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, 64px);
+    gap: 6px !important;
+    transform: none !important;
+  }
+
+  .battle-ui-slot-card {
+    display: flex !important;
+    flex-direction: column;
+    box-sizing: border-box !important;
+    width: 64px !important;
+    min-height: 58px !important;
+    padding: 6px !important;
+    overflow-wrap: anywhere;
+    font-size: 11px !important;
+    line-height: 1.15 !important;
+  }
+
   .app-shell-screen--home {
     display: grid;
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
@@ -325,7 +389,7 @@ body {
     width: calc(
       (100vw - var(--futa-safe-left) - var(--futa-safe-right) - var(--futa-mobile-column-gap)) / 2
     ) !important;
-    max-width: 160px !important;
+    max-width: 142px !important;
     transform: none !important;
   }
 
