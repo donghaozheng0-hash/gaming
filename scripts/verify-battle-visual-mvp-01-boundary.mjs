@@ -7,6 +7,13 @@ import { fileURLToPath } from "node:url";
 
 const TASK_ID = "BATTLE-VISUAL-MVP-01";
 const LOCKED_SOURCE = "d772c1c8532638ff8e313c7044aa9ead398f3af6";
+const LOCKED_SUPERVISOR = "ce1edf6dcfb1f8efa9155c9113a1a669a9f52626";
+const EXPECTED_OBSERVER_ERRATA_PATHS = [
+  "acceptance/iterations/BATTLE-VISUAL-MVP-01/manifest.json",
+  "docs/iterations/BATTLE-VISUAL-MVP-01/SUPERVISOR_REPORT_DRAFT.md",
+  "scripts/battle-visual-mvp-01-browser-evidence.mjs",
+  "scripts/verify-battle-visual-mvp-01-boundary.mjs",
+];
 const EXPECTED_ENGINEER_PATHS = [
   "src/app/babylon.ts",
   "src/config/ConfigService.ts",
@@ -270,13 +277,20 @@ function verifyLockedPackageShape() {
 }
 
 function verifySupervisorCommit(source, supervisor) {
-  const commits = lines(gitText(supervisorRoot, ["rev-list", "--reverse", `${source}..${supervisor}`], true));
-  if (commits.length !== 1 || commits[0] !== supervisor) {
-    fail(`source→S 必须恰有一个监督提交: ${commits.join(", ") || "empty"}`);
+  if (manifest.supervisorPolicy.lockedSupervisorCommit !== LOCKED_SUPERVISOR) {
+    fail("manifest 锁定 S 与可信常量不一致");
   }
-  assertOnlyParent(supervisorRoot, supervisor, source, "S");
+  if (!sameArray(sorted(manifest.supervisorPolicy.observerInjectionErrataChangedPaths), sorted(EXPECTED_OBSERVER_ERRATA_PATHS))) {
+    fail("observer injection errata 路径集合漂移");
+  }
+  const commits = lines(gitText(supervisorRoot, ["rev-list", "--reverse", `${source}..${supervisor}`], true));
+  if (commits.length !== 2 || commits[0] !== LOCKED_SUPERVISOR || commits[1] !== supervisor) {
+    fail(`source→S→E1 必须恰有两个监督提交: ${commits.join(", ") || "empty"}`);
+  }
+  assertOnlyParent(supervisorRoot, LOCKED_SUPERVISOR, source, "S");
+  assertOnlyParent(supervisorRoot, supervisor, LOCKED_SUPERVISOR, "E1");
   const changes = readNameStatus(gitBuffer(supervisorRoot, [
-    "diff", "--name-status", "-z", "--find-renames", source, supervisor,
+    "diff", "--name-status", "-z", "--find-renames", source, LOCKED_SUPERVISOR,
   ]));
   const trusted = new Set(manifest.trustedSupervisorFiles);
   const actual = new Set();
@@ -300,6 +314,29 @@ function verifySupervisorCommit(source, supervisor) {
     if (!changes.some((item) => item.status === "A" && item.paths[0] === path)) violations.push(`not-added ${path}`);
   }
   if (violations.length > 0) fail(`source→S 监督边界失败:\n${violations.join("\n")}`);
+
+  const errataChanges = readNameStatus(gitBuffer(supervisorRoot, [
+    "diff", "--name-status", "-z", "--find-renames", LOCKED_SUPERVISOR, supervisor,
+  ]));
+  const errataActual = errataChanges.map((change) => change.paths[0]);
+  const errataViolations = [];
+  if (errataChanges.length !== EXPECTED_OBSERVER_ERRATA_PATHS.length) {
+    errataViolations.push(`E1 路径数 ${errataChanges.length} != ${EXPECTED_OBSERVER_ERRATA_PATHS.length}`);
+  }
+  for (const change of errataChanges) {
+    if (change.status !== "M" || change.paths.length !== 1) {
+      errataViolations.push(`${change.status} ${change.paths.join(" -> ")} · E1 只准四个普通 M`);
+    }
+    if (!EXPECTED_OBSERVER_ERRATA_PATHS.includes(change.paths[0])) {
+      errataViolations.push(`${change.status} ${change.paths[0]} · E1 越界`);
+    } else {
+      verifyRegularFile(supervisorRoot, change.paths[0], errataViolations);
+    }
+  }
+  for (const path of EXPECTED_OBSERVER_ERRATA_PATHS) {
+    if (!errataActual.includes(path)) errataViolations.push(`unchanged ${path} · E1 缺项`);
+  }
+  if (errataViolations.length > 0) fail(`S→E1 监督勘误边界失败:\n${errataViolations.join("\n")}`);
 }
 
 function verifyProtectedPaths(cwd, from, to) {

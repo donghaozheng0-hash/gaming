@@ -29,7 +29,16 @@
     "singleLockedSupervisorCommitRequired": true,
     "lockedSupervisorDirectChildOfSourceRequired": true,
     "lockedChangedPathsMustEqualTrustedSupervisorFiles": true,
-    "businessSourceChangesForbidden": true
+    "businessSourceChangesForbidden": true,
+    "lockedSupervisorCommit": "ce1edf6dcfb1f8efa9155c9113a1a669a9f52626",
+    "singleObserverInjectionErrataCommitRequired": true,
+    "observerInjectionErrataDirectChildOfLockedSupervisorRequired": true,
+    "observerInjectionErrataChangedPaths": [
+      "acceptance/iterations/BATTLE-VISUAL-MVP-01/manifest.json",
+      "docs/iterations/BATTLE-VISUAL-MVP-01/SUPERVISOR_REPORT_DRAFT.md",
+      "scripts/battle-visual-mvp-01-browser-evidence.mjs",
+      "scripts/verify-battle-visual-mvp-01-boundary.mjs"
+    ]
   },
   "protectedPrefixes": [
     ".agents/",

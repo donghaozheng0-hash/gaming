@@ -1256,7 +1256,7 @@ function writeSupervisorHarness() {
     "export default defineConfig((env) => {",
     '  const base = typeof baseConfig === "function" ? baseConfig(env) : baseConfig;',
     "  return mergeConfig(base, {",
-    "    plugins: [{ name: 'battle-visual-supervisor-injection', transformIndexHtml(html, ctx) { return ctx.path === '/battle-visual-mvp-01-evidence.html' ? [{ tag: 'link', attrs: { rel: 'icon', href: 'data:,' }, injectTo: 'head' }] : [{ tag: 'script', attrs: { type: 'module', src: '/battle-visual-mvp-01-observer.ts' }, injectTo: 'body-prepend' }, { tag: 'link', attrs: { rel: 'icon', href: 'data:,' }, injectTo: 'head' }]; } }],",
+    "    plugins: [{ name: 'battle-visual-supervisor-injection', transformIndexHtml: { order: 'pre', handler(html, ctx) { return ctx.path === '/battle-visual-mvp-01-evidence.html' ? [{ tag: 'link', attrs: { rel: 'icon', href: 'data:,' }, injectTo: 'head' }] : [{ tag: 'script', attrs: { type: 'module', src: '/battle-visual-mvp-01-observer.ts' }, injectTo: 'body-prepend' }, { tag: 'link', attrs: { rel: 'icon', href: 'data:,' }, injectTo: 'head' }]; } } }],",
     "    build: { rollupOptions: { input: { main: resolve(process.cwd(), 'index.html'), visualEvidence: resolve(process.cwd(), 'battle-visual-mvp-01-evidence.html') } } },",
     "  });",
     "});",

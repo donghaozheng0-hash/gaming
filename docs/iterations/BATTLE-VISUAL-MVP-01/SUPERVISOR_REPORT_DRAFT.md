@@ -35,3 +35,11 @@
 - [ ] 从 S 建立独立 engineer worktree 后才可施工。
 
 发布仍未授权：禁止 push、PR、merge、tag 或修改 `main`。
+
+## 监督勘误 E1（浏览器只读探针打包）
+
+- 已锁定监督提交：`ce1edf6dcfb1f8efa9155c9113a1a669a9f52626`。
+- 首次浏览器运行已证明硬件 WebGL2、实际画面非空及顶部双牌面积 `2.38%`，随后因 production build 未执行监督者只读探针而按红线失败；没有生成 PASS 报告或发布截图。
+- 根因：Vite 的 HTML 转换在默认阶段注入 observer 模块，构建产物保留 `/battle-visual-mvp-01-observer.ts` 源码 URL，preview 不会编译该临时源码，因此探针缺失。
+- E1 仅把同一 supervisor-owned observer 改为 `transformIndexHtml.order = pre`，使其与 production 主入口一起打包；目标、11 路径 allowlist、14/124/138、14 图矩阵、像素/几何阈值、玩法与平台边界均不变。
+- E1 必须是 S 的单亲直接子提交，且 `source→S→E1` 路径上恰有两个监督提交；E1 只修改 manifest、本报告、browser evidence、boundary 四个监督文件。工程须从 E1 重新形成直接子提交，旧 I 仅保留为失败尝试历史，不得改写。
