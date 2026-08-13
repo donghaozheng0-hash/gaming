@@ -11,6 +11,7 @@ const LOCKED_SOURCE = "d772c1c8532638ff8e313c7044aa9ead398f3af6";
 const LOCKED_SUPERVISOR = "ce1edf6dcfb1f8efa9155c9113a1a669a9f52626";
 const OBSERVER_INJECTION_ERRATA = "622526259a41c26e3b1f8232861baab9ffb2b43a";
 const MONSTER_ATLAS_COMPOSITION_ERRATA = "e22ac1e2f5bd269253f70fba4ea21451e80ffbdf";
+const FRAMING_INITIALIZATION_ERRATA = "06cfce5f8991ca93392ad4372474016b7b16b448";
 const EXPECTED_OBSERVER_ERRATA_PATHS = [
   "acceptance/iterations/BATTLE-VISUAL-MVP-01/manifest.json",
   "docs/iterations/BATTLE-VISUAL-MVP-01/SUPERVISOR_REPORT_DRAFT.md",
@@ -29,9 +30,16 @@ const EXPECTED_FRAMING_INITIALIZATION_ERRATA_PATHS = [
   "scripts/battle-visual-mvp-01-browser-evidence.mjs",
   "scripts/verify-battle-visual-mvp-01-boundary.mjs",
 ];
+const EXPECTED_ELEMENT_GLYPH_COMPARATOR_ERRATA_PATHS = [
+  "acceptance/iterations/BATTLE-VISUAL-MVP-01/manifest.json",
+  "docs/iterations/BATTLE-VISUAL-MVP-01/SUPERVISOR_REPORT_DRAFT.md",
+  "scripts/battle-visual-mvp-01-browser-evidence.mjs",
+  "scripts/verify-battle-visual-mvp-01-boundary.mjs",
+];
 const BROWSER_EVIDENCE_PATH = "scripts/battle-visual-mvp-01-browser-evidence.mjs";
 const E2_BROWSER_SHA256 = "e6287fd33a0a1cfeffc19c877612ce77191fdaab94ad0431b9200604ae0bf99f";
 const E3_BROWSER_SHA256 = "c5730384a4c41a515800b3c816c2879982b38a2f326089d7c716e9586557933a";
+const E4_BROWSER_SHA256 = "702a071503bcdf54f51c519ed037edd6cdeda61b1283017b16bf5bd0d681672a";
 const MONSTER_ATLAS_CAMERA_BEFORE = 'new ArcRotateCamera("camera", Math.PI / 2, Math.PI / 3, 28, Vector3.Zero(), scene);';
 const MONSTER_ATLAS_CAMERA_AFTER = 'new ArcRotateCamera("camera", Math.PI / 2, Math.PI / 3, 21, Vector3.Zero(), scene);';
 const EXPECTED_ENGINEER_PATHS = [
@@ -306,12 +314,17 @@ function verifySupervisorCommit(source, supervisor) {
   if (manifest.supervisorPolicy.monsterAtlasCompositionErrataCommit !== MONSTER_ATLAS_COMPOSITION_ERRATA) {
     fail("manifest 锁定 E2 与可信常量不一致");
   }
+  if (manifest.supervisorPolicy.framingInitializationErrataCommit !== FRAMING_INITIALIZATION_ERRATA) {
+    fail("manifest 锁定 E3 与可信常量不一致");
+  }
   if (manifest.supervisorPolicy.singleObserverInjectionErrataCommitRequired !== true ||
       manifest.supervisorPolicy.observerInjectionErrataDirectChildOfLockedSupervisorRequired !== true ||
       manifest.supervisorPolicy.singleMonsterAtlasCompositionErrataCommitRequired !== true ||
       manifest.supervisorPolicy.monsterAtlasCompositionErrataDirectChildOfObserverInjectionErrataRequired !== true ||
       manifest.supervisorPolicy.singleFramingInitializationErrataCommitRequired !== true ||
-      manifest.supervisorPolicy.framingInitializationErrataDirectChildOfMonsterAtlasCompositionErrataRequired !== true) {
+      manifest.supervisorPolicy.framingInitializationErrataDirectChildOfMonsterAtlasCompositionErrataRequired !== true ||
+      manifest.supervisorPolicy.singleElementGlyphComparatorErrataCommitRequired !== true ||
+      manifest.supervisorPolicy.elementGlyphComparatorErrataDirectChildOfFramingInitializationErrataRequired !== true) {
     fail("监督勘误提交策略漂移");
   }
   if (!sameArray(sorted(manifest.supervisorPolicy.observerInjectionErrataChangedPaths), sorted(EXPECTED_OBSERVER_ERRATA_PATHS))) {
@@ -323,6 +336,9 @@ function verifySupervisorCommit(source, supervisor) {
   if (!sameArray(sorted(manifest.supervisorPolicy.framingInitializationErrataChangedPaths), sorted(EXPECTED_FRAMING_INITIALIZATION_ERRATA_PATHS))) {
     fail("framing initialization errata 路径集合漂移");
   }
+  if (!sameArray(sorted(manifest.supervisorPolicy.elementGlyphComparatorErrataChangedPaths), sorted(EXPECTED_ELEMENT_GLYPH_COMPARATOR_ERRATA_PATHS))) {
+    fail("element glyph comparator errata 路径集合漂移");
+  }
   if (JSON.stringify(manifest.supervisorPolicy.monsterAtlasCompositionCameraRadius) !== JSON.stringify({ from: 28, to: 21 })) {
     fail("monster atlas composition 相机半径漂移");
   }
@@ -333,17 +349,27 @@ function verifySupervisorCommit(source, supervisor) {
   })) {
     fail("framing initialization 等待策略漂移");
   }
+  if (JSON.stringify(manifest.supervisorPolicy.elementGlyphComparatorPolicy) !== JSON.stringify({
+    source: "production ink color from the same renderer proof",
+    maximumPerChannelDistance: 32,
+    minimumInkPixelCountUsesExistingCellMinimum: true,
+    pairwiseCountAndRatioUnchanged: true,
+    sameFinalPngRequired: true,
+  })) {
+    fail("element glyph comparator 策略漂移");
+  }
   verifyErrataContent();
   const commits = lines(gitText(supervisorRoot, ["rev-list", "--reverse", `${source}..${supervisor}`], true));
-  if (commits.length !== 4 || commits[0] !== LOCKED_SUPERVISOR ||
+  if (commits.length !== 5 || commits[0] !== LOCKED_SUPERVISOR ||
       commits[1] !== OBSERVER_INJECTION_ERRATA || commits[2] !== MONSTER_ATLAS_COMPOSITION_ERRATA ||
-      commits[3] !== supervisor) {
-    fail(`source→S→E1→E2→E3 必须恰有四个监督提交: ${commits.join(", ") || "empty"}`);
+      commits[3] !== FRAMING_INITIALIZATION_ERRATA || commits[4] !== supervisor) {
+    fail(`source→S→E1→E2→E3→E4 必须恰有五个监督提交: ${commits.join(", ") || "empty"}`);
   }
   assertOnlyParent(supervisorRoot, LOCKED_SUPERVISOR, source, "S");
   assertOnlyParent(supervisorRoot, OBSERVER_INJECTION_ERRATA, LOCKED_SUPERVISOR, "E1");
   assertOnlyParent(supervisorRoot, MONSTER_ATLAS_COMPOSITION_ERRATA, OBSERVER_INJECTION_ERRATA, "E2");
-  assertOnlyParent(supervisorRoot, supervisor, MONSTER_ATLAS_COMPOSITION_ERRATA, "E3");
+  assertOnlyParent(supervisorRoot, FRAMING_INITIALIZATION_ERRATA, MONSTER_ATLAS_COMPOSITION_ERRATA, "E3");
+  assertOnlyParent(supervisorRoot, supervisor, FRAMING_INITIALIZATION_ERRATA, "E4");
   const changes = readNameStatus(gitBuffer(supervisorRoot, [
     "diff", "--name-status", "-z", "--find-renames", source, LOCKED_SUPERVISOR,
   ]));
@@ -417,7 +443,7 @@ function verifySupervisorCommit(source, supervisor) {
   if (atlasErrataViolations.length > 0) fail(`E1→E2 监督勘误边界失败:\n${atlasErrataViolations.join("\n")}`);
 
   const framingErrataChanges = readNameStatus(gitBuffer(supervisorRoot, [
-    "diff", "--name-status", "-z", "--find-renames", MONSTER_ATLAS_COMPOSITION_ERRATA, supervisor,
+    "diff", "--name-status", "-z", "--find-renames", MONSTER_ATLAS_COMPOSITION_ERRATA, FRAMING_INITIALIZATION_ERRATA,
   ]));
   const framingErrataActual = framingErrataChanges.map((change) => change.paths[0]);
   const framingErrataViolations = [];
@@ -438,6 +464,29 @@ function verifySupervisorCommit(source, supervisor) {
     if (!framingErrataActual.includes(path)) framingErrataViolations.push(`unchanged ${path} · E3 缺项`);
   }
   if (framingErrataViolations.length > 0) fail(`E2→E3 监督勘误边界失败:\n${framingErrataViolations.join("\n")}`);
+
+  const comparatorErrataChanges = readNameStatus(gitBuffer(supervisorRoot, [
+    "diff", "--name-status", "-z", "--find-renames", FRAMING_INITIALIZATION_ERRATA, supervisor,
+  ]));
+  const comparatorErrataActual = comparatorErrataChanges.map((change) => change.paths[0]);
+  const comparatorErrataViolations = [];
+  if (comparatorErrataChanges.length !== EXPECTED_ELEMENT_GLYPH_COMPARATOR_ERRATA_PATHS.length) {
+    comparatorErrataViolations.push(`E4 路径数 ${comparatorErrataChanges.length} != ${EXPECTED_ELEMENT_GLYPH_COMPARATOR_ERRATA_PATHS.length}`);
+  }
+  for (const change of comparatorErrataChanges) {
+    if (change.status !== "M" || change.paths.length !== 1) {
+      comparatorErrataViolations.push(`${change.status} ${change.paths.join(" -> ")} · E4 只准四个普通 M`);
+    }
+    if (!EXPECTED_ELEMENT_GLYPH_COMPARATOR_ERRATA_PATHS.includes(change.paths[0])) {
+      comparatorErrataViolations.push(`${change.status} ${change.paths[0]} · E4 越界`);
+    } else {
+      verifyRegularFile(supervisorRoot, change.paths[0], comparatorErrataViolations);
+    }
+  }
+  for (const path of EXPECTED_ELEMENT_GLYPH_COMPARATOR_ERRATA_PATHS) {
+    if (!comparatorErrataActual.includes(path)) comparatorErrataViolations.push(`unchanged ${path} · E4 缺项`);
+  }
+  if (comparatorErrataViolations.length > 0) fail(`E3→E4 监督勘误边界失败:\n${comparatorErrataViolations.join("\n")}`);
 }
 
 function verifyErrataContent() {
@@ -446,6 +495,9 @@ function verifyErrataContent() {
   ]));
   const e2Manifest = JSON.parse(gitText(supervisorRoot, [
     "show", `${MONSTER_ATLAS_COMPOSITION_ERRATA}:acceptance/iterations/${TASK_ID}/manifest.json`,
+  ]));
+  const e3Manifest = JSON.parse(gitText(supervisorRoot, [
+    "show", `${FRAMING_INITIALIZATION_ERRATA}:acceptance/iterations/${TASK_ID}/manifest.json`,
   ]));
   const { supervisorPolicy: e2Policy, ...e2LockedBody } = e2Manifest;
   const { supervisorPolicy: e1Policy, ...e1LockedBody } = e1Manifest;
@@ -469,18 +521,32 @@ function verifyErrataContent() {
     fail("E2 browser evidence 除八怪图鉴相机 28→21 外存在其他改动");
   }
 
-  const { supervisorPolicy: currentPolicy, ...currentLockedBody } = manifest;
-  if (JSON.stringify(currentLockedBody) !== JSON.stringify(e2LockedBody)) {
+  const { supervisorPolicy: e3Policy, ...e3LockedBody } = e3Manifest;
+  if (JSON.stringify(e3LockedBody) !== JSON.stringify(e2LockedBody)) {
     fail("E3 不得修改 manifest 的业务或验收尺子");
   }
   for (const [key, value] of Object.entries(e2Policy)) {
-    if (JSON.stringify(currentPolicy[key]) !== JSON.stringify(value)) {
+    if (JSON.stringify(e3Policy[key]) !== JSON.stringify(value)) {
       fail(`E3 不得改写 E2 supervisorPolicy: ${key}`);
     }
   }
-  const currentBrowser = readFileSync(resolve(supervisorRoot, BROWSER_EVIDENCE_PATH), "utf8").trimEnd();
-  if (sha256Text(currentBrowser) !== E3_BROWSER_SHA256) {
+  const e3Browser = gitText(supervisorRoot, ["show", `${FRAMING_INITIALIZATION_ERRATA}:${BROWSER_EVIDENCE_PATH}`]);
+  if (sha256Text(e3Browser) !== E3_BROWSER_SHA256) {
     fail("E3 browser evidence 不等于锁定的 framing 初始化修复");
+  }
+
+  const { supervisorPolicy: currentPolicy, ...currentLockedBody } = manifest;
+  if (JSON.stringify(currentLockedBody) !== JSON.stringify(e3LockedBody)) {
+    fail("E4 不得修改 manifest 的业务或验收尺子");
+  }
+  for (const [key, value] of Object.entries(e3Policy)) {
+    if (JSON.stringify(currentPolicy[key]) !== JSON.stringify(value)) {
+      fail(`E4 不得改写 E3 supervisorPolicy: ${key}`);
+    }
+  }
+  const currentBrowser = readFileSync(resolve(supervisorRoot, BROWSER_EVIDENCE_PATH), "utf8").trimEnd();
+  if (sha256Text(currentBrowser) !== E4_BROWSER_SHA256) {
+    fail("E4 browser evidence 不等于锁定的五行 glyph 比较器修复");
   }
 }
 

@@ -749,7 +749,13 @@ async function captureHarness(browserInstance, baseUrl, item, mode) {
     const screenshot = screenshotRecords.find((record) => record.name === item.name);
     if (screenshot === undefined) fail(`${item.name}: atlas PNG 未进入证据集合`);
     const atlasCellPixelProof = mode === "element-core-atlas"
-      ? await inspectAtlasCellPixels(page, screenshot.buffer, elementCoreAtlasCells(item.viewport), item.viewport)
+      ? await inspectAtlasCellPixels(
+        page,
+        screenshot.buffer,
+        elementCoreAtlasCells(item.viewport),
+        item.viewport,
+        proof.elementInkColor,
+      )
       : null;
     return {
       name: item.name,
@@ -1079,10 +1085,14 @@ async function decodeScreenshotPixels(page, buffer, viewport) {
   }, { base64: buffer.toString("base64"), expected: viewport, policyValue: policy });
 }
 
-async function inspectAtlasCellPixels(page, buffer, cells, viewport) {
+async function inspectAtlasCellPixels(page, buffer, cells, viewport, elementInkColor) {
   const policy = manifest.browserEvidence.atlasCellPixelIntegrity;
+  const elementInkPolicy = manifest.supervisorPolicy.elementGlyphComparatorPolicy;
   if (!Array.isArray(cells) || cells.length !== policy.cellCount) {
     return { pass: false, reason: "atlas cell metadata count mismatch", cells };
+  }
+  if (typeof elementInkColor !== "string" || !/^#[0-9a-f]{6}$/i.test(elementInkColor)) {
+    return { pass: false, reason: "production element ink color missing or invalid", elementInkColor };
   }
   const elementIds = cells.filter((cell) => cell.kind === "element").map((cell) => cell.id);
   const coreIds = cells.filter((cell) => cell.kind === "core").map((cell) => cell.id);
@@ -1090,7 +1100,7 @@ async function inspectAtlasCellPixels(page, buffer, cells, viewport) {
       !sameArray(coreIds, contract.visualContract.coreStates)) {
     return { pass: false, reason: "atlas cell semantic order mismatch", elementIds, coreIds };
   }
-  return page.evaluate(async ({ base64, expected, cellValues, policyValue }) => {
+  return page.evaluate(async ({ base64, expected, cellValues, policyValue, elementInkColorValue, elementInkPolicyValue }) => {
     const response = await fetch(`data:image/png;base64,${base64}`);
     const bitmap = await createImageBitmap(await response.blob());
     const probe = document.createElement("canvas");
@@ -1102,6 +1112,11 @@ async function inspectAtlasCellPixels(page, buffer, cells, viewport) {
     bitmap.close();
     const pixels = context.getImageData(0, 0, probe.width, probe.height).data;
     const background = [pixels[0], pixels[1], pixels[2]];
+    const elementInk = [
+      Number.parseInt(elementInkColorValue.slice(1, 3), 16),
+      Number.parseInt(elementInkColorValue.slice(3, 5), 16),
+      Number.parseInt(elementInkColorValue.slice(5, 7), 16),
+    ];
     const samples = cellValues.map((cell) => {
       const rawLeft = Math.max(0, Math.round(cell.rect.left));
       const rawTop = Math.max(0, Math.round(cell.rect.top));
@@ -1116,10 +1131,13 @@ async function inspectAtlasCellPixels(page, buffer, cells, viewport) {
       const width = Math.max(0, right - left);
       const height = Math.max(0, bottom - top);
       const foreground = new Uint8Array(width * height);
+      const inkForeground = new Uint8Array(width * height);
       const rgb = new Uint8Array(width * height * 3);
       let different = 0;
+      let inkDifferent = 0;
       let hash = 2166136261;
       let maskHash = 2166136261;
+      let inkMaskHash = 2166136261;
       for (let y = top; y < bottom; y += 1) {
         for (let x = left; x < right; x += 1) {
           const index = (y * probe.width + x) * 4;
@@ -1133,15 +1151,23 @@ async function inspectAtlasCellPixels(page, buffer, cells, viewport) {
             Math.abs(blue - background[2]),
           );
           const visible = delta >= policyValue.channelDifferenceThreshold ? 1 : 0;
+          const inkVisible = cell.kind === "element" && Math.max(
+            Math.abs(red - elementInk[0]),
+            Math.abs(green - elementInk[1]),
+            Math.abs(blue - elementInk[2]),
+          ) <= elementInkPolicyValue.maximumPerChannelDistance ? 1 : 0;
           foreground[local] = visible;
+          inkForeground[local] = inkVisible;
           rgb[local * 3] = red;
           rgb[local * 3 + 1] = green;
           rgb[local * 3 + 2] = blue;
           if (visible === 1) different += 1;
+          if (inkVisible === 1) inkDifferent += 1;
           hash ^= red; hash = Math.imul(hash, 16777619);
           hash ^= green; hash = Math.imul(hash, 16777619);
           hash ^= blue; hash = Math.imul(hash, 16777619);
           maskHash ^= visible; maskHash = Math.imul(maskHash, 16777619);
+          inkMaskHash ^= inkVisible; inkMaskHash = Math.imul(inkMaskHash, 16777619);
         }
       }
       const total = width * height;
@@ -1155,13 +1181,17 @@ async function inspectAtlasCellPixels(page, buffer, cells, viewport) {
         rect: { left, top, right, bottom },
         total,
         different,
+        inkDifferent,
         required,
         hash: (hash >>> 0).toString(16).padStart(8, "0"),
         maskHash: (maskHash >>> 0).toString(16).padStart(8, "0"),
+        inkMaskHash: (inkMaskHash >>> 0).toString(16).padStart(8, "0"),
         pass: total > 0 && different >= required,
+        inkPass: cell.kind !== "element" || inkDifferent >= required,
         width,
         height,
         foreground,
+        inkForeground,
         rgb,
       };
     });
@@ -1177,11 +1207,13 @@ async function inspectAtlasCellPixels(page, buffer, cells, viewport) {
           }
           let foregroundUnion = 0;
           let changed = 0;
-          for (let index = 0; index < left.foreground.length; index += 1) {
-            const union = left.foreground[index] === 1 || right.foreground[index] === 1;
+          const leftMask = comparison === "ink-mask" ? left.inkForeground : left.foreground;
+          const rightMask = comparison === "ink-mask" ? right.inkForeground : right.foreground;
+          for (let index = 0; index < leftMask.length; index += 1) {
+            const union = leftMask[index] === 1 || rightMask[index] === 1;
             if (union) foregroundUnion += 1;
-            if (comparison === "mask") {
-              if (left.foreground[index] !== right.foreground[index]) changed += 1;
+            if (comparison === "mask" || comparison === "ink-mask") {
+              if (leftMask[index] !== rightMask[index]) changed += 1;
             } else if (union) {
               const rgbIndex = index * 3;
               const delta = Math.max(
@@ -1203,18 +1235,21 @@ async function inspectAtlasCellPixels(page, buffer, cells, viewport) {
     };
     const element = samples.filter((cell) => cell.kind === "element");
     const core = samples.filter((cell) => cell.kind === "core");
-    const elementPairs = compareGroup(element, "mask");
+    const elementPairs = compareGroup(element, "ink-mask");
     const corePairs = compareGroup(core, "rgb");
     const elementDistinct = element.length === policyValue.elementCellCount && elementPairs.length === 10 && elementPairs.every((pair) => pair.pass);
     const coreDistinct = core.length === policyValue.coreCellCount && corePairs.length === 3 && corePairs.every((pair) => pair.pass);
-    const proofs = samples.map(({ foreground: _foreground, rgb: _rgb, ...cell }) => cell);
+    const proofs = samples.map(({ foreground: _foreground, inkForeground: _inkForeground, rgb: _rgb, ...cell }) => cell);
     return {
       pass: probe.width === expected.width && probe.height === expected.height &&
-        proofs.length === policyValue.cellCount && proofs.every((cell) => cell.pass) &&
+        proofs.length === policyValue.cellCount && proofs.every((cell) => cell.pass && cell.inkPass) &&
         elementDistinct && coreDistinct,
       width: probe.width,
       height: probe.height,
       background,
+      elementInkColor: elementInkColorValue,
+      elementInk,
+      elementInkMaximumPerChannelDistance: elementInkPolicyValue.maximumPerChannelDistance,
       elementDistinct,
       coreDistinct,
       cells: proofs,
@@ -1225,6 +1260,8 @@ async function inspectAtlasCellPixels(page, buffer, cells, viewport) {
     expected: viewport,
     cellValues: cells,
     policyValue: policy,
+    elementInkColorValue: elementInkColor,
+    elementInkPolicyValue: elementInkPolicy,
   });
 }
 
@@ -1566,6 +1603,7 @@ engine.runRenderLoop(() => {
     silhouettesUnique,
     elementIds,
     elementShapes,
+    elementInkColor: config.visual.scene.inkBattlefield.colors.ink,
     coreStates,
     elementGlyphCount,
     coreVariantCount,

@@ -65,6 +65,22 @@
       "docs/iterations/BATTLE-VISUAL-MVP-01/SUPERVISOR_REPORT_DRAFT.md",
       "scripts/battle-visual-mvp-01-browser-evidence.mjs",
       "scripts/verify-battle-visual-mvp-01-boundary.mjs"
+    ],
+    "framingInitializationErrataCommit": "06cfce5f8991ca93392ad4372474016b7b16b448",
+    "singleElementGlyphComparatorErrataCommitRequired": true,
+    "elementGlyphComparatorErrataDirectChildOfFramingInitializationErrataRequired": true,
+    "elementGlyphComparatorPolicy": {
+      "source": "production ink color from the same renderer proof",
+      "maximumPerChannelDistance": 32,
+      "minimumInkPixelCountUsesExistingCellMinimum": true,
+      "pairwiseCountAndRatioUnchanged": true,
+      "sameFinalPngRequired": true
+    },
+    "elementGlyphComparatorErrataChangedPaths": [
+      "acceptance/iterations/BATTLE-VISUAL-MVP-01/manifest.json",
+      "docs/iterations/BATTLE-VISUAL-MVP-01/SUPERVISOR_REPORT_DRAFT.md",
+      "scripts/battle-visual-mvp-01-browser-evidence.mjs",
+      "scripts/verify-battle-visual-mvp-01-boundary.mjs"
     ]
   },
   "protectedPrefixes": [

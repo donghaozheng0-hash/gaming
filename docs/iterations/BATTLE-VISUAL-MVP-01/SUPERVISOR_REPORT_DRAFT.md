@@ -58,3 +58,10 @@
 - 根因：监督脚本把 `domcontentloaded + page rAF` 错当成 Babylon production 模块及 render loop 已 ready，且未把每次 viewport 采样绑定到该尺寸后的新 render serial。
 - E3 只增加两道等待：序列开始前必须等 supervisor proof `ready=true`；每个 viewport 必须等尺寸匹配、`complete=true` 且至少产生锁定的 `3` 个新 render serial，再执行合成稳定帧后读取。地图节点、8px、三 seed、四段 resize、像素/几何阈值与全部业务边界均不变。
 - E3 必须是 E2 的单亲直接子提交，且 `source→S→E1→E2→E3` 路径上恰有四个监督提交；E3 只修改 manifest、本报告、browser evidence、boundary 四个监督文件。工程须从 E3 重新形成直接子提交，旧 I/I1/I2 均保留为失败尝试历史，不得改写。
+
+## 监督勘误 E4（五行 glyph 像素比较器）
+
+- 已锁定 E3：`06cfce5f8991ca93392ad4372474016b7b16b448`。
+- E3 后的正式浏览器运行已完成真实旅程、八怪图鉴与 framing，最后在同一张“五行+阵眼”PNG 的五行两两像素比较失败。五格均可见，五种 production glyph/metadata 齐全，阵眼三态两两通过；但旧比较器以纸色为背景建立二值 mask，金色底与纸色最大通道差仅 `10<16`，其余四色底均 `>16`，导致金格只统计墨线而其余四色的实心底全部置 `1`，内部 glyph 被吞没。木/水/火/土 `maskHash` 完全相同并不证明 glyph 相同，金与四色的差异也只是底色亮度假阳性。
+- E4 不改 production 业务实现，也不新增外框来迁就错误尺子。单格可见性继续使用原纸色差门；元素两两比较在同一张最终 PNG 中改用同一 production renderer 报告的墨色作为 mask，最大逐通道距离锁为 `32`，每格墨形沿用既有单格最小像素门，从而实际比较金锋、木枝、水纹、火尖、土印的墨色几何。原 `64px/3%` 两两门、阵眼 RGB 比较、14 图矩阵和其他全部阈值均不变。
+- E4 必须是 E3 的单亲直接子提交，且 `source→S→E1→E2→E3→E4` 路径上恰有五个监督提交；E4 只修改 manifest、本报告、browser evidence、boundary 四个监督文件。工程须从 E4 重新形成直接子提交，旧 I/I1/I2/I3 均保留为失败尝试历史，不得改写。
