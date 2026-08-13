@@ -1404,7 +1404,7 @@ if (mode === "monster-atlas") {
   scene = new Scene(engine);
   renderScenes = [scene];
   scene.clearColor = Color4.FromHexString(config.visual.palette.surface.paper + "FF");
-  const camera = new ArcRotateCamera("camera", Math.PI / 2, Math.PI / 3, 28, Vector3.Zero(), scene);
+  const camera = new ArcRotateCamera("camera", Math.PI / 2, Math.PI / 3, 21, Vector3.Zero(), scene);
   camera.setTarget(Vector3.Zero());
   new HemisphericLight("light", new Vector3(0, 1, 0), scene);
   const all = config.monsters.monsters.filter((monster) => MONSTER_INK_PROFILE_IDS.includes(monster.id));

@@ -43,3 +43,10 @@
 - 根因：Vite 的 HTML 转换在默认阶段注入 observer 模块，构建产物保留 `/battle-visual-mvp-01-observer.ts` 源码 URL，preview 不会编译该临时源码，因此探针缺失。
 - E1 仅把同一 supervisor-owned observer 改为 `transformIndexHtml.order = pre`，使其与 production 主入口一起打包；目标、11 路径 allowlist、14/124/138、14 图矩阵、像素/几何阈值、玩法与平台边界均不变。
 - E1 必须是 S 的单亲直接子提交，且 `source→S→E1` 路径上恰有两个监督提交；E1 只修改 manifest、本报告、browser evidence、boundary 四个监督文件。工程须从 E1 重新形成直接子提交，旧 I 仅保留为失败尝试历史，不得改写。
+
+## 监督勘误 E2（八怪图鉴构图）
+
+- 已锁定 E1：`622526259a41c26e3b1f8232861baab9ffb2b43a`。
+- E1 后的正式浏览器运行已推进至首张 production-factory harness；`harness-monster-atlas-8.png` 的 4×2 八怪排布因监督相机过远，仅得到 `3292/4608` 个有效前景像素、纵向展开 `16.11%/20%`，因此按原尺失败。成功清理后没有发布 PASS 报告或 14 图证据。
+- E2 只把 supervisor-owned 八怪图鉴相机半径从 `28` 收近至 `21`，让既有 4×2 排布可读；像素门、展开度、八怪 factory/解剖/唯一剪影要求、14 图矩阵与全部业务边界均不变，禁止通过降低阈值放行。
+- E2 必须是 E1 的单亲直接子提交，且 `source→S→E1→E2` 路径上恰有三个监督提交；E2 只修改 manifest、本报告、browser evidence、boundary 四个监督文件。工程须从 E2 重新形成直接子提交，旧 I/I1 均保留为失败尝试历史，不得改写。

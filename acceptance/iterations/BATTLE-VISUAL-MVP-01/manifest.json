@@ -38,6 +38,19 @@
       "docs/iterations/BATTLE-VISUAL-MVP-01/SUPERVISOR_REPORT_DRAFT.md",
       "scripts/battle-visual-mvp-01-browser-evidence.mjs",
       "scripts/verify-battle-visual-mvp-01-boundary.mjs"
+    ],
+    "observerInjectionErrataCommit": "622526259a41c26e3b1f8232861baab9ffb2b43a",
+    "singleMonsterAtlasCompositionErrataCommitRequired": true,
+    "monsterAtlasCompositionErrataDirectChildOfObserverInjectionErrataRequired": true,
+    "monsterAtlasCompositionCameraRadius": {
+      "from": 28,
+      "to": 21
+    },
+    "monsterAtlasCompositionErrataChangedPaths": [
+      "acceptance/iterations/BATTLE-VISUAL-MVP-01/manifest.json",
+      "docs/iterations/BATTLE-VISUAL-MVP-01/SUPERVISOR_REPORT_DRAFT.md",
+      "scripts/battle-visual-mvp-01-browser-evidence.mjs",
+      "scripts/verify-battle-visual-mvp-01-boundary.mjs"
     ]
   },
   "protectedPrefixes": [
