@@ -50,3 +50,11 @@
 - E1 后的正式浏览器运行已推进至首张 production-factory harness；`harness-monster-atlas-8.png` 的 4×2 八怪排布因监督相机过远，仅得到 `3292/4608` 个有效前景像素、纵向展开 `16.11%/20%`，因此按原尺失败。成功清理后没有发布 PASS 报告或 14 图证据。
 - E2 只把 supervisor-owned 八怪图鉴相机半径从 `28` 收近至 `21`，让既有 4×2 排布可读；像素门、展开度、八怪 factory/解剖/唯一剪影要求、14 图矩阵与全部业务边界均不变，禁止通过降低阈值放行。
 - E2 必须是 E1 的单亲直接子提交，且 `source→S→E1→E2` 路径上恰有三个监督提交；E2 只修改 manifest、本报告、browser evidence、boundary 四个监督文件。工程须从 E2 重新形成直接子提交，旧 I/I1 均保留为失败尝试历史，不得改写。
+
+## 监督勘误 E3（framing 初始化与逐视口新帧）
+
+- 已锁定 E2：`e22ac1e2f5bd269253f70fba4ea21451e80ffbdf`。
+- E2 后的正式浏览器运行已完成主图与 production harness 捕获，随后在 seed `1` 的独立 framing 四段 resize 检查失败：前三段在 evidence 模块初始化前读到空 proof，第四段才读到 `complete=true` 但 `ready=false/renderSerial=2`；浏览器错误数组为空。成功清理后没有发布 PASS 报告或 14 图证据。
+- 根因：监督脚本把 `domcontentloaded + page rAF` 错当成 Babylon production 模块及 render loop 已 ready，且未把每次 viewport 采样绑定到该尺寸后的新 render serial。
+- E3 只增加两道等待：序列开始前必须等 supervisor proof `ready=true`；每个 viewport 必须等尺寸匹配、`complete=true` 且至少产生锁定的 `3` 个新 render serial，再执行合成稳定帧后读取。地图节点、8px、三 seed、四段 resize、像素/几何阈值与全部业务边界均不变。
+- E3 必须是 E2 的单亲直接子提交，且 `source→S→E1→E2→E3` 路径上恰有四个监督提交；E3 只修改 manifest、本报告、browser evidence、boundary 四个监督文件。工程须从 E3 重新形成直接子提交，旧 I/I1/I2 均保留为失败尝试历史，不得改写。

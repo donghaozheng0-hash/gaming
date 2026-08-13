@@ -51,6 +51,20 @@
       "docs/iterations/BATTLE-VISUAL-MVP-01/SUPERVISOR_REPORT_DRAFT.md",
       "scripts/battle-visual-mvp-01-browser-evidence.mjs",
       "scripts/verify-battle-visual-mvp-01-boundary.mjs"
+    ],
+    "monsterAtlasCompositionErrataCommit": "e22ac1e2f5bd269253f70fba4ea21451e80ffbdf",
+    "singleFramingInitializationErrataCommitRequired": true,
+    "framingInitializationErrataDirectChildOfMonsterAtlasCompositionErrataRequired": true,
+    "framingInitializationWaitPolicy": {
+      "initialReadyRequired": true,
+      "perViewportMinimumNewRenderFrames": 3,
+      "viewportDimensionsMustMatch": true
+    },
+    "framingInitializationErrataChangedPaths": [
+      "acceptance/iterations/BATTLE-VISUAL-MVP-01/manifest.json",
+      "docs/iterations/BATTLE-VISUAL-MVP-01/SUPERVISOR_REPORT_DRAFT.md",
+      "scripts/battle-visual-mvp-01-browser-evidence.mjs",
+      "scripts/verify-battle-visual-mvp-01-boundary.mjs"
     ]
   },
   "protectedPrefixes": [

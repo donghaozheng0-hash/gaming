@@ -689,10 +689,30 @@ async function captureFramingSequence(browserInstance, baseUrl, seed) {
   const errors = collectErrors(page);
   try {
     await page.goto(`${baseUrl}?mode=framing&seed=${seed}`, { waitUntil: "domcontentloaded" });
+    await page.waitForFunction(() => globalThis.__BATTLE_VISUAL_MVP_01_PROOF__?.ready === true, undefined, { timeout: 30_000 });
     const sequence = [];
     for (const [name, viewport] of [["1280x720", desktop], ["390x844", portrait], ["844x390", landscape], ["390x844", portrait]]) {
       await page.setViewportSize(viewport);
-      await waitStableFrames(page, manifest.browserEvidence.screenshotPixelIntegrity.renderFramesAfterResize);
+      await page.waitForFunction(({ width, height }) => {
+        const proof = globalThis.__BATTLE_VISUAL_MVP_01_PROOF__;
+        return proof?.ready === true && proof.complete === true &&
+          proof.renderWidth === width && proof.renderHeight === height;
+      }, {
+        width: viewport.width,
+        height: viewport.height,
+      }, { timeout: 30_000 });
+      const firstMatchingRenderSerial = await page.evaluate(() => globalThis.__BATTLE_VISUAL_MVP_01_PROOF__?.renderSerial ?? 0);
+      await page.waitForFunction(({ width, height, minimumRenderSerial }) => {
+        const proof = globalThis.__BATTLE_VISUAL_MVP_01_PROOF__;
+        return proof?.ready === true && proof.complete === true &&
+          proof.renderWidth === width && proof.renderHeight === height &&
+          proof.renderSerial >= minimumRenderSerial;
+      }, {
+        width: viewport.width,
+        height: viewport.height,
+        minimumRenderSerial: firstMatchingRenderSerial + manifest.browserEvidence.screenshotPixelIntegrity.renderFramesAfterResize,
+      }, { timeout: 30_000 });
+      await waitStableFrames(page, 1);
       const proof = await page.evaluate(() => globalThis.__BATTLE_VISUAL_MVP_01_PROOF__);
       sequence.push({ name, viewport, proof });
     }

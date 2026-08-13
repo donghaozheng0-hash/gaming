@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 /** BATTLE-VISUAL-MVP-01 可信角色边界门。必须从锁定 supervisor worktree 运行。 */
+import { createHash } from "node:crypto";
 import { existsSync, lstatSync, readFileSync, realpathSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { dirname, resolve } from "node:path";
@@ -9,6 +10,7 @@ const TASK_ID = "BATTLE-VISUAL-MVP-01";
 const LOCKED_SOURCE = "d772c1c8532638ff8e313c7044aa9ead398f3af6";
 const LOCKED_SUPERVISOR = "ce1edf6dcfb1f8efa9155c9113a1a669a9f52626";
 const OBSERVER_INJECTION_ERRATA = "622526259a41c26e3b1f8232861baab9ffb2b43a";
+const MONSTER_ATLAS_COMPOSITION_ERRATA = "e22ac1e2f5bd269253f70fba4ea21451e80ffbdf";
 const EXPECTED_OBSERVER_ERRATA_PATHS = [
   "acceptance/iterations/BATTLE-VISUAL-MVP-01/manifest.json",
   "docs/iterations/BATTLE-VISUAL-MVP-01/SUPERVISOR_REPORT_DRAFT.md",
@@ -21,7 +23,15 @@ const EXPECTED_MONSTER_ATLAS_ERRATA_PATHS = [
   "scripts/battle-visual-mvp-01-browser-evidence.mjs",
   "scripts/verify-battle-visual-mvp-01-boundary.mjs",
 ];
+const EXPECTED_FRAMING_INITIALIZATION_ERRATA_PATHS = [
+  "acceptance/iterations/BATTLE-VISUAL-MVP-01/manifest.json",
+  "docs/iterations/BATTLE-VISUAL-MVP-01/SUPERVISOR_REPORT_DRAFT.md",
+  "scripts/battle-visual-mvp-01-browser-evidence.mjs",
+  "scripts/verify-battle-visual-mvp-01-boundary.mjs",
+];
 const BROWSER_EVIDENCE_PATH = "scripts/battle-visual-mvp-01-browser-evidence.mjs";
+const E2_BROWSER_SHA256 = "e6287fd33a0a1cfeffc19c877612ce77191fdaab94ad0431b9200604ae0bf99f";
+const E3_BROWSER_SHA256 = "c5730384a4c41a515800b3c816c2879982b38a2f326089d7c716e9586557933a";
 const MONSTER_ATLAS_CAMERA_BEFORE = 'new ArcRotateCamera("camera", Math.PI / 2, Math.PI / 3, 28, Vector3.Zero(), scene);';
 const MONSTER_ATLAS_CAMERA_AFTER = 'new ArcRotateCamera("camera", Math.PI / 2, Math.PI / 3, 21, Vector3.Zero(), scene);';
 const EXPECTED_ENGINEER_PATHS = [
@@ -293,10 +303,15 @@ function verifySupervisorCommit(source, supervisor) {
   if (manifest.supervisorPolicy.observerInjectionErrataCommit !== OBSERVER_INJECTION_ERRATA) {
     fail("manifest 锁定 E1 与可信常量不一致");
   }
+  if (manifest.supervisorPolicy.monsterAtlasCompositionErrataCommit !== MONSTER_ATLAS_COMPOSITION_ERRATA) {
+    fail("manifest 锁定 E2 与可信常量不一致");
+  }
   if (manifest.supervisorPolicy.singleObserverInjectionErrataCommitRequired !== true ||
       manifest.supervisorPolicy.observerInjectionErrataDirectChildOfLockedSupervisorRequired !== true ||
       manifest.supervisorPolicy.singleMonsterAtlasCompositionErrataCommitRequired !== true ||
-      manifest.supervisorPolicy.monsterAtlasCompositionErrataDirectChildOfObserverInjectionErrataRequired !== true) {
+      manifest.supervisorPolicy.monsterAtlasCompositionErrataDirectChildOfObserverInjectionErrataRequired !== true ||
+      manifest.supervisorPolicy.singleFramingInitializationErrataCommitRequired !== true ||
+      manifest.supervisorPolicy.framingInitializationErrataDirectChildOfMonsterAtlasCompositionErrataRequired !== true) {
     fail("监督勘误提交策略漂移");
   }
   if (!sameArray(sorted(manifest.supervisorPolicy.observerInjectionErrataChangedPaths), sorted(EXPECTED_OBSERVER_ERRATA_PATHS))) {
@@ -305,18 +320,30 @@ function verifySupervisorCommit(source, supervisor) {
   if (!sameArray(sorted(manifest.supervisorPolicy.monsterAtlasCompositionErrataChangedPaths), sorted(EXPECTED_MONSTER_ATLAS_ERRATA_PATHS))) {
     fail("monster atlas composition errata 路径集合漂移");
   }
+  if (!sameArray(sorted(manifest.supervisorPolicy.framingInitializationErrataChangedPaths), sorted(EXPECTED_FRAMING_INITIALIZATION_ERRATA_PATHS))) {
+    fail("framing initialization errata 路径集合漂移");
+  }
   if (JSON.stringify(manifest.supervisorPolicy.monsterAtlasCompositionCameraRadius) !== JSON.stringify({ from: 28, to: 21 })) {
     fail("monster atlas composition 相机半径漂移");
   }
-  verifyMonsterAtlasErrataContent();
+  if (JSON.stringify(manifest.supervisorPolicy.framingInitializationWaitPolicy) !== JSON.stringify({
+    initialReadyRequired: true,
+    perViewportMinimumNewRenderFrames: 3,
+    viewportDimensionsMustMatch: true,
+  })) {
+    fail("framing initialization 等待策略漂移");
+  }
+  verifyErrataContent();
   const commits = lines(gitText(supervisorRoot, ["rev-list", "--reverse", `${source}..${supervisor}`], true));
-  if (commits.length !== 3 || commits[0] !== LOCKED_SUPERVISOR ||
-      commits[1] !== OBSERVER_INJECTION_ERRATA || commits[2] !== supervisor) {
-    fail(`source→S→E1→E2 必须恰有三个监督提交: ${commits.join(", ") || "empty"}`);
+  if (commits.length !== 4 || commits[0] !== LOCKED_SUPERVISOR ||
+      commits[1] !== OBSERVER_INJECTION_ERRATA || commits[2] !== MONSTER_ATLAS_COMPOSITION_ERRATA ||
+      commits[3] !== supervisor) {
+    fail(`source→S→E1→E2→E3 必须恰有四个监督提交: ${commits.join(", ") || "empty"}`);
   }
   assertOnlyParent(supervisorRoot, LOCKED_SUPERVISOR, source, "S");
   assertOnlyParent(supervisorRoot, OBSERVER_INJECTION_ERRATA, LOCKED_SUPERVISOR, "E1");
-  assertOnlyParent(supervisorRoot, supervisor, OBSERVER_INJECTION_ERRATA, "E2");
+  assertOnlyParent(supervisorRoot, MONSTER_ATLAS_COMPOSITION_ERRATA, OBSERVER_INJECTION_ERRATA, "E2");
+  assertOnlyParent(supervisorRoot, supervisor, MONSTER_ATLAS_COMPOSITION_ERRATA, "E3");
   const changes = readNameStatus(gitBuffer(supervisorRoot, [
     "diff", "--name-status", "-z", "--find-renames", source, LOCKED_SUPERVISOR,
   ]));
@@ -367,7 +394,7 @@ function verifySupervisorCommit(source, supervisor) {
   if (errataViolations.length > 0) fail(`S→E1 监督勘误边界失败:\n${errataViolations.join("\n")}`);
 
   const atlasErrataChanges = readNameStatus(gitBuffer(supervisorRoot, [
-    "diff", "--name-status", "-z", "--find-renames", OBSERVER_INJECTION_ERRATA, supervisor,
+    "diff", "--name-status", "-z", "--find-renames", OBSERVER_INJECTION_ERRATA, MONSTER_ATLAS_COMPOSITION_ERRATA,
   ]));
   const atlasErrataActual = atlasErrataChanges.map((change) => change.paths[0]);
   const atlasErrataViolations = [];
@@ -388,32 +415,72 @@ function verifySupervisorCommit(source, supervisor) {
     if (!atlasErrataActual.includes(path)) atlasErrataViolations.push(`unchanged ${path} · E2 缺项`);
   }
   if (atlasErrataViolations.length > 0) fail(`E1→E2 监督勘误边界失败:\n${atlasErrataViolations.join("\n")}`);
+
+  const framingErrataChanges = readNameStatus(gitBuffer(supervisorRoot, [
+    "diff", "--name-status", "-z", "--find-renames", MONSTER_ATLAS_COMPOSITION_ERRATA, supervisor,
+  ]));
+  const framingErrataActual = framingErrataChanges.map((change) => change.paths[0]);
+  const framingErrataViolations = [];
+  if (framingErrataChanges.length !== EXPECTED_FRAMING_INITIALIZATION_ERRATA_PATHS.length) {
+    framingErrataViolations.push(`E3 路径数 ${framingErrataChanges.length} != ${EXPECTED_FRAMING_INITIALIZATION_ERRATA_PATHS.length}`);
+  }
+  for (const change of framingErrataChanges) {
+    if (change.status !== "M" || change.paths.length !== 1) {
+      framingErrataViolations.push(`${change.status} ${change.paths.join(" -> ")} · E3 只准四个普通 M`);
+    }
+    if (!EXPECTED_FRAMING_INITIALIZATION_ERRATA_PATHS.includes(change.paths[0])) {
+      framingErrataViolations.push(`${change.status} ${change.paths[0]} · E3 越界`);
+    } else {
+      verifyRegularFile(supervisorRoot, change.paths[0], framingErrataViolations);
+    }
+  }
+  for (const path of EXPECTED_FRAMING_INITIALIZATION_ERRATA_PATHS) {
+    if (!framingErrataActual.includes(path)) framingErrataViolations.push(`unchanged ${path} · E3 缺项`);
+  }
+  if (framingErrataViolations.length > 0) fail(`E2→E3 监督勘误边界失败:\n${framingErrataViolations.join("\n")}`);
 }
 
-function verifyMonsterAtlasErrataContent() {
+function verifyErrataContent() {
   const e1Manifest = JSON.parse(gitText(supervisorRoot, [
     "show", `${OBSERVER_INJECTION_ERRATA}:acceptance/iterations/${TASK_ID}/manifest.json`,
   ]));
-  const { supervisorPolicy: currentPolicy, ...currentLockedBody } = manifest;
+  const e2Manifest = JSON.parse(gitText(supervisorRoot, [
+    "show", `${MONSTER_ATLAS_COMPOSITION_ERRATA}:acceptance/iterations/${TASK_ID}/manifest.json`,
+  ]));
+  const { supervisorPolicy: e2Policy, ...e2LockedBody } = e2Manifest;
   const { supervisorPolicy: e1Policy, ...e1LockedBody } = e1Manifest;
-  if (JSON.stringify(currentLockedBody) !== JSON.stringify(e1LockedBody)) {
+  if (JSON.stringify(e2LockedBody) !== JSON.stringify(e1LockedBody)) {
     fail("E2 不得修改 manifest 的业务或验收尺子");
   }
   for (const [key, value] of Object.entries(e1Policy)) {
-    if (JSON.stringify(currentPolicy[key]) !== JSON.stringify(value)) {
+    if (JSON.stringify(e2Policy[key]) !== JSON.stringify(value)) {
       fail(`E2 不得改写 E1 supervisorPolicy: ${key}`);
     }
   }
 
   const e1Browser = gitText(supervisorRoot, ["show", `${OBSERVER_INJECTION_ERRATA}:${BROWSER_EVIDENCE_PATH}`]);
-  const currentBrowser = readFileSync(resolve(supervisorRoot, BROWSER_EVIDENCE_PATH), "utf8").trimEnd();
+  const e2Browser = gitText(supervisorRoot, ["show", `${MONSTER_ATLAS_COMPOSITION_ERRATA}:${BROWSER_EVIDENCE_PATH}`]);
   const occurrences = e1Browser.split(MONSTER_ATLAS_CAMERA_BEFORE).length - 1;
   if (occurrences !== 1 || e1Browser.includes(MONSTER_ATLAS_CAMERA_AFTER)) {
     fail("E1 八怪图鉴相机锚点不唯一");
   }
   const expectedBrowser = e1Browser.replace(MONSTER_ATLAS_CAMERA_BEFORE, MONSTER_ATLAS_CAMERA_AFTER);
-  if (currentBrowser !== expectedBrowser) {
+  if (e2Browser !== expectedBrowser || sha256Text(e2Browser) !== E2_BROWSER_SHA256) {
     fail("E2 browser evidence 除八怪图鉴相机 28→21 外存在其他改动");
+  }
+
+  const { supervisorPolicy: currentPolicy, ...currentLockedBody } = manifest;
+  if (JSON.stringify(currentLockedBody) !== JSON.stringify(e2LockedBody)) {
+    fail("E3 不得修改 manifest 的业务或验收尺子");
+  }
+  for (const [key, value] of Object.entries(e2Policy)) {
+    if (JSON.stringify(currentPolicy[key]) !== JSON.stringify(value)) {
+      fail(`E3 不得改写 E2 supervisorPolicy: ${key}`);
+    }
+  }
+  const currentBrowser = readFileSync(resolve(supervisorRoot, BROWSER_EVIDENCE_PATH), "utf8").trimEnd();
+  if (sha256Text(currentBrowser) !== E3_BROWSER_SHA256) {
+    fail("E3 browser evidence 不等于锁定的 framing 初始化修复");
   }
 }
 
@@ -582,6 +649,7 @@ function readJson(path) {
 }
 function sorted(value) { return [...value].sort(); }
 function sameArray(left, right) { return JSON.stringify(left) === JSON.stringify(right); }
+function sha256Text(value) { return createHash("sha256").update(value).digest("hex"); }
 function lines(text) { return text.split("\n").filter(Boolean); }
 function gitText(cwd, commandArgs, allowEmpty = false) {
   const result = gitResult(cwd, commandArgs, [0]);
