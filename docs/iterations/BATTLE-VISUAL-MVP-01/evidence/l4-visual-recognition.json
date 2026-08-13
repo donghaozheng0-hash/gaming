@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "taskId": "BATTLE-VISUAL-MVP-01",
+  "review": "L4_VISUAL_RECOGNITION_MOBILE",
+  "status": "PASS",
+  "blockingFindings": [],
+  "sourceCommit": "d772c1c8532638ff8e313c7044aa9ead398f3af6",
+  "supervisorCommit": "a48bad81751e8d2b49ede0c37f0818644b2d558d",
+  "supervisorTree": "3a9184990eeeaa12c4733ecdce3d9bdedd9f1b6b",
+  "engineerCommit": "f2c0530b21a7d8a50bdf50199420bf41b8ba3158",
+  "engineerTree": "84f27197a00f770bcd604fee6fddf26f0bbe3ef5",
+  "screenshotsReviewed": 14,
+  "actualGameplayScreenshots": 12,
+  "supervisorHarnessScreenshots": 2,
+  "checks": {
+    "parchmentNegativeSpaceAndStrongInkStrokes": true,
+    "backgroundSubordinateToCombatInformation": true,
+    "eightMonsterSilhouettesRecognizableWithoutLabels": true,
+    "portraitBattleReadableWithoutZoom": true,
+    "fiveElementsUseColorAndShape": true,
+    "guardianCoreThreeStatesReadable": true,
+    "desktopPortraitLandscapeBattlefieldComplete": true,
+    "landscapeRuneCardsDoNotCoverBattlefield": true,
+    "topPersistentPanelsBelowTenPercent": true,
+    "screenshotHashesMatch": 14,
+    "webgl2ProductionJourneys": true,
+    "browserErrorCount": 0
+  },
+  "comparisonToRejectedCandidate": {
+    "previousMonsterAtlasForegroundPixels": 6118,
+    "acceptedMonsterAtlasForegroundPixels": 17617,
+    "foregroundPixelMultiplier": 2.88,
+    "previousVisualBlockersClosed": 3
+  },
+  "nonBlockingFindings": [
+    {
+      "id": "BATTLE-VISUAL-MVP-01-NB-02",
+      "finding": "Dense waves can temporarily merge several silhouettes into one ink mass at route turns.",
+      "reasonNotBlocking": "Route direction, enemy pressure and leak risk remain readable, while all eight production-factory silhouettes are independently recognizable in the disclosed atlas.",
+      "followUp": "Revisit crowd separation when final monster assets and motion language are authored."
+    }
+  ],
+  "platformClaim": "MOBILE_BROWSER_PREVALIDATED",
+  "platformComplete": false,
+  "wechatDevtoolsExecuted": false,
+  "realDeviceExecuted": false
+}

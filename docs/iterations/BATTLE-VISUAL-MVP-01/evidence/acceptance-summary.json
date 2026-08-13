@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "taskId": "BATTLE-VISUAL-MVP-01",
+  "displayMilestone": "Battle Visual MVP 01",
+  "status": "TECHNICAL_ACCEPTANCE_PASS",
+  "technicalAcceptancePass": true,
+  "platformAcceptancePass": false,
+  "releaseAuthorized": false,
+  "authorizedActions": [],
+  "notAuthorizedActions": [
+    "push any branch",
+    "create a pull request",
+    "merge main",
+    "create a release tag"
+  ],
+  "archivePolicy": {
+    "changedPathCount": 25,
+    "supervisorStatusFilesAppendOnly": [
+      "docs/PROJECT_BRAIN.md",
+      "docs/CODEX_TASKS.md",
+      "docs/TECH_DEBT.md",
+      "docs/WORKFLOW.md"
+    ],
+    "newAcceptanceRecord": "docs/iterations/BATTLE-VISUAL-MVP-01/ACCEPTANCE.md",
+    "evidenceRoot": "docs/iterations/BATTLE-VISUAL-MVP-01/evidence",
+    "evidenceFileCount": 20,
+    "lockedSupervisorArtifactsChanged": 0,
+    "businessSourcePathsChanged": 0,
+    "engineerChangesToSupervisorFiles": 0
+  },
+  "bindings": {
+    "sourceCommit": "d772c1c8532638ff8e313c7044aa9ead398f3af6",
+    "supervisorChain": [
+      {"commit": "ce1edf6dcfb1f8efa9155c9113a1a669a9f52626", "tree": "be9d7154237e2b90d849a19c0a928dbe69ce3656"},
+      {"commit": "622526259a41c26e3b1f8232861baab9ffb2b43a", "tree": "fcbae390a208eb4e5dcbc59f16db02b5880a5748"},
+      {"commit": "e22ac1e2f5bd269253f70fba4ea21451e80ffbdf", "tree": "ebac8b63f8a9bcffba35e6f89656eb1ab3a6e935"},
+      {"commit": "06cfce5f8991ca93392ad4372474016b7b16b448", "tree": "c9bd2155123dd3fed3f917809a669d046dc8314a"},
+      {"commit": "a48bad81751e8d2b49ede0c37f0818644b2d558d", "tree": "3a9184990eeeaa12c4733ecdce3d9bdedd9f1b6b"}
+    ],
+    "supervisorCommit": "a48bad81751e8d2b49ede0c37f0818644b2d558d",
+    "supervisorTree": "3a9184990eeeaa12c4733ecdce3d9bdedd9f1b6b",
+    "engineerCommit": "f2c0530b21a7d8a50bdf50199420bf41b8ba3158",
+    "engineerTree": "84f27197a00f770bcd604fee6fddf26f0bbe3ef5"
+  },
+  "evidence": {
+    "contractSha256": "183e00f46f187b1d856a0b14d4ee94788730a1a912439f223d4f057d10b246e7",
+    "manifestSha256": "e38891ddae6310de9c587fd6f1a68f3e15eb71da8a9040203d85e6d5c69fcb92",
+    "lockedSupervisorReportDraftSha256": "f306e91b4e48a7628964214b7396ea9d332786f048eaa0a033d7422db9cca34d",
+    "engineerGateSha256": "0241d4d623f8b2d549402c8185f4b3641f8feea9f03fddcb97cf1c59ea6e8f95",
+    "browserEvidenceSha256": "4642514ca6e3b7e5c40cb93994a0201d2da3ca4de51569f89b808b5686ba2e9b",
+    "l4CorrectnessLifecycleSha256": "51d63af5dcf1960da539d778613e13c216e6b1c62610f7d38afd4886ec09558e",
+    "l4ScopeAntiFakeSha256": "07e66361fcf9c01fcb7926a1133aede9bd822f03f5869fa89c1e297d15a0cdfd",
+    "l4VisualRecognitionSha256": "048bf3806844d548b88af2d434b1210bb9df08c2c0968bda845a00e581ce411d",
+    "browserPngCount": 14,
+    "actualGameplayPngCount": 12,
+    "supervisorHarnessPngCount": 2,
+    "browserPngHashesMatched": "14/14",
+    "screenshotSha256": {
+      "actual-desktop-prep-atmosphere.png": "a1163e6839a22d142b0a48d70f4b4734e42697f2ab6f2631e04db739d81ca754",
+      "actual-desktop-combat-archetypes.png": "1f88bf23b715948713ef2bc94f52bc8a085920748757b55de6f83106bd7f20b0",
+      "actual-desktop-element-effect-live.png": "90e8cd7a1560c0fa4a66184feb8725d13beab9efeecde95f992fde5dee657a28",
+      "actual-desktop-core-critical.png": "f0bdb4fe3bf15445f0e7e3ff9ee968864e8ce3f3a5129a9f38e7c6e795cc0ad9",
+      "actual-portrait-prep-atmosphere.png": "f156e0aaf6931fe3becb789c7c979280f103ea7bb191ea2c88af5bcd67dba312",
+      "actual-portrait-combat-archetypes.png": "965fc862fdbb3329c561605231872381a1fe3601dea57e5d92e0f49a70ca90ae",
+      "actual-portrait-element-effect-live.png": "612de5ebbc57e2ddbfc1dc557d9513422b3e189469d90a5eded956c72fc0e2c7",
+      "actual-portrait-core-critical.png": "d328210e2e17297e08a172f01dd4b5c9ae2c00b0372ce5ed3be3105262e91420",
+      "actual-portrait-lingji-open.png": "1bd97871181dcd908fa9b1d114abeb8770490df24a6468f933251baef39929da",
+      "actual-portrait-draw-overlay.png": "423813a2589c11fc7df0d62cf20775ded020e990eb88ed0cf966428e360d022f",
+      "actual-landscape-combat-after-rotate.png": "b083076bee0082a1424396cb8f4ac3bbf027132d7336c8da62aa108a2226e7b9",
+      "actual-landscape-core-critical-after-rotate.png": "f7e80db34d31e8ab344ce2b249e4e9926e1b5cdc499a38b4e94f9e10a231e19a",
+      "harness-monster-atlas-8.png": "10b8e78337f6c12dd407f919adb2b4974439509e4fba23237dd3f6b2a2fe37a4",
+      "harness-element-core-atlas.png": "fb50f973b54ac36481f2edd8e5e24319b16faabc95dc4c5ca971e3c1550cb885"
+    }
+  },
+  "results": {
+    "roleBoundary": "PASS",
+    "engineerChangedPaths": "11/11 exact allowlist; 4 added and 7 modified",
+    "supervisorFilesChangedByEngineer": 0,
+    "incrementalTests": "14/14",
+    "priorRegression": "124/124",
+    "fullRegression": "138/138",
+    "engineerGateStages": "16/16",
+    "balanceIsolationConfigTypescriptBuild": "PASS",
+    "browserScreenshots": "14/14 PASS",
+    "actualGameplayScreenshots": "12/12 PASS",
+    "supervisorHarnessScreenshots": "2/2 PASS",
+    "fixedSeedFramingAndResize": "3 seeds x 4 viewports PASS",
+    "topPersistentPanelsMaximumAreaRatio": "PASS <= 10%",
+    "webgl2": "PASS",
+    "consolePageRequestHttpErrors": 0,
+    "l4CorrectnessLifecycle": "PASS",
+    "l4ScopeAntiFake": "PASS",
+    "l4VisualRecognition": "PASS",
+    "temporaryResourcesRemaining": 0
+  },
+  "platformBoundary": {
+    "target": "WECHAT_MINIGAME",
+    "claim": "MOBILE_BROWSER_PREVALIDATED",
+    "platformComplete": false,
+    "wechatDevtoolsExecuted": false,
+    "realDeviceExecuted": false,
+    "realWechatLoginExecuted": false,
+    "automatedFinalAcceptancePass": false
+  },
+  "nonBlockingFindings": [
+    "Dense monster groups can temporarily merge into an ink mass at route turns.",
+    "WeChat DevTools and real-device frame-time, draw-call and memory validation remain required."
+  ],
+  "remaining": [
+    "product-owner approval is required before any GitHub push",
+    "pull request creation, main merge and release tagging require separate approval",
+    "final art, multiple-map runtime and WeChat platform acceptance remain future iterations"
+  ]
+}

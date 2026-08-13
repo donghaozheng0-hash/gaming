@@ -162,3 +162,10 @@
 - 工程 I `9206219a75a74d913c85c01730bbda0859b7576a` 已完成：启动、本地登录、主界面与现有无限爬塔真实入口连通；施工 diff 恰为 6 个白名单路径，监督文件零改。
 - UI 8/8、前序 116/116、全量 124/124、16 阶段工程门、12 张浏览器证据与三路 L4 均 PASS。
 - 状态：`TECHNICAL_ACCEPTANCE_PASS / USER_RELEASE_APPROVED / PUSH_ONLY`。仅批准推送 `codex/ui-mvp-01-release`；PR、`main` 合并、tag 与微信平台验收均未授权。产品反馈“画面偏素”转入下一游戏内视觉迭代，登录 UI 延后统一精修。
+
+## BATTLE-VISUAL-MVP-01 · 游戏内水墨视觉纵切片
+
+- 状态：`TECHNICAL_ACCEPTANCE_PASS / READY_FOR_USER_RELEASE_APPROVAL`。
+- 工程 I `f2c0530` 精确修改 11 个白名单路径（4A+7M），监督文件零改；14/14 增量、124/124 前序、138/138 全量、16/16 工程门均 PASS。
+- 12 张真实游戏与 2 张 production factory/renderer 图鉴、三 seed 四视口 framing、WebGL2/零错误和三路 L4 全绿。
+- 仅完成首张水墨战场纵切片与视觉雏形；多地图运行时、最终资产、微信开发者工具/真机性能均未完成。发布前禁止 push、PR、`main` 合并与 tag。

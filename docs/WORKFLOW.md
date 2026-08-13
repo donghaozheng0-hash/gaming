@@ -130,3 +130,10 @@ Next Codex task:
 - 独立复核：fresh-checkout 16/16、UI 8/8、前序 116/116、全量 124/124、12/12 浏览器证据与三路 L4 全绿。
 - 平台结论严格为 `MOBILE_BROWSER_PREVALIDATED`；微信开发者工具、真机与真实微信登录未执行。
 - 本地归档不等于发布授权。产品负责人批准前禁止 push、PR、`main` 合并与 tag；债 #8 已登记且不阻断本批。
+
+## 2026-08-13 · BATTLE-VISUAL-MVP-01 技术验收归档
+
+- 可信链：source `d772c1c` → supervisor S/E1/E2/E3/E4 → engineer I `f2c0530`；每段单亲，I 恰改 11 个工程路径，监督交集为 0。
+- E1–E4 只修正监督探针打包、图鉴构图、framing 新帧等待与五行 glyph 比较器；业务目标、工程白名单和验收阈值未放宽。
+- 工程门 16/16、全量 138/138、14/14 浏览器图、三个 L4 语义门全部 PASS；证据归档明确区分 12 张 actual-game 与 2 张 supervisor harness。
+- 平台结论严格为 `MOBILE_BROWSER_PREVALIDATED`。本地 V 归档不授权任何 outward action；产品负责人批准前禁止 push、PR、`main` 合并与 tag。
