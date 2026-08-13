@@ -1,0 +1,37 @@
+# BATTLE-VISUAL-MVP-01 开工监督报告
+
+状态：`SPEC_LOCKED / READY_FOR_ENGINEERING`
+
+## 已确认事实
+
+- 唯一 source 为已推送 UI-MVP-01 release `d772c1c8532638ff8e313c7044aa9ead398f3af6`；当前文档不表示已施工或已验收。
+- 当前 production：宣纸为纯色 Ground、路线为黑色 Tube、符位为彩色圆柱、阵眼为 Torus/Sphere、八怪共用球体换色；真实位图/模型/纹理资产目录为空。
+- T7.0 已锁定八怪解剖规格并有程序化 styleboard，但 production renderer 尚未采用。
+- T8 已锁定手机完整战场和三种路径；`render.gate` 要求 production scene NullEngine-safe，故本批禁 DOM/`DynamicTexture`。
+- 当前无限波次自然覆盖五类怪，其余 split/elite/boss 不可通过改波次摆拍；必须由监督者临时 harness 调同一 production factory 补图鉴证据。
+- `visual.json` 中仍有描述性而非可解析颜色；新 renderer 必须读取新增的专用可解析 token，或在既有字段被正式迁移时同步严格校验，绝不能把描述词直接交给 Babylon 或静默兜底。
+
+## 用户锁定裁定
+
+- 首批可交付一张“云山符境”和一条主展示路径，但不能把一套地图、一条路线或一套阻隔锁成最终架构。
+- 长期地图以“地图族 × 路径拓扑 × 阻隔布局 × 五行地脉 × 特殊层规则”正交组合；四级阻隔、版本化 `mapGenVersion`、独立 RNG 域、复杂度上限和模拟后锁数值均已写入地图方向。
+- 本批只实现一级纯视觉阻隔；不做多地图调度、地脉、机关、深度进阶或数值。
+- 顶部左右常驻信息牌须紧凑，合计不超过 viewport `10%`，不得分散战斗注意力。
+
+## 派工边界
+
+- taskId：`BATTLE-VISUAL-MVP-01`。
+- 工程 exact allowlist：11 路径；四个新渲染模块加七个现有接线/配置/CSS 路径。
+- 所有玩法、地图/无限配置、战斗效果、framing、UI TypeScript、壳层、依赖与资产均禁止修改。
+- 证据目标：增量 `14/14`、既有 `124/124`、全量 `138/138` 和 production build 的 14 张主图（12 张 actual-game + 2 张明确标记的 production-renderer harness）；另以 seed `1/2/8` 的 production framing proof 覆盖三拓扑与四段 resize。仅可得出 `MOBILE_BROWSER_PREVALIDATED`。
+
+## 派工前状态
+
+- [x] 用户批准视觉纵切片与长期地图宪法。
+- [x] 目标、非目标、22 条红线、工程派工和监督验收顺序已锁定。
+- [x] 监督 contract/manifest/gate 与本七份文档完成首轮交叉校验；锁定提交前仍须通过独立终审。
+- [x] source 负向增量门精确 `14/14` 失败；既有回归 `124/124` 与 balance/isolation/config/TypeScript/build 全绿。
+- [ ] 唯一 supervisor 提交 `S` 建立并确认 clean。
+- [ ] 从 S 建立独立 engineer worktree 后才可施工。
+
+发布仍未授权：禁止 push、PR、merge、tag 或修改 `main`。

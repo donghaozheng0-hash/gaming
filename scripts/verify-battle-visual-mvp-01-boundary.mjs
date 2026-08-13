@@ -1,0 +1,487 @@
+#!/usr/bin/env node
+/** BATTLE-VISUAL-MVP-01 可信角色边界门。必须从锁定 supervisor worktree 运行。 */
+import { existsSync, lstatSync, readFileSync, realpathSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const TASK_ID = "BATTLE-VISUAL-MVP-01";
+const LOCKED_SOURCE = "d772c1c8532638ff8e313c7044aa9ead398f3af6";
+const EXPECTED_ENGINEER_PATHS = [
+  "src/app/babylon.ts",
+  "src/config/ConfigService.ts",
+  "src/config/schema/visual.ts",
+  "src/config/visual.json",
+  "src/render/battleScene.ts",
+  "src/render/combatLayer.ts",
+  "src/render/elementGlyphs.ts",
+  "src/render/inkBattlefield.ts",
+  "src/render/inkGeometry.ts",
+  "src/render/monsterInkView.ts",
+  "src/style.css",
+];
+const EXPECTED_ADDED_PATHS = [
+  "src/render/elementGlyphs.ts",
+  "src/render/inkBattlefield.ts",
+  "src/render/inkGeometry.ts",
+  "src/render/monsterInkView.ts",
+];
+const EXPECTED_TRUSTED_SUPERVISOR_PATHS = [
+  "acceptance/contracts.json",
+  `acceptance/iterations/${TASK_ID}/contract.json`,
+  `acceptance/iterations/${TASK_ID}/manifest.json`,
+  "docs/DESIGN_RULINGS.md",
+  `docs/briefs/${TASK_ID}.md`,
+  `docs/iterations/${TASK_ID}/PROJECT_BOOK.md`,
+  `docs/iterations/${TASK_ID}/MAP_SYSTEM_DIRECTION.md`,
+  `docs/iterations/${TASK_ID}/REDLINES.md`,
+  `docs/iterations/${TASK_ID}/DISPATCH.md`,
+  `docs/iterations/${TASK_ID}/SUPERVISOR_MANUAL.md`,
+  `docs/iterations/${TASK_ID}/SUPERVISOR_REPORT_DRAFT.md`,
+  `scripts/verify-battle-visual-mvp-01-boundary.mjs`,
+  `scripts/battle-visual-mvp-01-quality-gate.mjs`,
+  `scripts/battle-visual-mvp-01-browser-evidence.mjs`,
+  "tests/battle.visual.mvp.gate.test.ts",
+];
+const EXPECTED_MODIFIED_SUPERVISOR_PATHS = [
+  "acceptance/contracts.json",
+  "docs/DESIGN_RULINGS.md",
+];
+const EXPECTED_ADDED_SUPERVISOR_PATHS = EXPECTED_TRUSTED_SUPERVISOR_PATHS.filter(
+  (path) => !EXPECTED_MODIFIED_SUPERVISOR_PATHS.includes(path),
+);
+const EXPECTED_PROTECTED_PREFIXES = [
+  ".agents/",
+  ".claude/",
+  ".codex/",
+  ".github/",
+  "acceptance/",
+  "docs/",
+  "scripts/",
+  "tests/",
+  "src/debug/",
+  "src/game/",
+  "src/ui/",
+];
+const EXPECTED_PROTECTED_EXACT_PATHS = [
+  ".gitignore",
+  "AGENTS.md",
+  "CLAUDE.md",
+  "index.html",
+  "package.json",
+  "package-lock.json",
+  "tsconfig.json",
+  "vite.config.ts",
+  "vitest.config.ts",
+  "src/main.ts",
+  "src/app/AppShellController.ts",
+  "src/app/BabylonApp.ts",
+  "src/app/InfiniteGameRuntime.ts",
+  "src/app/LocalInfiniteProgressStore.ts",
+  "src/app/LocalPlayerSessionStore.ts",
+  "src/config/maps.json",
+  "src/config/infinite.json",
+  "src/config/balance.json",
+  "src/config/cultivation.json",
+  "src/config/dungeons.json",
+  "src/config/economy.json",
+  "src/config/fatigue.json",
+  "src/config/fusion.json",
+  "src/config/levels.json",
+  "src/config/monsters.json",
+  "src/config/progression.json",
+  "src/config/runes.json",
+  "src/config/waves.json",
+  "src/config/index.ts",
+  "src/config/schema/index.ts",
+  "src/config/schema/balance.ts",
+  "src/config/schema/common.ts",
+  "src/config/schema/cultivation.ts",
+  "src/config/schema/dungeons.ts",
+  "src/config/schema/economy.ts",
+  "src/config/schema/fatigue.ts",
+  "src/config/schema/fusion.ts",
+  "src/config/schema/infinite.ts",
+  "src/config/schema/levels.ts",
+  "src/config/schema/maps.ts",
+  "src/config/schema/monsters.ts",
+  "src/config/schema/progression.ts",
+  "src/config/schema/runes.ts",
+  "src/config/schema/waves.ts",
+  "src/render/battlefieldFraming.ts",
+  "src/render/combatEffects.ts",
+  "src/render/mapping.ts",
+];
+const supervisorRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const manifestPath = resolve(supervisorRoot, `acceptance/iterations/${TASK_ID}/manifest.json`);
+const contractPath = resolve(supervisorRoot, `acceptance/iterations/${TASK_ID}/contract.json`);
+const manifest = readJson(manifestPath);
+const contract = readJson(contractPath);
+const args = parseArgs(process.argv.slice(2));
+
+if (args.target === undefined) {
+  fail("用法: verify-battle-visual-mvp-01-boundary.mjs --target <engineer-worktree> [--expected-head <sha>] [--expected-tree <sha>]");
+}
+verifyLockedPackageShape();
+assertClean(supervisorRoot, "supervisor", false);
+assertNoReplaceRefs(supervisorRoot, "supervisor");
+for (const path of manifest.trustedSupervisorFiles) assertRegularFile(supervisorRoot, path);
+
+const sourceCommit = gitText(supervisorRoot, ["rev-parse", "--verify", `${manifest.sourceCommit}^{commit}`]);
+const supervisorCommit = gitText(supervisorRoot, ["rev-parse", "HEAD"]);
+const supervisorTree = gitText(supervisorRoot, ["rev-parse", "HEAD^{tree}"]);
+verifySupervisorCommit(sourceCommit, supervisorCommit);
+
+const target = realpathSync(resolve(args.target));
+const targetTop = realpathSync(gitText(target, ["rev-parse", "--show-toplevel"]));
+if (target !== targetTop) fail("target 必须是 engineer worktree 顶层");
+if (target === realpathSync(supervisorRoot)) fail("target 不得与 supervisor worktree 相同");
+assertNoReplaceRefs(target, "engineer");
+assertClean(target, "engineer", true);
+
+const origin = gitText(target, ["config", "--get", "remote.origin.url"]);
+if (origin !== manifest.repository.origin) fail(`origin 不匹配: ${origin}`);
+const supervisorOrigin = gitText(supervisorRoot, ["config", "--get", "remote.origin.url"]);
+if (supervisorOrigin !== origin) fail(`supervisor/engineer origin 不一致: ${supervisorOrigin} != ${origin}`);
+const branchResult = gitResult(target, ["symbolic-ref", "--quiet", "--short", "HEAD"], [0, 1]);
+const branch = branchResult.status === 0 ? branchResult.stdout.trim() : "(detached)";
+if (manifest.repository.forbiddenBranches.includes(branch)) fail(`禁止在集成分支施工: ${branch}`);
+
+const engineerCommit = gitText(target, ["rev-parse", "HEAD"]);
+const engineerTree = gitText(target, ["rev-parse", "HEAD^{tree}"]);
+if (args.expectedHead !== undefined && engineerCommit !== args.expectedHead) {
+  fail(`engineer HEAD 漂移: ${engineerCommit} != ${args.expectedHead}`);
+}
+if (args.expectedTree !== undefined && engineerTree !== args.expectedTree) {
+  fail(`engineer tree 漂移: ${engineerTree} != ${args.expectedTree}`);
+}
+const commits = lines(gitText(target, ["rev-list", "--reverse", `${supervisorCommit}..${engineerCommit}`], true));
+if (commits.length !== 1 || commits[0] !== engineerCommit) {
+  fail(`S→I 必须恰有一个工程提交: ${commits.join(", ") || "empty"}`);
+}
+assertOnlyParent(target, engineerCommit, supervisorCommit, "I");
+if (gitResult(target, ["merge-base", "--is-ancestor", sourceCommit, engineerCommit], [0, 1]).status !== 0) {
+  fail("source 不是 engineer HEAD 祖先");
+}
+
+const changes = readNameStatus(gitBuffer(target, [
+  "diff", "--name-status", "-z", "--find-renames", "--find-copies-harder", supervisorCommit, engineerCommit,
+]));
+if (changes.length === 0) fail("S→I 工程 diff 为空");
+const allowed = new Set(manifest.engineerAllowedPaths);
+const actual = new Set();
+const violations = [];
+for (const change of changes) {
+  if (!/^[AM]$/.test(change.status)) {
+    violations.push(`${change.status} ${change.paths.join(" -> ")} · 只准普通 A/M，禁止 rename/copy/delete/type/mode 变更`);
+  }
+  for (const path of change.paths) {
+    actual.add(path);
+    if (!allowed.has(path)) violations.push(`${change.status} ${path} · 不在 11 路径 allowlist`);
+    else verifyRegularFile(target, path, violations);
+  }
+}
+for (const path of manifest.requiredChangedPaths) if (!actual.has(path)) violations.push(`unchanged ${path} · 必须形成真实 diff`);
+for (const path of actual) if (!manifest.requiredChangedPaths.includes(path)) violations.push(`unexpected ${path}`);
+for (const path of manifest.requiredAddedPaths) {
+  if (!changes.some((item) => item.status === "A" && item.paths[0] === path)) violations.push(`not-added ${path}`);
+}
+for (const path of manifest.requiredModifiedPaths) {
+  if (!changes.some((item) => item.status === "M" && item.paths[0] === path)) violations.push(`not-modified ${path}`);
+}
+for (const path of manifest.requiredDeliverables) {
+  const absolute = resolve(target, path);
+  if (!existsSync(absolute)) violations.push(`missing ${path}`);
+  else if (readFileSync(absolute, "utf8").trim().length < 120) violations.push(`placeholder ${path}`);
+}
+verifyProtectedPaths(target, supervisorCommit, engineerCommit);
+scanAddedText(target, supervisorCommit, engineerCommit, violations);
+if (violations.length > 0) fail(`${TASK_ID} 工程边界失败:\n${violations.join("\n")}`);
+
+console.log(`✓ PASS · ${TASK_ID} role boundary`);
+console.log(`  source: ${sourceCommit}`);
+console.log(`  supervisor: ${supervisorCommit}`);
+console.log(`  supervisorTree: ${supervisorTree}`);
+console.log(`  engineer: ${engineerCommit}`);
+console.log(`  engineerTree: ${engineerTree}`);
+console.log(`  branch: ${branch}`);
+for (const path of [...actual].sort()) console.log(`  - ${path}`);
+
+function verifyLockedPackageShape() {
+  if (manifest.taskId !== TASK_ID || contract.taskId !== TASK_ID) fail("taskId 漂移");
+  if (manifest.status !== "SPEC_LOCKED" || contract.status !== "SPEC_LOCKED") fail("监督包尚未锁定");
+  if (manifest.sourceCommit !== LOCKED_SOURCE || contract.sourceCommit !== LOCKED_SOURCE) fail("source 未绑定批准的 UI-MVP-01 release");
+  assertUniqueStringArray(manifest.trustedSupervisorFiles, "trustedSupervisorFiles");
+  assertUniqueStringArray(manifest.engineerAllowedPaths, "engineerAllowedPaths");
+  assertUniqueStringArray(manifest.requiredChangedPaths, "requiredChangedPaths");
+  assertUniqueStringArray(manifest.requiredAddedPaths, "requiredAddedPaths");
+  assertUniqueStringArray(manifest.requiredModifiedPaths, "requiredModifiedPaths");
+  assertUniqueStringArray(manifest.requiredDeliverables, "requiredDeliverables");
+  assertUniqueStringArray(manifest.protectedPrefixes, "protectedPrefixes");
+  assertUniqueStringArray(manifest.protectedExactPaths, "protectedExactPaths");
+  for (const path of [
+    ...manifest.trustedSupervisorFiles,
+    ...manifest.engineerAllowedPaths,
+    ...manifest.requiredChangedPaths,
+    ...manifest.requiredAddedPaths,
+    ...manifest.requiredModifiedPaths,
+    ...manifest.requiredDeliverables,
+    ...manifest.protectedPrefixes,
+    ...manifest.protectedExactPaths,
+  ]) assertSafeRepositoryPath(path);
+  if (!sameArray(sorted(manifest.trustedSupervisorFiles), sorted(EXPECTED_TRUSTED_SUPERVISOR_PATHS))) {
+    fail("trustedSupervisorFiles 与批准监督包不一致");
+  }
+  if (manifest.trustedSupervisorFiles.length !== 15) fail("可信监督文件必须精确 15 个");
+  if (!sameArray(sorted(manifest.protectedPrefixes), sorted(EXPECTED_PROTECTED_PREFIXES)) ||
+      !sameArray(sorted(manifest.protectedExactPaths), sorted(EXPECTED_PROTECTED_EXACT_PATHS))) {
+    fail("protectedPrefixes/protectedExactPaths 与批准红线不一致");
+  }
+  if (!sameArray(sorted(manifest.engineerAllowedPaths), sorted(EXPECTED_ENGINEER_PATHS))) {
+    fail("engineerAllowedPaths 与批准的 11 路径不一致");
+  }
+  if (!sameArray(sorted(manifest.requiredAddedPaths), sorted(EXPECTED_ADDED_PATHS))) {
+    fail("requiredAddedPaths 与批准的 4 个新增模块不一致");
+  }
+  if (manifest.engineerAllowedPaths.length !== 11) fail(`engineer allowlist ${manifest.engineerAllowedPaths.length} != 11`);
+  if (manifest.requiredAddedPaths.length !== 4 || manifest.requiredModifiedPaths.length !== 7) {
+    fail(`工程状态必须为 4A+7M，实际 ${manifest.requiredAddedPaths.length}A+${manifest.requiredModifiedPaths.length}M`);
+  }
+  const allowed = sorted(manifest.engineerAllowedPaths);
+  if (!sameArray(allowed, sorted(manifest.requiredChangedPaths))) fail("requiredChangedPaths 必须精确等于 engineerAllowedPaths");
+  if (!sameArray(allowed, sorted([...manifest.requiredAddedPaths, ...manifest.requiredModifiedPaths]))) {
+    fail("requiredAddedPaths + requiredModifiedPaths 必须精确分割 11 路径 allowlist");
+  }
+  const hardForbidden = [
+    "src/render/battlefieldFraming.ts",
+    "src/render/combatEffects.ts",
+    "src/ui/BattleInteractionUI.ts",
+    "src/ui/InfiniteRunUI.ts",
+    "src/config/maps.json",
+    "src/config/infinite.json",
+  ];
+  for (const path of hardForbidden) if (allowed.includes(path)) fail(`manifest 误授权红线路径: ${path}`);
+  for (const path of allowed) {
+    if (path.startsWith("src/game/") || path.startsWith("docs/") || path.startsWith("acceptance/") ||
+        path.startsWith("tests/") || path.startsWith("scripts/")) fail(`manifest 误授权保护路径: ${path}`);
+  }
+  if (!manifest.repository || typeof manifest.repository.origin !== "string" ||
+      !Array.isArray(manifest.repository.forbiddenBranches)) fail("repository policy 非法");
+}
+
+function verifySupervisorCommit(source, supervisor) {
+  const commits = lines(gitText(supervisorRoot, ["rev-list", "--reverse", `${source}..${supervisor}`], true));
+  if (commits.length !== 1 || commits[0] !== supervisor) {
+    fail(`source→S 必须恰有一个监督提交: ${commits.join(", ") || "empty"}`);
+  }
+  assertOnlyParent(supervisorRoot, supervisor, source, "S");
+  const changes = readNameStatus(gitBuffer(supervisorRoot, [
+    "diff", "--name-status", "-z", "--find-renames", source, supervisor,
+  ]));
+  const trusted = new Set(manifest.trustedSupervisorFiles);
+  const actual = new Set();
+  const violations = [];
+  for (const change of changes) {
+    if (!/^[AM]$/.test(change.status)) {
+      violations.push(`${change.status} ${change.paths.join(" -> ")} · supervisor 只准普通 A/M`);
+    }
+    for (const path of change.paths) {
+      actual.add(path);
+      if (!trusted.has(path)) violations.push(`${change.status} ${path} · 非可信监督文件`);
+      else verifyRegularFile(supervisorRoot, path, violations);
+    }
+  }
+  for (const path of trusted) if (!actual.has(path)) violations.push(`unchanged ${path} · 监督包缺项`);
+  for (const path of actual) if (!trusted.has(path)) violations.push(`unexpected ${path}`);
+  for (const path of EXPECTED_MODIFIED_SUPERVISOR_PATHS) {
+    if (!changes.some((item) => item.status === "M" && item.paths[0] === path)) violations.push(`not-modified ${path}`);
+  }
+  for (const path of EXPECTED_ADDED_SUPERVISOR_PATHS) {
+    if (!changes.some((item) => item.status === "A" && item.paths[0] === path)) violations.push(`not-added ${path}`);
+  }
+  if (violations.length > 0) fail(`source→S 监督边界失败:\n${violations.join("\n")}`);
+}
+
+function verifyProtectedPaths(cwd, from, to) {
+  const pathspec = [...manifest.protectedPrefixes, ...manifest.protectedExactPaths];
+  if (pathspec.length === 0) fail("protected path policy 为空");
+  const result = gitResult(cwd, ["diff", "--quiet", from, to, "--", ...pathspec], [0, 1]);
+  if (result.status === 1) {
+    fail(`施工者触碰保护路径:\n${gitText(cwd, ["diff", "--name-status", from, to, "--", ...pathspec], true)}`);
+  }
+}
+
+function scanAddedText(cwd, from, to, violations) {
+  for (const path of manifest.engineerAllowedPaths) {
+    const diff = gitText(cwd, ["diff", "--unified=0", "--no-color", from, to, "--", path], true);
+    const added = diff.split("\n")
+      .filter((line) => line.startsWith("+") && !line.startsWith("+++"))
+      .map((line) => line.slice(1))
+      .join("\n");
+    const code = stripCommentsAndStrings(added);
+    const rawPatterns = [
+      ["@ts-ignore", /@ts-ignore/],
+      ["TODO/FIXME", /\b(?:TODO|FIXME)\b/],
+    ];
+    for (const [label, regex] of rawPatterns) if (regex.test(added)) violations.push(`pattern ${path} · 禁止 ${label}`);
+    const patterns = [
+      ["as any", /\bas\s+any\b/],
+      ["random/wall clock", /\bMath\.random\s*\(|\b(?:Date|performance)\.now\s*\(/],
+      ["DynamicTexture", /\bDynamicTexture\b/],
+      ["HTML/canvas texture", /\b(?:innerHTML|insertAdjacentHTML|CanvasTexture)\b/],
+      ["wx/platform API", /\bwx\s*(?:\.|\[)|\b(?:navigator|userAgent)\b/],
+      ["silent catch", /catch\s*(?:\([^)]*\))?\s*\{\s*\}/],
+    ];
+    for (const [label, regex] of patterns) if (regex.test(code)) violations.push(`pattern ${path} · 禁止 ${label}`);
+    if (/\.(?:skip|skipIf|todo|only)\s*\(/.test(code)) violations.push(`pattern ${path} · 禁止 skip/todo/only`);
+    if (path.startsWith("src/render/") && /\b(?:window|document)\b/.test(code)) {
+      violations.push(`pattern ${path} · production render 禁止 DOM/window/document`);
+    }
+    const commentsStripped = stripComments(added);
+    if (path.endsWith(".ts") && /#[0-9a-f]{3,8}\b|\b(?:rgb|hsl)a?\s*\(/i.test(commentsStripped)) {
+      violations.push(`pattern ${path} · TS 禁止新增裸颜色，必须读 visual config`);
+    }
+    if (path === "src/style.css") {
+      if (/(?:^|[;{}])\s*(?:color|background(?:-color|-image)?|border(?:-(?:top|right|bottom|left))?(?:-(?:color|style|width))?|outline(?:-(?:color|style|width|offset))?|box-shadow|text-shadow|filter|fill|stroke)\s*:/im.test(commentsStripped)) {
+        violations.push(`pattern ${path} · 本批 CSS 只准布局/尺寸/降权，禁止新增颜色、背景、border/outline、阴影、filter、fill 或 stroke 声明`);
+      }
+    }
+    if (path === "src/app/babylon.ts") {
+      const deleted = diff.split("\n").filter((line) => line.startsWith("-") && !line.startsWith("---"));
+      if (deleted.length > 0 || /\b(?:class|function|const|let|var)\b/.test(code)) {
+        violations.push(`pattern ${path} · 只准追加 Babylon 类型/构造器 export，不得删除旧导出或新增逻辑`);
+      }
+    }
+  }
+}
+
+function stripComments(source) {
+  return source.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\n]*/g, "");
+}
+
+function stripCommentsAndStrings(source) {
+  let out = "";
+  let state = "code";
+  let quote = "";
+  for (let index = 0; index < source.length; index += 1) {
+    const char = source[index];
+    const next = source[index + 1];
+    if (state === "line") {
+      if (char === "\n") { state = "code"; out += "\n"; } else out += " ";
+    } else if (state === "block") {
+      if (char === "*" && next === "/") { out += "  "; index += 1; state = "code"; }
+      else out += char === "\n" ? "\n" : " ";
+    } else if (state === "string") {
+      if (char === "\\") { out += "  "; index += 1; }
+      else if (char === quote) { out += " "; state = "code"; }
+      else out += char === "\n" ? "\n" : " ";
+    } else if (char === "/" && next === "/") { out += "  "; index += 1; state = "line"; }
+    else if (char === "/" && next === "*") { out += "  "; index += 1; state = "block"; }
+    else if (char === "\"" || char === "'" || char === "`") { quote = char; out += " "; state = "string"; }
+    else out += char;
+  }
+  return out;
+}
+
+function assertClean(cwd, label, includeIgnored) {
+  const command = ["status", "--porcelain=v2", "--untracked-files=all"];
+  if (includeIgnored) command.push("--ignored=matching");
+  const status = gitText(cwd, command, true);
+  if (status !== "") fail(`${label} worktree 必须 HEAD/index/worktree/untracked${includeIgnored ? "/ignored" : ""} 全 clean:\n${status}`);
+}
+
+function assertOnlyParent(cwd, commit, parent, label) {
+  const parts = gitText(cwd, ["rev-list", "--parents", "-n", "1", commit]).split(/\s+/);
+  if (parts.length !== 2 || parts[1] !== parent) fail(`${label} 必须单亲且父节点精确匹配: ${parts.join(" ")}`);
+}
+
+function assertNoReplaceRefs(cwd, label) {
+  const refs = gitText(cwd, ["for-each-ref", "--format=%(refname)", "refs/replace"], true);
+  if (refs !== "") fail(`${label} 禁止 refs/replace: ${refs}`);
+}
+
+function assertRegularFile(cwd, path) {
+  const violations = [];
+  verifyRegularFile(cwd, path, violations);
+  if (violations.length > 0) fail(violations.join("\n"));
+}
+
+function verifyRegularFile(cwd, path, violations) {
+  const absolute = resolve(cwd, path);
+  if (!existsSync(absolute)) return violations.push(`missing ${path}`);
+  const stat = lstatSync(absolute);
+  if (!stat.isFile() || stat.isSymbolicLink()) violations.push(`type ${path} · 必须是普通文件`);
+  const entry = gitText(cwd, ["ls-files", "--stage", "--", path], true);
+  if (entry !== "" && !entry.startsWith("100644 ")) violations.push(`mode ${path} · 必须 100644`);
+}
+
+function readNameStatus(buffer) {
+  const records = buffer.toString("utf8").split("\0");
+  const changes = [];
+  for (let index = 0; index < records.length && records[index] !== "";) {
+    const status = records[index++];
+    const paths = [records[index++]];
+    if (/^[RC]/.test(status)) paths.push(records[index++]);
+    changes.push({ status, paths });
+  }
+  return changes;
+}
+
+function assertUniqueStringArray(value, label) {
+  if (!Array.isArray(value) || value.length === 0 || value.some((item) => typeof item !== "string" || item === "")) {
+    fail(`${label} 必须是非空字符串数组`);
+  }
+  if (new Set(value).size !== value.length) fail(`${label} 含重复项`);
+}
+
+function assertSafeRepositoryPath(path) {
+  const normalized = path.endsWith("/") ? path.slice(0, -1) : path;
+  if (normalized === "" || normalized.startsWith("/") || normalized.includes("\\") ||
+      normalized.split("/").some((part) => part === "" || part === "." || part === "..")) {
+    fail(`非法仓库相对路径: ${path}`);
+  }
+}
+
+function parseArgs(values) {
+  const parsed = {};
+  for (let index = 0; index < values.length; index += 1) {
+    const key = values[index];
+    if (key === "--target") parsed.target = requireArg(values, ++index, key);
+    else if (key === "--expected-head") parsed.expectedHead = requireArg(values, ++index, key);
+    else if (key === "--expected-tree") parsed.expectedTree = requireArg(values, ++index, key);
+    else fail(`未知参数: ${key}`);
+  }
+  return parsed;
+}
+
+function requireArg(values, index, key) {
+  const value = values[index];
+  if (value === undefined || value.startsWith("--")) fail(`${key} 缺少参数`);
+  return value;
+}
+
+function readJson(path) {
+  if (!existsSync(path)) fail(`缺少锁定监督文件: ${path}`);
+  try { return JSON.parse(readFileSync(path, "utf8")); }
+  catch (error) { fail(`JSON 解析失败 ${path}: ${error instanceof Error ? error.message : String(error)}`); }
+}
+function sorted(value) { return [...value].sort(); }
+function sameArray(left, right) { return JSON.stringify(left) === JSON.stringify(right); }
+function lines(text) { return text.split("\n").filter(Boolean); }
+function gitText(cwd, commandArgs, allowEmpty = false) {
+  const result = gitResult(cwd, commandArgs, [0]);
+  const text = result.stdout.trim();
+  if (!allowEmpty && text === "") fail(`git ${commandArgs.join(" ")} 返回空`);
+  return text;
+}
+function gitBuffer(cwd, commandArgs) {
+  const result = spawnSync("git", commandArgs, { cwd, encoding: null, env: { ...process.env, GIT_NO_REPLACE_OBJECTS: "1" } });
+  if (result.status !== 0) fail(`git ${commandArgs.join(" ")} 失败: ${String(result.stderr)}`);
+  return result.stdout;
+}
+function gitResult(cwd, commandArgs, statuses) {
+  const result = spawnSync("git", commandArgs, { cwd, encoding: "utf8", env: { ...process.env, GIT_NO_REPLACE_OBJECTS: "1" } });
+  if (!statuses.includes(result.status ?? 1)) fail(`git ${commandArgs.join(" ")} 失败: ${result.stderr}`);
+  return result;
+}
+function fail(message) { console.error(`✗ FAIL · ${message}`); process.exit(1); }

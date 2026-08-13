@@ -307,6 +307,39 @@
         "push、PR、merge、tag 或直接修改 main"
       ]
     },
+    "BATTLE-VISUAL-MVP-01": {
+      "title": "云山符境战场视觉纵切片与无限地图长期方向锁定",
+      "requires": [
+        "dependencies",
+        "isolation",
+        "config tables",
+        "typescript",
+        "test",
+        "build"
+      ],
+      "evidence": [
+        "production 无限链路与独立 framing proof 固定 seed 1/2/8，覆盖直进、折线、双入口三拓扑以及 1280×720→390×844→844×390→390×844 resize 序列",
+        "14 张监督者主截图：12 张来自实际游戏的 PREP/COMBAT/元素反馈/阵眼告急/灵机/画符/旋转状态；2 张 supervisor harness 分别以同一 production factory/renderer 展示八怪图鉴与五行+阵眼三态图鉴",
+        "BATTLE-VISUAL-MVP-01 增量 14/14、既有 124/124、全量 138/138；WebGL2、像素完整性、生命周期与错误数组全绿"
+      ],
+      "definitionOfDone": [
+        "云山符境以宣纸留白、淡墨云山、一级视觉阻隔和干笔路线形成首张战场视觉纵切片；视觉阻隔不改变碰撞、射程、路径或数值",
+        "同一 production factory 穷尽八个既有 monsterId，元素取运行时 view.element、盾取 view.shield>0；五行以配置色与不同 glyph/shape 双编码",
+        "阵眼读取真实 HP 比例并表现健康、受损、告急三态；既有节点名、metadata、更新、despawn 与 dispose 语义不变",
+        "NullEngine 下无需 DOM、canvas texture 或 DynamicTexture 即可创建、更新和销毁；材质/几何 scene-local 复用且重复开局无泄漏",
+        "顶部两块常驻信息区合计不超过 viewport 面积 10%，三视口均完整显示纸面、全部路线、入口、阵眼和开放符位",
+        "只修改 manifest 的 11 个工程路径；地图/无限/玩法/数值/framing/combatEffects/UI TypeScript/壳层/依赖与旧监督文件零改",
+        "长期地图只锁定五维模型、四级阻隔、版本化生成与复杂度边界；本批不实现多地图、地脉、动态机关、深度调度或数值",
+        "浏览器结论严格为 MOBILE_BROWSER_PREVALIDATED，不冒充微信开发者工具、真机、最终资产或完整地图系统完成"
+      ],
+      "forbidden": [
+        "修改工程白名单外路径、监督文件、旧 gate、maps/infinite/gameplay/framing/effects/UI TypeScript、依赖或资产",
+        "把单一展示路径写死为地图系统，或实现地脉、动态阻隔、Boss 机关、地图抽取/深度调度与数值效果",
+        "球体换色、图鉴另画假 factory、元素/盾按 monsterId 硬编码、未知 profile 静默 fallback 或截图专用 production 分支",
+        "DOM、window/document、DynamicTexture、canvas texture、Math.random、墙钟、设备/viewport 型号特判、as any、@ts-ignore、TODO/FIXME",
+        "push、PR、merge、tag 或直接修改 main 分支"
+      ]
+    },
     "UI-MVP-01": {
       "title": "T9 UI MVP：启动页、本地体验登录、主界面与无限爬塔衔接",
       "requires": [
