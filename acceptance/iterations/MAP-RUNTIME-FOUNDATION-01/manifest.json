@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "taskId": "MAP-RUNTIME-FOUNDATION-01",
+  "displayVersion": "MAP-VISUAL-FOUNDATION-01 · A",
+  "status": "SPEC_LOCKED",
+  "sourceCommit": "dc6de99f07b38413ce485e12e2b8324d39d69cc7",
+  "repository": {
+    "origin": "https://github.com/donghaozheng0-hash/gaming.git",
+    "forbiddenBranches": ["main", "master"]
+  },
+  "trustedSupervisorFiles": [
+    "acceptance/contracts.json",
+    "acceptance/iterations/MAP-RUNTIME-FOUNDATION-01/contract.json",
+    "acceptance/iterations/MAP-RUNTIME-FOUNDATION-01/manifest.json",
+    "docs/DESIGN_RULINGS.md",
+    "docs/briefs/MAP-RUNTIME-FOUNDATION-01.md",
+    "docs/iterations/MAP-VISUAL-FOUNDATION-01/PROJECT_BOOK.md",
+    "docs/iterations/MAP-RUNTIME-FOUNDATION-01/PROJECT_BOOK.md",
+    "docs/iterations/MAP-RUNTIME-FOUNDATION-01/REDLINES.md",
+    "docs/iterations/MAP-RUNTIME-FOUNDATION-01/DISPATCH.md",
+    "docs/iterations/MAP-RUNTIME-FOUNDATION-01/SUPERVISOR_MANUAL.md",
+    "docs/iterations/MAP-RUNTIME-FOUNDATION-01/SUPERVISOR_REPORT_DRAFT.md",
+    "scripts/verify-map-runtime-foundation-01-boundary.mjs",
+    "scripts/map-runtime-foundation-01-quality-gate.mjs",
+    "scripts/map-runtime-foundation-01-browser-evidence.mjs",
+    "tests/map.runtime.foundation.gate.test.ts"
+  ],
+  "engineerAllowedPaths": [
+    "src/config/maps.json",
+    "src/config/schema/maps.ts",
+    "src/game/battle/map/MapGenerationSpec.ts",
+    "src/game/battle/map/rng.ts",
+    "src/game/battle/map/MapGenerator.ts",
+    "src/game/infinite/InfiniteRunController.ts",
+    "src/game/battle/combat/assembleBattle.ts",
+    "src/app/InfiniteGameRuntime.ts"
+  ],
+  "requiredChangedPaths": [
+    "src/config/maps.json",
+    "src/config/schema/maps.ts",
+    "src/game/battle/map/MapGenerationSpec.ts",
+    "src/game/battle/map/rng.ts",
+    "src/game/battle/map/MapGenerator.ts",
+    "src/game/infinite/InfiniteRunController.ts",
+    "src/game/battle/combat/assembleBattle.ts",
+    "src/app/InfiniteGameRuntime.ts"
+  ],
+  "requiredAddedPaths": [
+    "src/game/battle/map/MapGenerationSpec.ts"
+  ],
+  "requiredModifiedPaths": [
+    "src/config/maps.json",
+    "src/config/schema/maps.ts",
+    "src/game/battle/map/rng.ts",
+    "src/game/battle/map/MapGenerator.ts",
+    "src/game/infinite/InfiniteRunController.ts",
+    "src/game/battle/combat/assembleBattle.ts",
+    "src/app/InfiniteGameRuntime.ts"
+  ],
+  "requiredDeliverables": [
+    "src/game/battle/map/MapGenerationSpec.ts"
+  ],
+  "protectedPrefixes": [
+    ".agents/",
+    ".claude/",
+    ".codex/",
+    ".github/",
+    "acceptance/",
+    "docs/",
+    "scripts/",
+    "tests/",
+    "src/debug/",
+    "src/render/",
+    "src/ui/"
+  ],
+  "protectedExactPaths": [
+    ".gitignore",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "index.html",
+    "package.json",
+    "package-lock.json",
+    "tsconfig.json",
+    "vite.config.ts",
+    "vitest.config.ts",
+    "src/main.ts",
+    "src/app/AppShellController.ts",
+    "src/app/BabylonApp.ts",
+    "src/app/LocalInfiniteProgressStore.ts",
+    "src/config/ConfigService.ts",
+    "src/config/infinite.json",
+    "src/config/visual.json",
+    "src/config/balance.json",
+    "src/config/cultivation.json",
+    "src/config/dungeons.json",
+    "src/config/economy.json",
+    "src/config/fatigue.json",
+    "src/config/fusion.json",
+    "src/config/levels.json",
+    "src/config/monsters.json",
+    "src/config/progression.json",
+    "src/config/runes.json",
+    "src/config/waves.json",
+    "src/config/index.ts",
+    "src/config/schema/index.ts",
+    "src/config/schema/infinite.ts",
+    "src/config/schema/visual.ts",
+    "src/game/battle/combat/CombatSimulation.ts",
+    "src/game/battle/combat/CombatSimulationState.ts",
+    "src/game/battle/combat/CombatState.ts",
+    "src/game/events/EventBus.ts",
+    "src/render/battleScene.ts",
+    "src/render/combatEffects.ts",
+    "src/render/combatLayer.ts",
+    "src/render/inkBattlefield.ts",
+    "src/render/mapping.ts",
+    "src/style.css"
+  ],
+  "candidatePolicy": {
+    "singleEngineerCommitRequired": true,
+    "engineerDirectChildOfSupervisorRequired": true,
+    "renamesCopiesDeletesForbidden": true,
+    "modesAndSymlinksForbidden": true,
+    "trackedUntrackedAndIgnoredCleanRequired": true
+  },
+  "supervisorPolicy": {
+    "singleLockedSupervisorCommitRequired": true,
+    "lockedSupervisorDirectChildOfSourceRequired": true,
+    "lockedChangedPathsMustEqualTrustedSupervisorFiles": true,
+    "businessSourceChangesForbidden": true,
+    "appendOnlyGlobalRulingRequired": "docs/DESIGN_RULINGS.md#R12",
+    "supervisorArtifactsImmutableToEngineer": true
+  },
+  "testPolicy": {
+    "incrementalTestPath": "tests/map.runtime.foundation.gate.test.ts",
+    "expectedIncrementalTestCount": 20,
+    "baselineFullTestCount": 138,
+    "expectedFullTestCount": 158,
+    "forbidSkipTodoOnly": true
+  },
+  "engineerGateStages": [
+    "role boundary",
+    "fresh candidate checkout",
+    "fresh candidate binding",
+    "trusted dependency install",
+    "locked map gate shape",
+    "required deliverables",
+    "forbidden patterns",
+    "balance baseline",
+    "isolation",
+    "config tables",
+    "typescript",
+    "map runtime foundation gate",
+    "prior 138 regression",
+    "full 158 regression",
+    "production build",
+    "fresh candidate unchanged"
+  ],
+  "browserEvidence": {
+    "platformTarget": "WECHAT_MINIGAME",
+    "platformClaim": "MOBILE_BROWSER_PREVALIDATED",
+    "fixedSeeds": [1, 2, 8],
+    "expectedTemplateIdsBySeed": {
+      "1": "zigzag_path",
+      "2": "dual_entry_merge",
+      "8": "straight_pressure"
+    },
+    "requiredViewports": [
+      { "name": "desktop", "width": 1280, "height": 720, "deviceScaleFactor": 1 },
+      { "name": "portrait", "width": 390, "height": 844, "deviceScaleFactor": 1 },
+      { "name": "landscape", "width": 844, "height": 390, "deviceScaleFactor": 1 }
+    ],
+    "resizeSequence": ["1280x720", "390x844", "844x390", "390x844"],
+    "expectedScreenshotCount": 6,
+    "screenshotMatrix": [
+      "actual-desktop-seed-1.png",
+      "actual-portrait-seed-1.png",
+      "actual-portrait-seed-2.png",
+      "actual-portrait-seed-8.png",
+      "actual-landscape-seed-1.png",
+      "actual-portrait-restored-seed-1.png"
+    ],
+    "requiresProductionInfiniteJourney": true,
+    "requiresSupervisorOwnedObserver": true,
+    "requiresWebGL2": true,
+    "requiresCleanErrors": true,
+    "requiresMapGenerationV2": true,
+    "requiresResizeRestoration": true
+  },
+  "finalAcceptanceStages": [
+    "engineer quality gate",
+    "browser runtime evidence",
+    "L4 correctness and lifecycle review",
+    "L4 scope and anti-fake review",
+    "L4 map readability review",
+    "release archive",
+    "user release approval"
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "taskId": "MAP-RUNTIME-FOUNDATION-01",
+  "displayVersion": "MAP-VISUAL-FOUNDATION-01 · A",
+  "title": "无限地图版本化生成底座与回放兼容",
+  "status": "SPEC_LOCKED",
+  "sourceCommit": "dc6de99f07b38413ce485e12e2b8324d39d69cc7",
+  "platformClaim": "MOBILE_BROWSER_PREVALIDATED",
+  "mapRuntimeContract": {
+    "scope": "generation-protocol-and-runtime-chain-only",
+    "legacyCompatibility": {
+      "legacyPoolId": "chapter1_maps",
+      "projectionMapGenVersion": 1,
+      "legacyConfigProjectionCanonicalSha256": "2d55111940ec108f78dfa587a7abd567351b7830b4463e22afa9329d9cbd1517",
+      "fixedSeeds": [1, 2, 8],
+      "fixtures": {
+        "1": {
+          "templateId": "zigzag_path",
+          "openSlots": [
+            { "slotTypeId": "choke_lock", "element": "earth" },
+            { "slotTypeId": "risky_isolated", "element": "wood" }
+          ]
+        },
+        "2": {
+          "templateId": "dual_entry_merge",
+          "openSlots": [
+            { "slotTypeId": "mid_output", "element": "fire" },
+            { "slotTypeId": "choke_lock", "element": "water" },
+            { "slotTypeId": "risky_isolated", "element": "wood" }
+          ]
+        },
+        "8": {
+          "templateId": "straight_pressure",
+          "openSlots": [
+            { "slotTypeId": "side_highground", "element": "water" },
+            { "slotTypeId": "core_guard", "element": "earth" },
+            { "slotTypeId": "mid_output", "element": "wood" }
+          ]
+        }
+      }
+    },
+    "versions": {
+      "supported": [1, 2],
+      "v1": "legacy flat projection only; it must not gain v2 generation fields",
+      "v2": "extends the compatible map consumption fields with an explicit generation envelope"
+    },
+    "v2ActiveIdentity": {
+      "mapFamilyId": "cloud-mountain-talisman-realm",
+      "obstacleLayoutId": "level-1-visual",
+      "transformId": "identity",
+      "leylineId": "none",
+      "specialLayerRuleId": "none"
+    },
+    "v2Registry": {
+      "poolId": "chapter1_maps",
+      "mapFamilyIds": ["cloud-mountain-talisman-realm"],
+      "obstacleLayoutIds": ["level-1-visual"],
+      "transformIds": ["identity"],
+      "leylineIds": ["none"],
+      "specialLayerRuleIds": ["none"]
+    },
+    "v2GenerationEnvelopeFields": [
+      "mapGenVersion",
+      "mapFamilyId",
+      "pathTopologyId",
+      "obstacleLayoutId",
+      "transformId",
+      "leylineId",
+      "specialLayerRuleId"
+    ],
+    "rngDomains": [
+      "mapFamily",
+      "pathTopology",
+      "obstacleLayout",
+      "transform",
+      "slot",
+      "leyline",
+      "specialLayer"
+    ],
+    "rngDerivation": "uint32(rootSeed + lockedDomainSalt); each domain owns a separate createRng instance",
+    "rngDomainSalts": {
+      "mapFamily": 1296454221,
+      "pathTopology": 0,
+      "obstacleLayout": 1329746772,
+      "transform": 1414680147,
+      "slot": 1831565813,
+      "leyline": 1279613260,
+      "specialLayer": 1397769036
+    },
+    "rngConsumptionShape": {
+      "v2Function": "generateMapV2",
+      "generateMapMustReturnV2Function": true,
+      "generateMapInputBinding": "opts",
+      "generateMapV2BranchCondition": "opts.mapGeneration?.mapGenVersion === 2",
+      "generateMapV2BranchMustBeUniqueAndHaveNoPriorReturn": true,
+      "generateMapV2BranchMustBeFirstStatement": true,
+      "localBindings": [
+        "mapFamilyRng",
+        "pathTopologyRng",
+        "obstacleLayoutRng",
+        "transformRng",
+        "slotRng",
+        "leylineRng",
+        "specialLayerRng"
+      ],
+      "pathTopologyConsumer": "choose(pool.pathTemplates, pathTopologyRng, ...)",
+      "slotConsumers": [
+        "chooseOpenSlotCount(..., slotRng)",
+        "selectOpenSlots(..., slotRng)",
+        "assignElements(..., slotRng)"
+      ],
+      "topLevelSelectionBindings": {
+        "mapFamilyId": "mapFamilyRng",
+        "template": "pathTopologyRng",
+        "obstacleLayoutId": "obstacleLayoutRng",
+        "transformId": "transformRng",
+        "openSlotCount": "slotRng",
+        "selectedSlots": "slotRng",
+        "openSlots": "slotRng",
+        "leylineId": "leylineRng",
+        "specialLayerRuleId": "specialLayerRng"
+      },
+      "topLevelBindingsMustBeConst": true,
+      "topLevelBindingMutationForbidden": true,
+      "v2UniqueFinalReturnRequired": true,
+      "finalReturnMustConsumeTopLevelSelections": true,
+      "sharedRngInsideV2Forbidden": true
+    },
+    "v2CurrentProjectionMustEqualV1": true,
+    "structuralLimits": {
+      "ordinaryOpenSlotRange": { "min": 2, "max": 3 },
+      "dualEntryMergeOpenSlotRange": { "min": 3, "max": 3 },
+      "maximumActiveRoutes": 2,
+      "maximumBossRuleTwists": 1,
+      "requiredCurrentTransformId": "identity",
+      "requiredCurrentLeylineId": "none",
+      "requiredCurrentSpecialLayerRuleId": "none"
+    },
+    "frozenR3Baseline": {
+      "lootCompensationByOpenSlotCount": { "2": 1.25, "3": 1 },
+      "status": "T6-calibrated-runtime-baseline-not-adjustable-by-this-task"
+    },
+    "tombstoneRegistry": {
+      "singleSource": "src/config/maps.json#generation.retiredIds",
+      "recordShape": { "kind": "one-of-locked-kinds", "id": "stable-local-id" },
+      "kinds": [
+        "mapPool",
+        "pathTopology",
+        "slotType",
+        "mapFamily",
+        "obstacleLayout",
+        "transform",
+        "leyline",
+        "specialLayer"
+      ],
+      "activeAndRetiredIdsMustBeDisjointWithinKind": true,
+      "crossKindLocalIdReuseAllowed": true,
+      "legacyIdsRemainCompatible": true
+    },
+    "deferredToCloudBackgroundUi01": [
+      "renderer consumption of mapFamilyId and obstacleLayoutId",
+      "removal of the inkBattlefield cloud-mountain visual hardcode",
+      "data-driven background composition"
+    ]
+  },
+  "testPolicy": {
+    "incrementalTestPath": "tests/map.runtime.foundation.gate.test.ts",
+    "expectedIncrementalTestCount": 20,
+    "baselineFullTestCount": 138,
+    "expectedFullTestCount": 158,
+    "forbidSkipTodoOnly": true
+  },
+  "definitionOfDone": [
+    "v1 direct generation and explicit v1 envelopes reproduce the locked legacy projection for seeds 1, 2 and 8 without v2 fields.",
+    "v2 has a real, deterministic generation envelope with one current map family, one level-1 visual obstacle layout, identity transform and explicit none identities for leyline and special rule.",
+    "The seven named RNG domains are independent, deterministic and machine-tested against cross-domain candidate perturbation.",
+    "InfiniteRunController, InfiniteGameRuntime, assembleBattle and MapGenerator use the same-seed, same-pool v2 envelope on the actual infinite runtime path without adding enumerable fields to legacy InfiniteBattleSpec; conflicting legacy and envelope seeds or pool IDs fail loudly.",
+    "Stable IDs, tombstones, max-two-routes, 2–3 ordinary slots, fixed three dual-entry slots and frozen R3 compensation all fail fast when violated.",
+    "The engineer changes exactly eight approved source paths; the fresh quality gate, all 158 tests, balance, isolation, config, TypeScript and production build pass.",
+    "Browser evidence shows the actual production journey and the real v2 generation identity across seeds 1/2/8 and desktop/mobile resize; it does not claim WeChat runtime completion."
+  ],
+  "forbidden": [
+    "Changing visual/render/UI code, visual config, background composition or inkBattlefield metadata in this A task.",
+    "Changing infinite.json, R3 compensation, balance, waves, monsters, routes, coordinates, combat formulas, drops, fatigue or player progression.",
+    "Adding a second map family, enabling mirror/rotation, leyline, special layer, static gameplay terrain, Boss mechanic, depth band, map weight or unlock policy.",
+    "Changing historical total-design documents, previous iteration artifacts, old tests or supervisor artifacts from the engineer tree.",
+    "Math.random, Date.now, performance.now, viewport/device branches, as any, @ts-ignore, TODO/FIXME, silent fallback or silent catch in engineer changes.",
+    "Push, PR, merge, tag or direct changes to main without a later explicit user release approval."
+  ]
+}
