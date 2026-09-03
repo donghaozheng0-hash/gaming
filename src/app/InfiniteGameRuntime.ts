@@ -3,6 +3,7 @@ import { LocalInfiniteProgressStore } from "./LocalInfiniteProgressStore";
 import type { GameConfig } from "../config";
 import { assembleBattle } from "../game/battle/combat/assembleBattle";
 import {
+  deriveMapGenerationSpec,
   InfiniteRunController,
   requiredPowerAtDepth,
   type InfiniteBattleSpec,
@@ -77,11 +78,14 @@ export class InfiniteGameRuntime {
     this.transitioning = true;
     this.clearBattleSession();
     const spec = this.controller.beginBattle();
+    const mapGeneration = deriveMapGenerationSpec(this.config, spec);
 
     try {
       const assembly = assembleBattle({
         config: this.config,
         seed: spec.seed,
+        poolId: mapGeneration.poolId,
+        mapGeneration,
         levelId: spec.battleId,
         requiredPower: spec.encounterPower,
         playerPower: spec.playerPower,

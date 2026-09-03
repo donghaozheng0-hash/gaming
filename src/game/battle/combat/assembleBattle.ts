@@ -2,6 +2,7 @@ import type { GameConfig } from "../../../config";
 import { EventBus } from "../../events/EventBus";
 import { BattleController } from "../BattleController";
 import { generateMap, type GeneratedMap } from "../map/MapGenerator";
+import type { MapGenerationSpec } from "../map/MapGenerationSpec";
 import { createRng } from "../map/rng";
 import { RunProgression } from "../run/RunProgression";
 import { CombatSimulation, type CombatLoadoutEntry } from "./CombatSimulation";
@@ -29,11 +30,22 @@ export function assembleBattle(opts: {
   playerPower?: number;
   levelId?: string;
   poolId?: string;
+  mapGeneration?: MapGenerationSpec;
   loadout?: readonly CombatLoadoutEntry[];
   waveTemplateId?: string;
 }): BattleAssembly {
   const { config, seed, requiredPower } = opts;
-  const map = generateMap({ config, seed, poolId: opts.poolId });
+  if (opts.mapGeneration !== undefined && opts.mapGeneration.seed !== seed) {
+    throw new Error(`map seed conflict: legacy ${seed} != envelope ${opts.mapGeneration.seed}`);
+  }
+  if (
+    opts.mapGeneration !== undefined &&
+    opts.poolId !== undefined &&
+    opts.mapGeneration.poolId !== opts.poolId
+  ) {
+    throw new Error(`map pool conflict: legacy "${opts.poolId}" != envelope "${opts.mapGeneration.poolId}"`);
+  }
+  const map = generateMap({ config, seed, poolId: opts.poolId, mapGeneration: opts.mapGeneration });
   const bus = new EventBus();
   const loadout = opts.loadout ?? buildDefaultLoadout(config, map);
   const simulation = new CombatSimulation({

@@ -1,4 +1,26 @@
 {
+  "generation": {
+    "currentMapGenVersion": 2,
+    "supportedMapGenVersions": [1, 2],
+    "rngDomains": [
+      "mapFamily",
+      "pathTopology",
+      "obstacleLayout",
+      "transform",
+      "slot",
+      "leyline",
+      "specialLayer"
+    ],
+    "retiredIds": [],
+    "v2": {
+      "poolId": "chapter1_maps",
+      "mapFamilyIds": ["cloud-mountain-talisman-realm"],
+      "obstacleLayoutIds": ["level-1-visual"],
+      "transformIds": ["identity"],
+      "leylineIds": ["none"],
+      "specialLayerRuleIds": ["none"]
+    }
+  },
   "randomization": {
     "pathTemplateSelection": "每关从路径模板池中抽 1 个地图样式",
     "openSlotCountRange": { "min": 2, "max": 3 },
@@ -89,6 +111,36 @@
       "rangeUnits": 220,
       "battleMeaning": "赌相生，收益高风险高",
       "recommendedRuneIds": ["fen_tian", "zhan_jin", "luo_yan"]
+    }
+  ],
+  "mapFamilies": [
+    {
+      "id": "cloud-mountain-talisman-realm"
+    }
+  ],
+  "obstacleLayouts": [
+    {
+      "id": "level-1-visual",
+      "level": 1,
+      "gameplayEffect": false
+    }
+  ],
+  "transforms": [
+    {
+      "id": "identity",
+      "gameplayEffect": false
+    }
+  ],
+  "leylineRules": [
+    {
+      "id": "none",
+      "gameplayEffect": false
+    }
+  ],
+  "specialLayerRules": [
+    {
+      "id": "none",
+      "gameplayEffect": false
     }
   ],
   "mapPools": [

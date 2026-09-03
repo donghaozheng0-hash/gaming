@@ -1,4 +1,5 @@
 import type { GameConfig } from "../../config";
+import type { MapGenerationSpec } from "../battle/map/MapGenerationSpec";
 
 export const INFINITE_PROGRESS_SCHEMA_VERSION = 1;
 
@@ -63,6 +64,17 @@ export function deriveDepthSeed(baseSeed: number, depth: number): number {
     throw new Error(`infinite seed overflow at depth ${depth}`);
   }
   return seed;
+}
+
+export function deriveMapGenerationSpec(
+  config: GameConfig,
+  spec: InfiniteBattleSpec,
+): MapGenerationSpec {
+  return {
+    mapGenVersion: config.maps.generation.currentMapGenVersion,
+    seed: spec.seed,
+    poolId: config.maps.generation.v2.poolId,
+  };
 }
 
 export function assertInfiniteProgressV1(value: unknown): InfiniteProgressV1 {
