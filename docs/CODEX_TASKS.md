@@ -176,3 +176,8 @@
 - 工程 I `a79d93292034ee6d8170deb2b0055630afd0d949` 恰改 8 个路径（1A+7M）；v1/v2 协议、七域 RNG、ID/tombstone 与真实运行链已完成，未改变三模板、格位、R3、战斗或视觉。
 - 增量 20/20、前序 138/138、全量 158/158、工程门 16/16、6 张 production PREP 地图证据与三项 L4 通过；证据见本批 `ACCEPTANCE.md`。
 - B 背景升级尚未施工；本地归档不代表发布，也不代表深度地图政策、最终美术或微信平台完成。
+
+### 2026-09-04 · A 批发布许可追加
+
+- 状态追加为 `USER_RELEASE_APPROVED / PUSH_ONLY`；仅允许将 `codex/map-runtime-foundation-01-release` 推送到 origin，并以本地/远端完整 SHA 核对结果。
+- 原技术验收记录保持不变；PR、main 合并、tag 与 B 工程施工仍未授权。

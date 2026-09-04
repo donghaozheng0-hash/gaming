@@ -70,3 +70,9 @@ node scripts/map-runtime-foundation-01-browser-evidence.mjs --target <engineer>
 - 首轮浏览器 preview 曾因沙盒监听 EPERM 中断，获准后同命令重跑成功；该项依据会话终端记录，没有首轮失败 JSON 可归档。成功报告确认 browser/preview/临时 candidate 已清理；旧 T8 prunable 条目不属于本批，保留未动。
 - 仅本地归档，`releaseAuthorized=false`。未经新的明确批准，不 push、不建 PR、不合并 main、不打 tag。
 - 下一步为 B `CLOUD-BACKGROUND-UI-01` 独立监督包：读取 A 身份、消除 renderer 硬编码，再升级云山背景层次和入口/终点构图。B 尚未施工，登录壳精修继续延后。
+
+## 6. 2026-09-04 用户推送许可追加
+
+产品负责人对本批分支推送请求回复“开始”。当前授权为 **USER_RELEASE_APPROVED / PUSH_ONLY**，仅推送 `codex/map-runtime-foundation-01-release` 到 `origin`；不包含 PR、main 合并、tag、强推或 B 施工。
+
+[独立许可记录](evidence/user-release-approval-2026-09-04.json) 绑定批准时归档 V `15cfddb0e8fc51b27fad890baa43b8b260de7bbf`。上文及原验收汇总中的“未批准”保留其归档时点事实；本追加记录覆盖当前授权状态，但不修改任何原技术结论或证据。推送成功仍须另以本地 HEAD、远端 ref 和 GitHub API 的完整 SHA 交叉验证。

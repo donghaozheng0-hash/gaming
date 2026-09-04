@@ -143,3 +143,9 @@ push 后以 `git rev-parse HEAD` 与远端（`git ls-remote origin main` 或 `gh
 - 可信链 source `dc6de99` → S `21755dd` → I `a79d932`；工程恰改 8 路径，监督文件零改。工程门 16/16、增量 20/20、前序 138/138、全量 158/158、6 张地图浏览器证据与三项独立 L4 均 PASS。
 - 详见 `docs/iterations/MAP-RUNTIME-FOUNDATION-01/ACCEPTANCE.md`。仅本地技术归档，未获本批 push/PR/merge/tag 许可；平台仍为 `MOBILE_BROWSER_PREVALIDATED`。
 - 下一段仍是 B `CLOUD-BACKGROUND-UI-01`：背景读取 A 生成身份、消除 renderer 地图族硬编码并落地云山构图；需独立监督包与批准后施工，登录壳精修继续延后。
+
+### 2026-09-04 · A 批推送许可追加
+
+- 产品负责人针对“是否批准将本批分支推送到 GitHub？”回复“开始”，批准仅推送 `codex/map-runtime-foundation-01-release` 到 `origin`。
+- 批准基于技术归档 V `15cfddb0e8fc51b27fad890baa43b8b260de7bbf`；只追加发布许可文档，不改变工程和原验收证据。许可记录见 `docs/iterations/MAP-RUNTIME-FOUNDATION-01/evidence/user-release-approval-2026-09-04.json`。
+- 本条记录批准事实，不代替远端完整 SHA 核验；不授权 PR、main、tag、强推或 B 施工。

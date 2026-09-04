@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "taskId": "MAP-RUNTIME-FOUNDATION-01",
+  "status": "USER_RELEASE_APPROVED_PUSH_ONLY",
+  "recordedOn": "2026-09-04",
+  "approvalSource": {
+    "priorAssistantQuestion": "是否批准将本批分支推送到 GitHub？",
+    "userResponse": "开始",
+    "interpretation": "Approval to perform the immediately requested push of this iteration branch only."
+  },
+  "approvedArchiveCommit": "15cfddb0e8fc51b27fad890baa43b8b260de7bbf",
+  "approvedArchiveTree": "a93b339de595f8b6300aa234cb2050c8377c6e32",
+  "engineerCommit": "a79d93292034ee6d8170deb2b0055630afd0d949",
+  "engineerTree": "27252bf0f5aebbc64b50191f597273c134f6899e",
+  "releaseAuthorized": true,
+  "authorizedActions": [
+    "push branch codex/map-runtime-foundation-01-release to origin"
+  ],
+  "target": {
+    "remote": "origin",
+    "url": "https://github.com/donghaozheng0-hash/gaming.git",
+    "ref": "refs/heads/codex/map-runtime-foundation-01-release"
+  },
+  "metadataOnlyApprovalCommit": {
+    "directParentMustBeApprovedArchive": true,
+    "exactPaths": [
+      "docs/PROJECT_BRAIN.md",
+      "docs/CODEX_TASKS.md",
+      "docs/iterations/MAP-RUNTIME-FOUNDATION-01/ACCEPTANCE.md",
+      "docs/iterations/MAP-RUNTIME-FOUNDATION-01/evidence/user-release-approval-2026-09-04.json"
+    ],
+    "modifiedExistingFilesAppendOnly": true,
+    "historicalAcceptanceSummaryAndEvidenceImmutable": true,
+    "businessPathsChanged": 0,
+    "lockedSupervisorArtifactsChanged": 0
+  },
+  "notAuthorizedActions": [
+    "create a PR",
+    "merge main",
+    "push main",
+    "force push",
+    "create or push tags",
+    "create a release",
+    "implement CLOUD-BACKGROUND-UI-01 before its independent approval",
+    "claim WeChat or final-art completion"
+  ],
+  "executionStatus": "approval-recorded-before-push; remote success must be verified separately",
+  "verificationRequirement": "After push, local full HEAD must match git ls-remote target ref and GitHub branch API commit SHA.",
+  "platformClaim": "MOBILE_BROWSER_PREVALIDATED",
+  "platformComplete": false
+}
