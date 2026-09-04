@@ -136,3 +136,10 @@ push 后以 `git rev-parse HEAD` 与远端（`git ls-remote origin main` 或 `gh
 - “云山符境”程序化水墨纵切片、八怪雏形、五行双编码、阵眼三态与横屏 HUD 避让已通过 138/138、14 张浏览器证据和三个 L4 语义门。
 - 多地图调度尚未实现；已锁定的长期地图宪法继续约束后续地图族、路径、阻隔、地脉与特殊层。本结论仅为 `MOBILE_BROWSER_PREVALIDATED`，不代表最终美术或微信平台完成。
 - 产品负责人已批准仅推送 `codex/battle-visual-mvp-01-release`；PR、合并 `main` 与 tag 仍未授权，最终美术、多地图运行时与微信平台结论均未扩大。
+
+### 2026-09-04 · MAP-RUNTIME-FOUNDATION-01 技术验收追加
+
+- A 批地图生成底座已接入 production 无限运行链：v1 回放兼容、v2 身份、七个独立随机域与命名空间退役 ID 校验均实际生效；不代表完整多地图或难度调度系统完成。
+- 可信链 source `dc6de99` → S `21755dd` → I `a79d932`；工程恰改 8 路径，监督文件零改。工程门 16/16、增量 20/20、前序 138/138、全量 158/158、6 张地图浏览器证据与三项独立 L4 均 PASS。
+- 详见 `docs/iterations/MAP-RUNTIME-FOUNDATION-01/ACCEPTANCE.md`。仅本地技术归档，未获本批 push/PR/merge/tag 许可；平台仍为 `MOBILE_BROWSER_PREVALIDATED`。
+- 下一段仍是 B `CLOUD-BACKGROUND-UI-01`：背景读取 A 生成身份、消除 renderer 地图族硬编码并落地云山构图；需独立监督包与批准后施工，登录壳精修继续延后。

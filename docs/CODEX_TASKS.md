@@ -169,3 +169,10 @@
 - 工程 I `f2c0530` 精确修改 11 个白名单路径（4A+7M），监督文件零改；14/14 增量、124/124 前序、138/138 全量、16/16 工程门均 PASS。
 - 12 张真实游戏与 2 张 production factory/renderer 图鉴、三 seed 四视口 framing、WebGL2/零错误和三路 L4 全绿。
 - 仅批准推送 `codex/battle-visual-mvp-01-release`；PR、`main` 合并与 tag 未授权。多地图运行时、最终资产、微信开发者工具/真机性能均未完成。
+
+## 2026-09-04 · MAP-RUNTIME-FOUNDATION-01 · A 批技术验收
+
+- 状态：`TECHNICAL_ACCEPTANCE_PASS / AWAITING_USER_RELEASE_APPROVAL`。
+- 工程 I `a79d93292034ee6d8170deb2b0055630afd0d949` 恰改 8 个路径（1A+7M）；v1/v2 协议、七域 RNG、ID/tombstone 与真实运行链已完成，未改变三模板、格位、R3、战斗或视觉。
+- 增量 20/20、前序 138/138、全量 158/158、工程门 16/16、6 张 production PREP 地图证据与三项 L4 通过；证据见本批 `ACCEPTANCE.md`。
+- B 背景升级尚未施工；本地归档不代表发布，也不代表深度地图政策、最终美术或微信平台完成。

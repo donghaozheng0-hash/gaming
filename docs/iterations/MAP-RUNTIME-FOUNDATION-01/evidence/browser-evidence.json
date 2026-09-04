@@ -1,0 +1,473 @@
+{
+  "schemaVersion": 1,
+  "taskId": "MAP-RUNTIME-FOUNDATION-01",
+  "status": "BROWSER_RUNTIME_PREVALIDATION_PASS",
+  "pass": true,
+  "finalAcceptancePass": false,
+  "platformTarget": "WECHAT_MINIGAME",
+  "platformClaim": "MOBILE_BROWSER_PREVALIDATED",
+  "platformComplete": false,
+  "wechatDevtoolsExecuted": false,
+  "realDeviceExecuted": false,
+  "startedAt": "2026-09-03T11:47:32.008Z",
+  "completedAt": "2026-09-03T11:47:47.107Z",
+  "sourceCommit": "dc6de99f07b38413ce485e12e2b8324d39d69cc7",
+  "supervisorCommit": "21755ddd539d122456aca5058ef80f991dd3a336",
+  "supervisorTree": "b6487c153412e6bf15adf3d7c5b971b5cea2dfdd",
+  "engineerCommit": "a79d93292034ee6d8170deb2b0055630afd0d949",
+  "engineerTree": "27252bf0f5aebbc64b50191f597273c134f6899e",
+  "contractSha256": "11484e4aa0ce495a7ba9de29389dd51d694c6e36ae9b2409171a93fbc63916e8",
+  "manifestSha256": "11924ca7e6c824535b1e1720d85dd43d8b24411f434e66da481b910b8ed02f93",
+  "engineerGateSha256": "51ec46f74242d14c09f2afadc03c128cfee3bbf55c9500ffb349ecbca0248f93",
+  "observerSourceSha256": "e0d9bd4ffc62a16f481d05e8e4688fad82b98d1b789079b8776b2662fa9ada78",
+  "gameUrl": "http://127.0.0.1:4183",
+  "chromeVersion": "152.0.7977.64",
+  "headless": true,
+  "journeys": [
+    {
+      "seed": 1,
+      "templateId": "zigzag_path",
+      "generation": {
+        "mapGenVersion": 2,
+        "mapFamilyId": "cloud-mountain-talisman-realm",
+        "pathTopologyId": "zigzag_path",
+        "obstacleLayoutId": "level-1-visual",
+        "transformId": "identity",
+        "leylineId": "none",
+        "specialLayerRuleId": "none"
+      },
+      "legacySeed": 1,
+      "legacyPoolId": "chapter1_maps",
+      "webgl2": true,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "resizeSequence": [
+        {
+          "canvasState": {
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 1280,
+              "height": 720
+            },
+            "backingStore": [
+              1280,
+              720
+            ],
+            "display": "block",
+            "visibility": "visible",
+            "opacity": 1
+          },
+          "drawingBuffer": [
+            1280,
+            720
+          ]
+        },
+        {
+          "canvasState": {
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 390,
+              "height": 844
+            },
+            "backingStore": [
+              390,
+              844
+            ],
+            "display": "block",
+            "visibility": "visible",
+            "opacity": 1
+          },
+          "drawingBuffer": [
+            390,
+            844
+          ]
+        },
+        {
+          "canvasState": {
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 844,
+              "height": 390
+            },
+            "backingStore": [
+              844,
+              390
+            ],
+            "display": "block",
+            "visibility": "visible",
+            "opacity": 1
+          },
+          "drawingBuffer": [
+            844,
+            390
+          ]
+        },
+        {
+          "canvasState": {
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 390,
+              "height": 844
+            },
+            "backingStore": [
+              390,
+              844
+            ],
+            "display": "block",
+            "visibility": "visible",
+            "opacity": 1
+          },
+          "drawingBuffer": [
+            390,
+            844
+          ]
+        }
+      ],
+      "resizeRestored": true
+    },
+    {
+      "seed": 2,
+      "templateId": "dual_entry_merge",
+      "generation": {
+        "mapGenVersion": 2,
+        "mapFamilyId": "cloud-mountain-talisman-realm",
+        "pathTopologyId": "dual_entry_merge",
+        "obstacleLayoutId": "level-1-visual",
+        "transformId": "identity",
+        "leylineId": "none",
+        "specialLayerRuleId": "none"
+      },
+      "legacySeed": 2,
+      "legacyPoolId": "chapter1_maps",
+      "webgl2": true,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "viewport": {
+        "canvasState": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 844
+          },
+          "backingStore": [
+            390,
+            844
+          ],
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "drawingBuffer": [
+          390,
+          844
+        ]
+      },
+      "touchJourney": true
+    },
+    {
+      "seed": 8,
+      "templateId": "straight_pressure",
+      "generation": {
+        "mapGenVersion": 2,
+        "mapFamilyId": "cloud-mountain-talisman-realm",
+        "pathTopologyId": "straight_pressure",
+        "obstacleLayoutId": "level-1-visual",
+        "transformId": "identity",
+        "leylineId": "none",
+        "specialLayerRuleId": "none"
+      },
+      "legacySeed": 8,
+      "legacyPoolId": "chapter1_maps",
+      "webgl2": true,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "viewport": {
+        "canvasState": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 844
+          },
+          "backingStore": [
+            390,
+            844
+          ],
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "drawingBuffer": [
+          390,
+          844
+        ]
+      },
+      "touchJourney": true
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "actual-desktop-seed-1.png",
+      "width": 1280,
+      "height": 720,
+      "sha256": "a1163e6839a22d142b0a48d70f4b4734e42697f2ab6f2631e04db739d81ca754",
+      "pixelProof": {
+        "pass": true,
+        "width": 1280,
+        "height": 720,
+        "differentPixelCount": 26036,
+        "minimum": 4608
+      },
+      "canvasPixelProof": {
+        "pass": true,
+        "width": 1280,
+        "height": 720,
+        "differentPixelCount": 18484,
+        "minimum": 4608,
+        "hudExcluded": true,
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1280,
+          "height": 720
+        },
+        "computed": {
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "backingStore": [
+          1280,
+          720
+        ],
+        "drawingBuffer": [
+          1280,
+          720
+        ]
+      }
+    },
+    {
+      "name": "actual-portrait-seed-1.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "f156e0aaf6931fe3becb789c7c979280f103ea7bb191ea2c88af5bcd67dba312",
+      "pixelProof": {
+        "pass": true,
+        "width": 390,
+        "height": 844,
+        "differentPixelCount": 13494,
+        "minimum": 1646
+      },
+      "canvasPixelProof": {
+        "pass": true,
+        "width": 390,
+        "height": 844,
+        "differentPixelCount": 5854,
+        "minimum": 1646,
+        "hudExcluded": true,
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "computed": {
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "backingStore": [
+          390,
+          844
+        ],
+        "drawingBuffer": [
+          390,
+          844
+        ]
+      }
+    },
+    {
+      "name": "actual-portrait-seed-2.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "66e704518924044f03ffe67e56f886e8dd8387c082fe81b446b869ac7165483e",
+      "pixelProof": {
+        "pass": true,
+        "width": 390,
+        "height": 844,
+        "differentPixelCount": 14858,
+        "minimum": 1646
+      },
+      "canvasPixelProof": {
+        "pass": true,
+        "width": 390,
+        "height": 844,
+        "differentPixelCount": 6068,
+        "minimum": 1646,
+        "hudExcluded": true,
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "computed": {
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "backingStore": [
+          390,
+          844
+        ],
+        "drawingBuffer": [
+          390,
+          844
+        ]
+      }
+    },
+    {
+      "name": "actual-portrait-seed-8.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "e539a22bea4039f803b692873411b719b3648435ffbf051e93a13efccb709d28",
+      "pixelProof": {
+        "pass": true,
+        "width": 390,
+        "height": 844,
+        "differentPixelCount": 14415,
+        "minimum": 1646
+      },
+      "canvasPixelProof": {
+        "pass": true,
+        "width": 390,
+        "height": 844,
+        "differentPixelCount": 5598,
+        "minimum": 1646,
+        "hudExcluded": true,
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "computed": {
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "backingStore": [
+          390,
+          844
+        ],
+        "drawingBuffer": [
+          390,
+          844
+        ]
+      }
+    },
+    {
+      "name": "actual-landscape-seed-1.png",
+      "width": 844,
+      "height": 390,
+      "sha256": "65becdc79e4a1b0de47e482fb9bb160e24bbd1b1f53bb5e24b84d15e7aa43d60",
+      "pixelProof": {
+        "pass": true,
+        "width": 844,
+        "height": 390,
+        "differentPixelCount": 12513,
+        "minimum": 1646
+      },
+      "canvasPixelProof": {
+        "pass": true,
+        "width": 844,
+        "height": 390,
+        "differentPixelCount": 5604,
+        "minimum": 1646,
+        "hudExcluded": true,
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 844,
+          "height": 390
+        },
+        "computed": {
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "backingStore": [
+          844,
+          390
+        ],
+        "drawingBuffer": [
+          844,
+          390
+        ]
+      }
+    },
+    {
+      "name": "actual-portrait-restored-seed-1.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "f156e0aaf6931fe3becb789c7c979280f103ea7bb191ea2c88af5bcd67dba312",
+      "pixelProof": {
+        "pass": true,
+        "width": 390,
+        "height": 844,
+        "differentPixelCount": 13494,
+        "minimum": 1646
+      },
+      "canvasPixelProof": {
+        "pass": true,
+        "width": 390,
+        "height": 844,
+        "differentPixelCount": 5854,
+        "minimum": 1646,
+        "hudExcluded": true,
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "computed": {
+          "display": "block",
+          "visibility": "visible",
+          "opacity": 1
+        },
+        "backingStore": [
+          390,
+          844
+        ],
+        "drawingBuffer": [
+          390,
+          844
+        ]
+      }
+    }
+  ],
+  "errors": {
+    "console": [],
+    "page": [],
+    "request": [],
+    "http": []
+  },
+  "cleanup": {
+    "browserClosed": true,
+    "previewClosed": true,
+    "previewExitCode": 143,
+    "previewSignal": null,
+    "candidateRemoved": true,
+    "temporaryRootRemoved": true
+  },
+  "remainingFinalStages": [
+    "L4 correctness and lifecycle review",
+    "L4 scope and anti-fake review",
+    "L4 map readability review",
+    "release archive",
+    "user release approval"
+  ]
+}

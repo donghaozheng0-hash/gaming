@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "taskId": "MAP-RUNTIME-FOUNDATION-01",
+  "status": "ENGINEER_GATE_PASS",
+  "pass": true,
+  "finalAcceptancePass": false,
+  "platformClaim": "MOBILE_BROWSER_PREVALIDATED",
+  "startedAt": "2026-09-03T11:44:56.672Z",
+  "completedAt": "2026-09-03T11:45:10.778Z",
+  "sourceCommit": "dc6de99f07b38413ce485e12e2b8324d39d69cc7",
+  "supervisorCommit": "21755ddd539d122456aca5058ef80f991dd3a336",
+  "supervisorTree": "b6487c153412e6bf15adf3d7c5b971b5cea2dfdd",
+  "engineerCommit": "a79d93292034ee6d8170deb2b0055630afd0d949",
+  "engineerTree": "27252bf0f5aebbc64b50191f597273c134f6899e",
+  "contractSha256": "11484e4aa0ce495a7ba9de29389dd51d694c6e36ae9b2409171a93fbc63916e8",
+  "manifestSha256": "11924ca7e6c824535b1e1720d85dd43d8b24411f434e66da481b910b8ed02f93",
+  "testPolicy": {
+    "incrementalTestPath": "tests/map.runtime.foundation.gate.test.ts",
+    "expectedIncrementalTestCount": 20,
+    "baselineFullTestCount": 138,
+    "expectedFullTestCount": 158,
+    "forbidSkipTodoOnly": true
+  },
+  "remainingFinalStages": [
+    "browser runtime evidence",
+    "L4 correctness and lifecycle review",
+    "L4 scope and anti-fake review",
+    "L4 map readability review",
+    "release archive",
+    "user release approval"
+  ],
+  "cleanup": {
+    "candidateRemoved": true,
+    "temporaryRootRemoved": true
+  },
+  "results": [
+    {
+      "name": "role boundary",
+      "pass": true
+    },
+    {
+      "name": "fresh candidate checkout",
+      "pass": true
+    },
+    {
+      "name": "fresh candidate binding",
+      "pass": true
+    },
+    {
+      "name": "trusted dependency install",
+      "pass": true
+    },
+    {
+      "name": "locked map gate shape",
+      "pass": true
+    },
+    {
+      "name": "required deliverables",
+      "pass": true
+    },
+    {
+      "name": "forbidden patterns",
+      "pass": true
+    },
+    {
+      "name": "balance baseline",
+      "pass": true
+    },
+    {
+      "name": "isolation",
+      "pass": true
+    },
+    {
+      "name": "config tables",
+      "pass": true
+    },
+    {
+      "name": "typescript",
+      "pass": true
+    },
+    {
+      "name": "map runtime foundation gate",
+      "pass": true
+    },
+    {
+      "name": "prior 138 regression",
+      "pass": true
+    },
+    {
+      "name": "full 158 regression",
+      "pass": true
+    },
+    {
+      "name": "production build",
+      "pass": true
+    },
+    {
+      "name": "fresh candidate unchanged",
+      "pass": true
+    }
+  ]
+}

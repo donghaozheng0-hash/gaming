@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "taskId": "MAP-RUNTIME-FOUNDATION-01",
+  "displayMilestone": "MAP-VISUAL-FOUNDATION-01 · A",
+  "status": "TECHNICAL_ACCEPTANCE_PASS_AWAITING_USER_RELEASE_APPROVAL",
+  "recordedOn": "2026-09-04",
+  "technicalAcceptancePass": true,
+  "finalAcceptancePass": false,
+  "platformAcceptancePass": false,
+  "releaseAuthorized": false,
+  "authorizedActions": [],
+  "bindings": {
+    "sourceCommit": "dc6de99f07b38413ce485e12e2b8324d39d69cc7",
+    "supervisorCommit": "21755ddd539d122456aca5058ef80f991dd3a336",
+    "supervisorTree": "b6487c153412e6bf15adf3d7c5b971b5cea2dfdd",
+    "engineerCommit": "a79d93292034ee6d8170deb2b0055630afd0d949",
+    "engineerTree": "27252bf0f5aebbc64b50191f597273c134f6899e"
+  },
+  "archivePolicy": {
+    "localBranch": "codex/map-runtime-foundation-01-release",
+    "archiveParent": "a79d93292034ee6d8170deb2b0055630afd0d949",
+    "archiveCommitResolvedFromGit": "single direct child of engineer I; no self-referential commit hash",
+    "changedPathCount": 17,
+    "addedPathCount": 13,
+    "modifiedPathCount": 4,
+    "exactAllowedPaths": [
+      "docs/PROJECT_BRAIN.md",
+      "docs/CODEX_TASKS.md",
+      "docs/TECH_DEBT.md",
+      "docs/WORKFLOW.md",
+      "docs/iterations/MAP-RUNTIME-FOUNDATION-01/ACCEPTANCE.md",
+      "docs/iterations/MAP-RUNTIME-FOUNDATION-01/evidence/acceptance-summary.json",
+      "docs/iterations/MAP-RUNTIME-FOUNDATION-01/evidence/engineer-gate.json",
+      "docs/iterations/MAP-RUNTIME-FOUNDATION-01/evidence/browser-evidence.json",
+      "docs/iterations/MAP-RUNTIME-FOUNDATION-01/evidence/l4-correctness-lifecycle.json",
+      "docs/iterations/MAP-RUNTIME-FOUNDATION-01/evidence/l4-scope-anti-fake.json",
+      "docs/iterations/MAP-RUNTIME-FOUNDATION-01/evidence/l4-map-readability.json",
+      "docs/iterations/MAP-RUNTIME-FOUNDATION-01/evidence/browser/actual-desktop-seed-1.png",
+      "docs/iterations/MAP-RUNTIME-FOUNDATION-01/evidence/browser/actual-portrait-seed-1.png",
+      "docs/iterations/MAP-RUNTIME-FOUNDATION-01/evidence/browser/actual-portrait-seed-2.png",
+      "docs/iterations/MAP-RUNTIME-FOUNDATION-01/evidence/browser/actual-portrait-seed-8.png",
+      "docs/iterations/MAP-RUNTIME-FOUNDATION-01/evidence/browser/actual-landscape-seed-1.png",
+      "docs/iterations/MAP-RUNTIME-FOUNDATION-01/evidence/browser/actual-portrait-restored-seed-1.png"
+    ],
+    "supervisorStatusFilesAppendOnly": [
+      "docs/PROJECT_BRAIN.md",
+      "docs/CODEX_TASKS.md",
+      "docs/TECH_DEBT.md",
+      "docs/WORKFLOW.md"
+    ],
+    "newAcceptanceRecord": "docs/iterations/MAP-RUNTIME-FOUNDATION-01/ACCEPTANCE.md",
+    "evidenceFileCount": 12,
+    "lockedSupervisorArtifactsChanged": 0,
+    "businessSourcePathsChanged": 0,
+    "engineerChangesToSupervisorFiles": 0
+  },
+  "evidence": {
+    "contractSha256": "11484e4aa0ce495a7ba9de29389dd51d694c6e36ae9b2409171a93fbc63916e8",
+    "manifestSha256": "11924ca7e6c824535b1e1720d85dd43d8b24411f434e66da481b910b8ed02f93",
+    "lockedSupervisorReportSha256": "18b1090fb109b5d055f66a7b1506d8ff355501cdd0b4b789073a98b85cc927e1",
+    "fileSha256": {
+      "engineer-gate.json": "51ec46f74242d14c09f2afadc03c128cfee3bbf55c9500ffb349ecbca0248f93",
+      "browser-evidence.json": "477277f21b3ef735ec3e44bc4aabe5197b74666776a0f859eb56b371c95833d0",
+      "l4-correctness-lifecycle.json": "24b605c9f19f7cb980f8d13d391c7838854304d50d1bf8a12c2846130e9870f2",
+      "l4-scope-anti-fake.json": "1dc983a74d11ab5a75704fb58c79bf30ab2cef126b2fb11c587c95618e5021c9",
+      "l4-map-readability.json": "396d9228595d492a50dc07452f4ce38bbfaa94576a71c5631ca4080069b56789"
+    },
+    "screenshots": [
+      {
+        "name": "actual-desktop-seed-1.png",
+        "width": 1280,
+        "height": 720,
+        "sha256": "a1163e6839a22d142b0a48d70f4b4734e42697f2ab6f2631e04db739d81ca754"
+      },
+      {
+        "name": "actual-portrait-seed-1.png",
+        "width": 390,
+        "height": 844,
+        "sha256": "f156e0aaf6931fe3becb789c7c979280f103ea7bb191ea2c88af5bcd67dba312"
+      },
+      {
+        "name": "actual-portrait-seed-2.png",
+        "width": 390,
+        "height": 844,
+        "sha256": "66e704518924044f03ffe67e56f886e8dd8387c082fe81b446b869ac7165483e"
+      },
+      {
+        "name": "actual-portrait-seed-8.png",
+        "width": 390,
+        "height": 844,
+        "sha256": "e539a22bea4039f803b692873411b719b3648435ffbf051e93a13efccb709d28"
+      },
+      {
+        "name": "actual-landscape-seed-1.png",
+        "width": 844,
+        "height": 390,
+        "sha256": "65becdc79e4a1b0de47e482fb9bb160e24bbd1b1f53bb5e24b84d15e7aa43d60"
+      },
+      {
+        "name": "actual-portrait-restored-seed-1.png",
+        "width": 390,
+        "height": 844,
+        "sha256": "f156e0aaf6931fe3becb789c7c979280f103ea7bb191ea2c88af5bcd67dba312"
+      }
+    ],
+    "actualProductionPrepPngCount": 6,
+    "supervisorHarnessPngCount": 0,
+    "originalAutomatedReportsUnmodified": true
+  },
+  "results": {
+    "roleBoundary": "PASS",
+    "engineerChangedPaths": "8/8 exact; 1A+7M",
+    "engineerGateStages": "16/16",
+    "incrementalTests": "20/20",
+    "priorRegression": "138/138",
+    "fullRegression": "158/158",
+    "balanceIsolationConfigTypescriptBuild": "PASS",
+    "v1ReplayV2EnvelopeSevenDomainsAndNegativeCases": "PASS",
+    "browserScreenshots": "6/6",
+    "seeds": [
+      1,
+      2,
+      8
+    ],
+    "seedOneResizeSequence": [
+      "1280x720",
+      "390x844",
+      "844x390",
+      "390x844"
+    ],
+    "seedsTwoAndEightViewport": "390x844",
+    "portraitRestorationByteIdentical": true,
+    "hardwareWebgl2": "Apple M5",
+    "consolePageRequestHttpErrors": 0,
+    "l4CorrectnessLifecycle": "PASS",
+    "l4ScopeAntiFake": "PASS",
+    "l4MapReadability": "PASS",
+    "taskPreviewAndTemporaryCandidatesCleaned": true
+  },
+  "reviewers": {
+    "correctnessLifecycle": "/root/map_l4_correctness_final",
+    "scopeAntiFake": "/root/map_l4_scope_final",
+    "mapReadability": "/root/map_l4_readability_confirm"
+  },
+  "platformBoundary": {
+    "target": "WECHAT_MINIGAME",
+    "claim": "MOBILE_BROWSER_PREVALIDATED",
+    "platformComplete": false,
+    "wechatDevtoolsExecuted": false,
+    "realDeviceExecuted": false,
+    "realWechatLoginExecuted": false,
+    "performanceSpecificAcceptanceExecuted": false
+  },
+  "observations": [
+    "Desktop cards overlap a small decorative lower-paper margin, unchanged from the accepted prior PREP screenshot; routes, core and open slots remain visible.",
+    "Images prove production PREP map readability and runtime identities, not new dynamic-combat or monster-occlusion coverage.",
+    "Original automated finalAcceptancePass=false values preserve their historical stage; later L4 conclusions are recorded separately."
+  ],
+  "environmentRetry": {
+    "initialPreviewError": "EPERM listening on 127.0.0.1:4183 under sandbox",
+    "source": "parent-session terminal observation",
+    "failedJsonArchived": false,
+    "retry": "same trusted browser command with approved escalation",
+    "successfulReport": "browser-evidence.json"
+  },
+  "scope": {
+    "backgroundBImplemented": false,
+    "fullMapSystemImplemented": false,
+    "depthMapPolicyImplemented": false,
+    "gameplayOrBalanceChanged": false,
+    "existingDebtsUnchanged": [
+      4,
+      6,
+      8
+    ],
+    "newConfirmedTechnicalDebt": []
+  },
+  "remaining": [
+    "Obtain separate explicit user release approval before any push, PR, main merge, tag or release.",
+    "Prepare and approve the independent CLOUD-BACKGROUND-UI-01 supervisor package before B implementation.",
+    "Future map families, depth policies, gameplay terrain, leyline and Boss rules require their own contracts and balance validation.",
+    "WeChat DevTools, real devices, final art and performance acceptance remain future work."
+  ]
+}

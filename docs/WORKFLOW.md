@@ -137,3 +137,11 @@ Next Codex task:
 - E1–E4 只修正监督探针打包、图鉴构图、framing 新帧等待与五行 glyph 比较器；业务目标、工程白名单和验收阈值未放宽。
 - 工程门 16/16、全量 138/138、14/14 浏览器图、三个 L4 语义门全部 PASS；证据归档明确区分 12 张 actual-game 与 2 张 supervisor harness。
 - 平台结论严格为 `MOBILE_BROWSER_PREVALIDATED`。本地 V 归档不授权任何 outward action；产品负责人批准前禁止 push、PR、`main` 合并与 tag。
+
+## 2026-09-04 · MAP-RUNTIME-FOUNDATION-01 技术验收归档
+
+- source `dc6de99` → S `21755dd` → I `a79d932` 单亲直连；工程精确 8 路径、15 个锁定监督文件零变化。监督者重新执行可信 boundary，并核对已通过的 fresh-checkout 工程门与浏览器报告绑定；未覆盖原始报告。
+- 工程门 16/16、20/138/158 测试矩阵、6 张 production PREP PNG 与三项独立 L4 全绿。原自动报告的 `finalAcceptancePass=false` 保留阶段事实；新的验收汇总记录后续 L4 与本地归档，不伪造发布批准。
+- 本地归档精确 17 路径：本节等 4 个全局文档只追加；新增 1 份验收、6 份 JSON 和 6 张原始 PNG。旧 brief/contract/manifest/gate/项目书/红线与业务文件均不修改。
+- 浏览器首轮因沙盒 preview 监听 EPERM 中断，获准后同命令重跑成功；该环境重试依据会话终端记录，没有伪造首轮失败 JSON。成功报告确认资源清理；历史 T8 prunable 条目不属本批且未处理。
+- `MOBILE_BROWSER_PREVALIDATED`、微信未验、本批未发布、B 未施工；下一阶段授权另行确认。

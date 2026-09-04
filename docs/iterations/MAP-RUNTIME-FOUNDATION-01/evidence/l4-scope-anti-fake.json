@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "taskId": "MAP-RUNTIME-FOUNDATION-01",
+  "review": "L4_SCOPE_ANTI_FAKE",
+  "status": "PASS",
+  "reviewedOn": "2026-09-04",
+  "reviewer": "/root/map_l4_scope_final",
+  "method": "Independent read-only full diff, trusted harness, report and PNG binding review; no full gate rerun or file edits.",
+  "sourceCommit": "dc6de99f07b38413ce485e12e2b8324d39d69cc7",
+  "supervisorCommit": "21755ddd539d122456aca5058ef80f991dd3a336",
+  "supervisorTree": "b6487c153412e6bf15adf3d7c5b971b5cea2dfdd",
+  "engineerCommit": "a79d93292034ee6d8170deb2b0055630afd0d949",
+  "engineerTree": "27252bf0f5aebbc64b50191f597273c134f6899e",
+  "blockingFindings": [],
+  "checks": {
+    "singleParentSourceSupervisorEngineerChain": true,
+    "exactEightPathsOneAddedSevenModified": true,
+    "noDeletesRenamesModesOrSymlinks": true,
+    "engineerTrackedUntrackedIgnoredClean": true,
+    "allFifteenSupervisorFilesFourWayBlobMatch": true,
+    "noUiRendererAssetsGameplayGeometryR3OrBackgroundBChanges": true,
+    "realControllerRuntimeAssemblyGeneratorConsumption": true,
+    "sixteenOrderedQualityStagesAndStrictTestCounts": true,
+    "contractManifestReportsAndObserverShaMatched": true,
+    "sixPngMatrixSignaturesDimensionsAndShaMatched": true,
+    "productionConfigAndRealAssembleBattleReadOnlyObserver": true,
+    "actualSplashLocalLoginHomeInfiniteSessionJourney": true,
+    "sameSeedSamePoolV2IdentityForThreeSeeds": true,
+    "webgl2AndResizeBackingStoreAndZeroErrors": true,
+    "taskPreviewAndTemporaryCandidatesCleaned": true
+  },
+  "evidenceHashes": {
+    "engineerGateSha256": "51ec46f74242d14c09f2afadc03c128cfee3bbf55c9500ffb349ecbca0248f93",
+    "browserEvidenceSha256": "477277f21b3ef735ec3e44bc4aabe5197b74666776a0f859eb56b371c95833d0"
+  },
+  "limitations": [
+    "Screenshots prove actual production PREP map path and layout, not dynamic combat or new background art.",
+    "WeChat DevTools, real devices and performance-specific acceptance are not executed.",
+    "Initial EPERM retry is a parent-session observation, not an independently recovered failure JSON.",
+    "Unrelated historical T8 prunable worktree entry left untouched.",
+    "No release authorization."
+  ],
+  "platformClaim": "MOBILE_BROWSER_PREVALIDATED",
+  "platformComplete": false
+}
