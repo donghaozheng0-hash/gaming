@@ -1,0 +1,362 @@
+{
+  "taskId": "CLOUD-BACKGROUND-UI-01",
+  "status": "SOURCE_BROWSER_OBSERVER_SMOKE_PASS",
+  "pass": true,
+  "sourceSmokeOnly": true,
+  "productionAcceptancePass": false,
+  "platformClaim": "MOBILE_BROWSER_PREVALIDATED",
+  "sourceCommit": "0315713fe41f76db2575e1ac45aa77781070cf1b",
+  "measuredCommit": "0315713fe41f76db2575e1ac45aa77781070cf1b",
+  "scriptSha256": "9ae4075c719c8d8c4dfbbece7f30ff4e33743234b50ab9f3c33b84c345fca5a4",
+  "startedAt": "2026-09-05T02:20:59.012Z",
+  "journeys": [
+    {
+      "seed": 1,
+      "sequence": [
+        {
+          "generation": {
+            "mapGenVersion": 2,
+            "mapFamilyId": "cloud-mountain-talisman-realm",
+            "pathTopologyId": "zigzag_path",
+            "obstacleLayoutId": "level-1-visual",
+            "transformId": "identity",
+            "leylineId": "none",
+            "specialLayerRuleId": "none"
+          },
+          "templateId": "zigzag_path",
+          "phase": "prep",
+          "routeCount": 1,
+          "slotCount": 2,
+          "canvas": [
+            1280,
+            720
+          ],
+          "webgl2": true,
+          "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+          "corners": [
+            {
+              "x": 683.4654840378539,
+              "y": 195.0559584725589
+            },
+            {
+              "x": 563.7068205411459,
+              "y": 649.5194958875475
+            },
+            {
+              "x": 340.4047931853524,
+              "y": 324.652019585365
+            },
+            {
+              "x": 683.4654840378539,
+              "y": 195.0559584725589
+            },
+            {
+              "x": 970.0273475978747,
+              "y": 398.938535060102
+            },
+            {
+              "x": 340.4047931853524,
+              "y": 324.652019585365
+            },
+            {
+              "x": 970.0273475978747,
+              "y": 398.938535060102
+            },
+            {
+              "x": 563.7068205411459,
+              "y": 649.5194958875475
+            }
+          ],
+          "hud": [
+            {
+              "x": 18,
+              "y": 18,
+              "width": 142,
+              "height": 65.4375
+            },
+            {
+              "x": 1120,
+              "y": 18,
+              "width": 142,
+              "height": 89.1875
+            }
+          ],
+          "hudRatio": 0.023824598524305556,
+          "cameraRadius": 21.899513834584084,
+          "resources": {
+            "scenes": 1,
+            "meshes": 91,
+            "textures": 0,
+            "cache": 0
+          }
+        },
+        {
+          "generation": {
+            "mapGenVersion": 2,
+            "mapFamilyId": "cloud-mountain-talisman-realm",
+            "pathTopologyId": "zigzag_path",
+            "obstacleLayoutId": "level-1-visual",
+            "transformId": "identity",
+            "leylineId": "none",
+            "specialLayerRuleId": "none"
+          },
+          "templateId": "zigzag_path",
+          "phase": "prep",
+          "routeCount": 1,
+          "slotCount": 2,
+          "canvas": [
+            390,
+            844
+          ],
+          "webgl2": true,
+          "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+          "corners": [
+            {
+              "x": 222.63919490597405,
+              "y": 317.11400091953436
+            },
+            {
+              "x": 158.94512497173338,
+              "y": 558.8220841734975
+            },
+            {
+              "x": 21.579799480748566,
+              "y": 401.5388710194828
+            },
+            {
+              "x": 222.63919490597405,
+              "y": 317.11400091953436
+            },
+            {
+              "x": 376.6934713511693,
+              "y": 443.43724618084667
+            },
+            {
+              "x": 21.579799480748566,
+              "y": 401.5388710194828
+            },
+            {
+              "x": 376.6934713511693,
+              "y": 443.43724618084667
+            },
+            {
+              "x": 158.94512497173338,
+              "y": 558.8220841734975
+            }
+          ],
+          "hud": [
+            {
+              "x": 18,
+              "y": 18,
+              "width": 160,
+              "height": 63.1875
+            },
+            {
+              "x": 230,
+              "y": 18,
+              "width": 142,
+              "height": 77.9375
+            }
+          ],
+          "hudRatio": 0.06433687264552193,
+          "cameraRadius": 45.433612677602156,
+          "resources": {
+            "scenes": 1,
+            "meshes": 91,
+            "textures": 0,
+            "cache": 0
+          }
+        },
+        {
+          "generation": {
+            "mapGenVersion": 2,
+            "mapFamilyId": "cloud-mountain-talisman-realm",
+            "pathTopologyId": "zigzag_path",
+            "obstacleLayoutId": "level-1-visual",
+            "transformId": "identity",
+            "leylineId": "none",
+            "specialLayerRuleId": "none"
+          },
+          "templateId": "zigzag_path",
+          "phase": "prep",
+          "routeCount": 1,
+          "slotCount": 2,
+          "canvas": [
+            844,
+            390
+          ],
+          "webgl2": true,
+          "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+          "corners": [
+            {
+              "x": 445.237931750189,
+              "y": 106.81596907729829
+            },
+            {
+              "x": 381.6076687387863,
+              "y": 348.2818829579149
+            },
+            {
+              "x": 262.2743086243465,
+              "y": 176.15463412252979
+            },
+            {
+              "x": 445.237931750189,
+              "y": 106.81596907729829
+            },
+            {
+              "x": 597.6692472538331,
+              "y": 215.72647351626694
+            },
+            {
+              "x": 262.2743086243465,
+              "y": 176.15463412252979
+            },
+            {
+              "x": 597.6692472538331,
+              "y": 215.72647351626694
+            },
+            {
+              "x": 381.6076687387863,
+              "y": 348.2818829579149
+            }
+          ],
+          "hud": [
+            {
+              "x": 18,
+              "y": 18,
+              "width": 142,
+              "height": 64.28125
+            },
+            {
+              "x": 684,
+              "y": 18,
+              "width": 142,
+              "height": 83.40625
+            }
+          ],
+          "hudRatio": 0.06371255620366995,
+          "cameraRadius": 22.26675900778601,
+          "resources": {
+            "scenes": 1,
+            "meshes": 91,
+            "textures": 0,
+            "cache": 0
+          }
+        },
+        {
+          "generation": {
+            "mapGenVersion": 2,
+            "mapFamilyId": "cloud-mountain-talisman-realm",
+            "pathTopologyId": "zigzag_path",
+            "obstacleLayoutId": "level-1-visual",
+            "transformId": "identity",
+            "leylineId": "none",
+            "specialLayerRuleId": "none"
+          },
+          "templateId": "zigzag_path",
+          "phase": "prep",
+          "routeCount": 1,
+          "slotCount": 2,
+          "canvas": [
+            390,
+            844
+          ],
+          "webgl2": true,
+          "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+          "corners": [
+            {
+              "x": 222.63919490597405,
+              "y": 317.11400091953436
+            },
+            {
+              "x": 158.94512497173338,
+              "y": 558.8220841734975
+            },
+            {
+              "x": 21.579799480748566,
+              "y": 401.5388710194828
+            },
+            {
+              "x": 222.63919490597405,
+              "y": 317.11400091953436
+            },
+            {
+              "x": 376.6934713511693,
+              "y": 443.43724618084667
+            },
+            {
+              "x": 21.579799480748566,
+              "y": 401.5388710194828
+            },
+            {
+              "x": 376.6934713511693,
+              "y": 443.43724618084667
+            },
+            {
+              "x": 158.94512497173338,
+              "y": 558.8220841734975
+            }
+          ],
+          "hud": [
+            {
+              "x": 18,
+              "y": 18,
+              "width": 160,
+              "height": 63.1875
+            },
+            {
+              "x": 230,
+              "y": 18,
+              "width": 142,
+              "height": 77.9375
+            }
+          ],
+          "hudRatio": 0.06433687264552193,
+          "cameraRadius": 45.433612677602156,
+          "resources": {
+            "scenes": 1,
+            "meshes": 91,
+            "textures": 0,
+            "cache": 0
+          }
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "prep-seed-1-view-0.png",
+      "sha256": "a1163e6839a22d142b0a48d70f4b4734e42697f2ab6f2631e04db739d81ca754"
+    },
+    {
+      "name": "prep-seed-1-view-1.png",
+      "sha256": "f156e0aaf6931fe3becb789c7c979280f103ea7bb191ea2c88af5bcd67dba312"
+    },
+    {
+      "name": "prep-seed-1-view-2.png",
+      "sha256": "65becdc79e4a1b0de47e482fb9bb160e24bbd1b1f53bb5e24b84d15e7aa43d60"
+    },
+    {
+      "name": "prep-seed-1-view-3.png",
+      "sha256": "f156e0aaf6931fe3becb789c7c979280f103ea7bb191ea2c88af5bcd67dba312"
+    }
+  ],
+  "diagnostics": {},
+  "errors": [],
+  "cleanup": {
+    "browserClosed": true,
+    "serverClosed": true,
+    "temporaryRemoved": true
+  },
+  "chrome": "152.0.7977.76",
+  "remainingManualGates": [
+    "configuration perturbation pixel comparison",
+    "production cancellation with delayed assets",
+    "actual restart/next-floor lifecycle",
+    "L4 combat occlusion/readability review",
+    "paired source/candidate performance"
+  ],
+  "finalAcceptancePass": false,
+  "finishedAt": "2026-09-05T02:21:01.292Z"
+}

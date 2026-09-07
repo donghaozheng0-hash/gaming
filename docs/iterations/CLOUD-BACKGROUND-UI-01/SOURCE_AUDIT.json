@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "candidateTaskId": "CLOUD-BACKGROUND-UI-01",
+  "status": "DRAFT_SOURCE_AUDIT",
+  "recordedOn": "2026-09-04",
+  "sourceCommit": "0315713fe41f76db2575e1ac45aa77781070cf1b",
+  "sourceTree": "7e297de99bbace106979842e9594c9e41cebd600",
+  "approvedArchiveCommit": "15cfddb0e8fc51b27fad890baa43b8b260de7bbf",
+  "engineerCommit": "a79d93292034ee6d8170deb2b0055630afd0d949",
+  "sourceBusinessAndBuildConfigurationDiffFromEngineer": [],
+  "push": {
+    "remote": "origin",
+    "url": "https://github.com/donghaozheng0-hash/gaming.git",
+    "ref": "refs/heads/codex/map-runtime-foundation-01-release",
+    "commandExitCode": 0,
+    "localHead": "0315713fe41f76db2575e1ac45aa77781070cf1b",
+    "lsRemoteHead": "0315713fe41f76db2575e1ac45aa77781070cf1b",
+    "githubApiHead": "0315713fe41f76db2575e1ac45aa77781070cf1b",
+    "threeWayFullShaMatch": true,
+    "prCreated": false,
+    "mainMerged": false,
+    "tagsCreated": false,
+    "forcePush": false
+  },
+  "baselineTechnicalAcceptance": {
+    "incrementalTests": "20/20",
+    "priorTests": "138/138",
+    "fullTests": "158/158",
+    "qualityStages": "16/16",
+    "browserPrepPngs": 6,
+    "l4Reviews": 3,
+    "platformClaim": "MOBILE_BROWSER_PREVALIDATED",
+    "platformComplete": false
+  },
+  "planning": {
+    "readOnlyInventoryCompleted": true,
+    "businessFilesModified": 0,
+    "assetsGenerated": 0,
+    "testsModified": 0,
+    "engineerWorktreeCreated": false,
+    "supervisorContractLocked": false,
+    "proposalPaths": [
+      "docs/iterations/CLOUD-BACKGROUND-UI-01/PROPOSAL.md",
+      "docs/iterations/CLOUD-BACKGROUND-UI-01/PRELOCK_RISKS.md",
+      "docs/iterations/CLOUD-BACKGROUND-UI-01/SOURCE_AUDIT.json"
+    ],
+    "requiredBeforeLock": [
+      "User review of B proposal including explicit successor-test policy.",
+      "Validate layered texture loading with synchronous scene and NullEngine constraints.",
+      "Measure source performance and lock B budgets.",
+      "Complete independent supervisor contract/manifest/gates and obtain lock approval."
+    ]
+  }
+}

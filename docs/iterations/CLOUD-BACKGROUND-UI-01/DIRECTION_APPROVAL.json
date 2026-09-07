@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "taskId": "CLOUD-BACKGROUND-UI-01",
+  "recordedOn": "2026-09-04",
+  "sourceCommit": "0315713fe41f76db2575e1ac45aa77781070cf1b",
+  "userText": "ok",
+  "respondedTo": "是否同意按 B 方案继续完善监督包，包括保留 A 历史并新增明确继任验收",
+  "status": "DRAFT_USER_DIRECTION_APPROVED",
+  "authorized": ["continue supervisor package drafting", "prelock runtime asset diagnostics", "source performance baseline", "add explicit successor tests preserving immutable A history"],
+  "specLocked": false,
+  "engineerAuthorized": false,
+  "assetProductionAuthorized": false,
+  "releaseAuthorized": false,
+  "nextApproval": "user approval of the complete supervisor package before S commit and engineer worktree",
+  "lockApproval": {
+    "recordedOn": "2026-09-07",
+    "userText": "开始吧但是你要记住我们是微信小游戏，最好可以开发界面同步给我看到手机的开发界面",
+    "respondedTo": "2026-09-07 complete B supervisor package and LOCK_REVIEW.md",
+    "status": "SPEC_LOCKED",
+    "specLocked": true,
+    "engineerAuthorized": true,
+    "assetProductionAuthorized": true,
+    "releaseAuthorized": false,
+    "developmentPreview": "Provide a live phone-sized browser development view. Product target remains WeChat Mini Game. Browser preview is not WeChat DevTools or device acceptance; WX-RUNTIME-01 remains a separate scope.",
+    "historyPolicy": "The earlier direction-only approval above is retained as a historical record, superseded for current authorization by this lockApproval."
+  }
+}

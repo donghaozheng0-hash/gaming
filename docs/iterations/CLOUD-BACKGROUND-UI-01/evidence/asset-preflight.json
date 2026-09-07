@@ -1,0 +1,559 @@
+{
+  "schemaVersion": 1,
+  "taskId": "CLOUD-BACKGROUND-UI-01",
+  "kind": "SUPERVISOR_PRELOCK_API_DIAGNOSTIC_NOT_PRODUCTION_B",
+  "sourceCommit": "0315713fe41f76db2575e1ac45aa77781070cf1b",
+  "scriptSha256": "82cb677a26d0e2bd41dbc91fdc6e22466bc4785dee7f8c652ad6328a536982fb",
+  "startedAt": "2026-09-05T02:06:19.885Z",
+  "pass": true,
+  "engineeringAuthorized": false,
+  "productionAcceptancePass": false,
+  "port": 4184,
+  "cases": {
+    "handoff": {
+      "baseline": {
+        "scenes": 0,
+        "cache": 0
+      },
+      "afterLeaseRelease": {
+        "scenes": 1,
+        "cache": 4
+      },
+      "beforeBegin": {
+        "snapshot": {
+          "schemaVersion": 1,
+          "highestClearedDepth": 0,
+          "playerPower": 2000,
+          "phase": "ready",
+          "currentDepth": 1,
+          "activeBattleId": null,
+          "lastVictory": null
+        },
+        "serializedStore": [
+          [
+            "futa.infinite.progress.v1",
+            "{\"schemaVersion\":1,\"highestClearedDepth\":0,\"playerPower\":2000}"
+          ]
+        ],
+        "persistWrites": [
+          {
+            "key": "futa.infinite.progress.v1",
+            "value": "{\"schemaVersion\":1,\"highestClearedDepth\":0,\"playerPower\":2000}"
+          }
+        ]
+      },
+      "afterBegin": {
+        "snapshot": {
+          "schemaVersion": 1,
+          "highestClearedDepth": 0,
+          "playerPower": 2000,
+          "phase": "battle",
+          "currentDepth": 1,
+          "activeBattleId": "infinite:1",
+          "lastVictory": null
+        },
+        "serializedStore": [
+          [
+            "futa.infinite.progress.v1",
+            "{\"schemaVersion\":1,\"highestClearedDepth\":0,\"playerPower\":2000}"
+          ]
+        ],
+        "persistWrites": [
+          {
+            "key": "futa.infinite.progress.v1",
+            "value": "{\"schemaVersion\":1,\"highestClearedDepth\":0,\"playerPower\":2000}"
+          }
+        ]
+      },
+      "spec": {
+        "mode": "infinite",
+        "depth": 1,
+        "battleId": "infinite:1",
+        "seed": 1,
+        "encounterPower": 2000,
+        "playerPower": 2000
+      },
+      "urls": [
+        "/assets/probe-0-BwoQrfnj.png",
+        "/assets/probe-1-CcHImpHJ.png",
+        "/assets/probe-2-BpvE6U3M.png",
+        "/assets/probe-3-CDz3Ds_G.png"
+      ],
+      "audit": {
+        "events": [
+          {
+            "type": "onLoad",
+            "index": 0,
+            "afterTerminal": false,
+            "afterAbort": false
+          },
+          {
+            "type": "onLoad",
+            "index": 1,
+            "afterTerminal": false,
+            "afterAbort": false
+          },
+          {
+            "type": "onLoad",
+            "index": 2,
+            "afterTerminal": false,
+            "afterAbort": false
+          },
+          {
+            "type": "onLoad",
+            "index": 3,
+            "afterTerminal": false,
+            "afterAbort": false
+          }
+        ]
+      },
+      "handoffEvents": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "cacheShared": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "refsBeforeRelease": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "refsAfterRelease": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "gpuPixelsAfterLeaseRelease": [
+        [
+          200,
+          40,
+          40,
+          255
+        ],
+        [
+          40,
+          180,
+          70,
+          255
+        ],
+        [
+          30,
+          80,
+          210,
+          255
+        ],
+        [
+          210,
+          170,
+          30,
+          255
+        ]
+      ],
+      "sceneAliveAfterLeaseRelease": true,
+      "fallbackDisabled": true,
+      "cleanup": {
+        "scenes": 0,
+        "cache": 0
+      }
+    },
+    "failure": {
+      "baseline": {
+        "scenes": 0,
+        "cache": 0
+      },
+      "final": {
+        "scenes": 0,
+        "cache": 0
+      },
+      "audit": {
+        "events": [
+          {
+            "type": "onError",
+            "index": 3,
+            "message": "Error while trying to load image: /assets/probe-3-CDz3Ds_G.png?failure=1",
+            "afterTerminal": false,
+            "afterAbort": false
+          }
+        ]
+      },
+      "error": "Error: Texture onError: Error while trying to load image: /assets/probe-3-CDz3Ds_G.png?failure=1",
+      "before": {
+        "snapshot": {
+          "schemaVersion": 1,
+          "highestClearedDepth": 0,
+          "playerPower": 2000,
+          "phase": "ready",
+          "currentDepth": 1,
+          "activeBattleId": null,
+          "lastVictory": null
+        },
+        "serializedStore": [
+          [
+            "futa.infinite.progress.v1",
+            "{\"schemaVersion\":1,\"highestClearedDepth\":0,\"playerPower\":2000}"
+          ]
+        ],
+        "persistWrites": [
+          {
+            "key": "futa.infinite.progress.v1",
+            "value": "{\"schemaVersion\":1,\"highestClearedDepth\":0,\"playerPower\":2000}"
+          }
+        ]
+      },
+      "after": {
+        "snapshot": {
+          "schemaVersion": 1,
+          "highestClearedDepth": 0,
+          "playerPower": 2000,
+          "phase": "ready",
+          "currentDepth": 1,
+          "activeBattleId": null,
+          "lastVictory": null
+        },
+        "serializedStore": [
+          [
+            "futa.infinite.progress.v1",
+            "{\"schemaVersion\":1,\"highestClearedDepth\":0,\"playerPower\":2000}"
+          ]
+        ],
+        "persistWrites": [
+          {
+            "key": "futa.infinite.progress.v1",
+            "value": "{\"schemaVersion\":1,\"highestClearedDepth\":0,\"playerPower\":2000}"
+          }
+        ]
+      },
+      "beginBattleCalled": false,
+      "fallbackDisabled": true
+    },
+    "decodeFailure": {
+      "baseline": {
+        "scenes": 0,
+        "cache": 0
+      },
+      "final": {
+        "scenes": 0,
+        "cache": 0
+      },
+      "audit": {
+        "events": [
+          {
+            "type": "onError",
+            "index": 3,
+            "message": "Error while trying to load image: /assets/probe-3-CDz3Ds_G.png?decode=1",
+            "afterTerminal": false,
+            "afterAbort": false
+          }
+        ]
+      },
+      "error": "Error: Texture onError: Error while trying to load image: /assets/probe-3-CDz3Ds_G.png?decode=1",
+      "before": {
+        "snapshot": {
+          "schemaVersion": 1,
+          "highestClearedDepth": 0,
+          "playerPower": 2000,
+          "phase": "ready",
+          "currentDepth": 1,
+          "activeBattleId": null,
+          "lastVictory": null
+        },
+        "serializedStore": [
+          [
+            "futa.infinite.progress.v1",
+            "{\"schemaVersion\":1,\"highestClearedDepth\":0,\"playerPower\":2000}"
+          ]
+        ],
+        "persistWrites": [
+          {
+            "key": "futa.infinite.progress.v1",
+            "value": "{\"schemaVersion\":1,\"highestClearedDepth\":0,\"playerPower\":2000}"
+          }
+        ]
+      },
+      "after": {
+        "snapshot": {
+          "schemaVersion": 1,
+          "highestClearedDepth": 0,
+          "playerPower": 2000,
+          "phase": "ready",
+          "currentDepth": 1,
+          "activeBattleId": null,
+          "lastVictory": null
+        },
+        "serializedStore": [
+          [
+            "futa.infinite.progress.v1",
+            "{\"schemaVersion\":1,\"highestClearedDepth\":0,\"playerPower\":2000}"
+          ]
+        ],
+        "persistWrites": [
+          {
+            "key": "futa.infinite.progress.v1",
+            "value": "{\"schemaVersion\":1,\"highestClearedDepth\":0,\"playerPower\":2000}"
+          }
+        ]
+      },
+      "beginBattleCalled": false,
+      "fallbackDisabled": true
+    },
+    "cachedCancellation": {
+      "initial": {
+        "scenes": 0,
+        "cache": 0
+      },
+      "baselineWithWarmLease": {
+        "scenes": 0,
+        "cache": 4
+      },
+      "final": {
+        "scenes": 0,
+        "cache": 0
+      },
+      "rejection": "AbortError",
+      "audit": {
+        "events": [
+          {
+            "type": "onLoad",
+            "index": 0,
+            "afterTerminal": true,
+            "afterAbort": true
+          },
+          {
+            "type": "onLoad",
+            "index": 1,
+            "afterTerminal": true,
+            "afterAbort": true
+          },
+          {
+            "type": "onLoad",
+            "index": 2,
+            "afterTerminal": true,
+            "afterAbort": true
+          },
+          {
+            "type": "onLoad",
+            "index": 3,
+            "afterTerminal": true,
+            "afterAbort": true
+          }
+        ],
+        "aborted": true
+      },
+      "before": {
+        "snapshot": {
+          "schemaVersion": 1,
+          "highestClearedDepth": 0,
+          "playerPower": 2000,
+          "phase": "ready",
+          "currentDepth": 1,
+          "activeBattleId": null,
+          "lastVictory": null
+        },
+        "serializedStore": [
+          [
+            "futa.infinite.progress.v1",
+            "{\"schemaVersion\":1,\"highestClearedDepth\":0,\"playerPower\":2000}"
+          ]
+        ],
+        "persistWrites": [
+          {
+            "key": "futa.infinite.progress.v1",
+            "value": "{\"schemaVersion\":1,\"highestClearedDepth\":0,\"playerPower\":2000}"
+          }
+        ]
+      },
+      "after": {
+        "snapshot": {
+          "schemaVersion": 1,
+          "highestClearedDepth": 0,
+          "playerPower": 2000,
+          "phase": "ready",
+          "currentDepth": 1,
+          "activeBattleId": null,
+          "lastVictory": null
+        },
+        "serializedStore": [
+          [
+            "futa.infinite.progress.v1",
+            "{\"schemaVersion\":1,\"highestClearedDepth\":0,\"playerPower\":2000}"
+          ]
+        ],
+        "persistWrites": [
+          {
+            "key": "futa.infinite.progress.v1",
+            "value": "{\"schemaVersion\":1,\"highestClearedDepth\":0,\"playerPower\":2000}"
+          }
+        ]
+      },
+      "beginBattleCalled": false
+    },
+    "networkCancellation": {
+      "baseline": {
+        "scenes": 0,
+        "cache": 0
+      },
+      "atAbort": {
+        "scenes": 0,
+        "cache": 0
+      },
+      "before": {
+        "snapshot": {
+          "schemaVersion": 1,
+          "highestClearedDepth": 0,
+          "playerPower": 2000,
+          "phase": "ready",
+          "currentDepth": 1,
+          "activeBattleId": null,
+          "lastVictory": null
+        },
+        "serializedStore": [
+          [
+            "futa.infinite.progress.v1",
+            "{\"schemaVersion\":1,\"highestClearedDepth\":0,\"playerPower\":2000}"
+          ]
+        ],
+        "persistWrites": [
+          {
+            "key": "futa.infinite.progress.v1",
+            "value": "{\"schemaVersion\":1,\"highestClearedDepth\":0,\"playerPower\":2000}"
+          }
+        ]
+      },
+      "rejection": "AbortError",
+      "afterNetworkCompletion": {
+        "final": {
+          "scenes": 0,
+          "cache": 0
+        },
+        "after": {
+          "snapshot": {
+            "schemaVersion": 1,
+            "highestClearedDepth": 0,
+            "playerPower": 2000,
+            "phase": "ready",
+            "currentDepth": 1,
+            "activeBattleId": null,
+            "lastVictory": null
+          },
+          "serializedStore": [
+            [
+              "futa.infinite.progress.v1",
+              "{\"schemaVersion\":1,\"highestClearedDepth\":0,\"playerPower\":2000}"
+            ]
+          ],
+          "persistWrites": [
+            {
+              "key": "futa.infinite.progress.v1",
+              "value": "{\"schemaVersion\":1,\"highestClearedDepth\":0,\"playerPower\":2000}"
+            }
+          ]
+        },
+        "audit": {
+          "events": [],
+          "aborted": true
+        },
+        "beginBattleCalled": false,
+        "lateNetworkCannotResurrectNodes": true
+      }
+    },
+    "finalEngineCleanup": {
+      "beforeEngineDispose": {
+        "scenes": 0,
+        "cache": 0
+      },
+      "engineDisposed": true
+    }
+  },
+  "errors": [
+    {
+      "case": "expected HTTP 503 texture onError",
+      "type": "http",
+      "url": "http://127.0.0.1:4184/assets/probe-3-CDz3Ds_G.png?failure=1",
+      "status": 503
+    },
+    {
+      "case": "expected HTTP 503 texture onError",
+      "type": "console",
+      "message": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    }
+  ],
+  "cleanup": {
+    "browserClosed": true,
+    "serverClosed": true,
+    "candidateRemoved": true,
+    "temporaryRootRemoved": true
+  },
+  "sourceTree": "7e297de99bbace106979842e9594c9e41cebd600",
+  "lockSha256": "661317cbb93adad99c59a4b80a7e128e9ca222207b55d731bab566d82de60c5d",
+  "versions": {
+    "@babylonjs/core": "9.14.0",
+    "vite": "8.1.0",
+    "playwright-core": "1.61.1"
+  },
+  "harnessSha256": "53c510b6772cf6caad292d919091d3fbb9b2e52579e5ce004d0af02c5864cf37",
+  "testAssets": [
+    {
+      "name": "probe-0.png",
+      "width": 8,
+      "height": 8,
+      "sha256": "709a4e7efce04ae0dbcf9bf96e58bf1f86d7a1bcc572f88f969a0d4f0a7b3713",
+      "testOnly": true
+    },
+    {
+      "name": "probe-1.png",
+      "width": 8,
+      "height": 8,
+      "sha256": "239d47302d24c202e18bf4d7ed77922945cb8650d0d39495ab3cd6c7e4060d26",
+      "testOnly": true
+    },
+    {
+      "name": "probe-2.png",
+      "width": 8,
+      "height": 8,
+      "sha256": "13e2d2ee86530a33199ae37f806cbbac7dcabfa20ae313e27e7d2a24c3f24477",
+      "testOnly": true
+    },
+    {
+      "name": "probe-3.png",
+      "width": 8,
+      "height": 8,
+      "sha256": "5d182db77ee57ba4d1fc53d0ccc7aa0d74603cc1941a7984ac9eb220784f7211",
+      "testOnly": true
+    }
+  ],
+  "chrome": "152.0.7977.76",
+  "gpu": {
+    "webgl2": true,
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)"
+  },
+  "screenshot": {
+    "name": "diagnostic-texture-handoff.png",
+    "sha256": "353c44fe22df2cc4074c8c5be76dedbc6fb00cc489185c5027469d799ca6eba4",
+    "kind": "TEST_SWATCH_DIAGNOSTIC_NOT_GAME"
+  },
+  "expectedErrors": [
+    {
+      "case": "expected HTTP 503 texture onError",
+      "type": "http",
+      "url": "http://127.0.0.1:4184/assets/probe-3-CDz3Ds_G.png?failure=1",
+      "status": 503
+    },
+    {
+      "case": "expected HTTP 503 texture onError",
+      "type": "console",
+      "message": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    }
+  ],
+  "unexpectedErrors": [],
+  "frozenSourceUnchanged": true,
+  "status": "PRELOCK_API_FEASIBILITY_PASS",
+  "finishedAt": "2026-09-05T02:06:22.094Z"
+}
