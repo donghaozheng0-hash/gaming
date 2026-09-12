@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "taskId": "CLOUD-BACKGROUND-UI-01",
+  "errataId": "SPEC-ERRATA-r1",
+  "status": "USER_APPROVED_LOCKED",
+  "sourceCommit": "0315713fe41f76db2575e1ac45aa77781070cf1b",
+  "supervisorCommit": "a6d9895e0bb10b3589c92ecb510d2c505bdce0af",
+  "approval": {
+    "date": "2026-09-09",
+    "userReply": "可以",
+    "approvedRequest": "追加一份监督勘误，仅修正合法新增继任测试和基线截图的 Git copy-similarity 误判，保持工程白名单、测试和性能标准不变。"
+  },
+  "scope": "Only normalize enumerated supervisor copy similarities after proving the old path/mode/blob unchanged and the destination newly added. Engineer S->I copy/rename/delete/mode policy is unchanged.",
+  "errataAddedPaths": [
+    "docs/iterations/CLOUD-BACKGROUND-UI-01/SPEC-ERRATA-r1.md",
+    "acceptance/iterations/CLOUD-BACKGROUND-UI-01/spec-errata-r1.json",
+    "scripts/verify-cloud-background-ui-01-package-r1.mjs",
+    "scripts/cloud-background-ui-01-quality-gate-r1.mjs",
+    "scripts/cloud-background-ui-01-browser-evidence-r1.mjs"
+  ],
+  "supervisorCopyPairs": [
+    [
+      "docs/iterations/BATTLE-VISUAL-MVP-01/evidence/browser/actual-desktop-prep-atmosphere.png",
+      "docs/iterations/CLOUD-BACKGROUND-UI-01/evidence/prep-seed-1-view-0.png"
+    ],
+    [
+      "docs/iterations/BATTLE-VISUAL-MVP-01/evidence/browser/actual-portrait-prep-atmosphere.png",
+      "docs/iterations/CLOUD-BACKGROUND-UI-01/evidence/prep-seed-1-view-1.png"
+    ],
+    [
+      "docs/iterations/MAP-RUNTIME-FOUNDATION-01/evidence/browser/actual-landscape-seed-1.png",
+      "docs/iterations/CLOUD-BACKGROUND-UI-01/evidence/prep-seed-1-view-2.png"
+    ],
+    [
+      "docs/iterations/BATTLE-VISUAL-MVP-01/evidence/browser/actual-portrait-prep-atmosphere.png",
+      "docs/iterations/CLOUD-BACKGROUND-UI-01/evidence/prep-seed-1-view-3.png"
+    ],
+    [
+      "tests/map.runtime.foundation.gate.test.ts",
+      "tests/map.runtime.cloud.background.compat.gate.test.ts"
+    ]
+  ],
+  "errataDerivativePairs": [
+    [
+      "scripts/verify-cloud-background-ui-01-package.mjs",
+      "scripts/verify-cloud-background-ui-01-package-r1.mjs"
+    ],
+    [
+      "scripts/cloud-background-ui-01-quality-gate.mjs",
+      "scripts/cloud-background-ui-01-quality-gate-r1.mjs"
+    ],
+    [
+      "scripts/cloud-background-ui-01-browser-evidence.mjs",
+      "scripts/cloud-background-ui-01-browser-evidence-r1.mjs"
+    ]
+  ],
+  "preservedSupervisorSha256": {
+    "vitest.config.ts": "cbf4df500537f0532b0fc673f0366e3352cfc1d931c50f73468466e113f9d2ce",
+    "acceptance/iterations/CLOUD-BACKGROUND-UI-01/contract.json": "a3de3be432a5cf774b4498144ed408050559b7ceaa8b4099e6c2c5059b51fb71",
+    "acceptance/iterations/CLOUD-BACKGROUND-UI-01/manifest.json": "155695baf6c8e08b2f3586d3c7aae086cb49afb2e1ad990222c8342e4d901dac",
+    "docs/briefs/CLOUD-BACKGROUND-UI-01.md": "ba24dad13514838649c4e41f9d4e3708ca5da58c2d86aaa769858b473573aa6b",
+    "docs/iterations/CLOUD-BACKGROUND-UI-01/PROPOSAL.md": "673f32f5213f8dc57f57ec0f11e123536b93baf6a2c20e9c05cd153bbc93b565",
+    "docs/iterations/CLOUD-BACKGROUND-UI-01/PRELOCK_RISKS.md": "6ae75aa5ed5349fbe037363d98c9419be892007a4858d1efaefe4e1fb0a36016",
+    "docs/iterations/CLOUD-BACKGROUND-UI-01/SOURCE_AUDIT.json": "d4a1d018d1109b64c6194dcb23ae1385f1452807969ed1f33aa8026e3efe88b1",
+    "docs/iterations/CLOUD-BACKGROUND-UI-01/PROJECT_BOOK.md": "6a902668222d332f84c90f7b9e860a55b60cb03a0c14e432a9f5ed34d8506bdc",
+    "docs/iterations/CLOUD-BACKGROUND-UI-01/REDLINES.md": "0a1df141af9837d1afe414d1e106ab79cb8c033ec79e270647ed5bf718466f1c",
+    "docs/iterations/CLOUD-BACKGROUND-UI-01/DIRECTION_APPROVAL.json": "fa029f2f825a84e3bf2d165c0ec5016276216b28df20351fba802810fd055bc6",
+    "docs/iterations/CLOUD-BACKGROUND-UI-01/SPEC_SUCCESSION_r1.md": "9344aa93dbeaada093d4b96cce5b844e65b4f6a8794389b3b7839851ecf6b324",
+    "docs/iterations/CLOUD-BACKGROUND-UI-01/DISPATCH.md": "fe9a2382a2d784041c6f73b771a353246c7e605f261bb2f734750db24534bef1",
+    "docs/iterations/CLOUD-BACKGROUND-UI-01/PRELOCK_PROGRESS.md": "9beaf6cf9db7ae8a928f799c4cbab25b042fb219ee2e4f52e1bfa74e357b3cb8",
+    "docs/iterations/CLOUD-BACKGROUND-UI-01/SUPERVISOR_MANUAL.md": "3445e47b13ef9aff53eab886e00d9db35df4b78db35419ed0b2ebf4f78a065d1",
+    "docs/iterations/CLOUD-BACKGROUND-UI-01/LOCK_REVIEW.md": "ae48e048fa555359012feb6ec31cd72a75639e431947e7cc9c3659b85953fbe4",
+    "docs/iterations/CLOUD-BACKGROUND-UI-01/evidence/asset-preflight.json": "adc153e88d1bcfdda7462899f2aa255da8eb4f04a09ad7d0a3056cf1d0017565",
+    "docs/iterations/CLOUD-BACKGROUND-UI-01/evidence/diagnostic-texture-handoff.png": "353c44fe22df2cc4074c8c5be76dedbc6fb00cc489185c5027469d799ca6eba4",
+    "docs/iterations/CLOUD-BACKGROUND-UI-01/evidence/source-performance.json": "98ecb8a6327f339609fd921b54e473db9921ff1deffb65057cea519112c0874a",
+    "docs/iterations/CLOUD-BACKGROUND-UI-01/evidence/source-browser-observer.json": "4676f4c2f54fb9457b18f38ae3936af478b8af3cd365de8253c877fc9857cf63",
+    "docs/iterations/CLOUD-BACKGROUND-UI-01/evidence/prep-seed-1-view-0.png": "a1163e6839a22d142b0a48d70f4b4734e42697f2ab6f2631e04db739d81ca754",
+    "docs/iterations/CLOUD-BACKGROUND-UI-01/evidence/prep-seed-1-view-1.png": "f156e0aaf6931fe3becb789c7c979280f103ea7bb191ea2c88af5bcd67dba312",
+    "docs/iterations/CLOUD-BACKGROUND-UI-01/evidence/prep-seed-1-view-2.png": "65becdc79e4a1b0de47e482fb9bb160e24bbd1b1f53bb5e24b84d15e7aa43d60",
+    "docs/iterations/CLOUD-BACKGROUND-UI-01/evidence/prep-seed-1-view-3.png": "f156e0aaf6931fe3becb789c7c979280f103ea7bb191ea2c88af5bcd67dba312",
+    "scripts/cloud-background-ui-01-preflight.mjs": "82cb677a26d0e2bd41dbc91fdc6e22466bc4785dee7f8c652ad6328a536982fb",
+    "scripts/cloud-background-ui-01-performance.mjs": "5af370b31476ef98e11aecfbfcbb9d7a346d999d0c25a5b50ab6291509deba4e",
+    "scripts/cloud-background-ui-01-quality-gate.mjs": "2fc6d42f0639f1228efef51e5a51edb5914dce4c4125de4286b2a9d82451a444",
+    "scripts/cloud-background-ui-01-browser-evidence.mjs": "b1f3b3bb98923084cf8f4d2206764a5bf9c633b16fbf7a3ef1601ad14eb75796",
+    "scripts/compare-cloud-background-ui-01-performance.mjs": "6f26bc5aa4940ed469f440f3e7ef6ed9f0cafd97ddf64fe07f938dccc72229f0",
+    "scripts/verify-cloud-background-ui-01-successor.mjs": "c8ebb62ba44984e0798ef899597d5bf9e1654100820c1c664a12b67e06982d47",
+    "scripts/verify-cloud-background-ui-01-package.mjs": "7050c782679d32c3415e9d144e1a1c433ea60ded8ca0af79e8df6d5358a3868e",
+    "tests/map.runtime.cloud.background.compat.gate.test.ts": "b7e1018cf029ee3af31270713a97c9411baccfe69303d542618a91a300aab7fa",
+    "tests/cloud.background.ui.gate.test.ts": "2903574f8dcf787b82b68fd9334e26973f7f08cdbf9070c80295141686b0889e"
+  },
+  "invariants": {
+    "engineerPathCount": 12,
+    "requiredModifiedCount": 6,
+    "requiredAddedCount": 6,
+    "fullTestCount": 170,
+    "contractChanged": false,
+    "manifestChanged": false,
+    "performanceMethodChanged": false,
+    "performanceBudgetChanged": false,
+    "engineerDirectParent": "original S",
+    "oldArtifactsChanged": false
+  },
+  "entrypoints": {
+    "boundary": "scripts/verify-cloud-background-ui-01-package-r1.mjs",
+    "quality": "scripts/cloud-background-ui-01-quality-gate-r1.mjs",
+    "browser": "scripts/cloud-background-ui-01-browser-evidence-r1.mjs",
+    "performance": "scripts/cloud-background-ui-01-performance.mjs",
+    "comparison": "scripts/compare-cloud-background-ui-01-performance.mjs"
+  }
+}
