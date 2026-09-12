@@ -1,4 +1,5 @@
 import {
+  CreateBox,
   CreateCylinder,
   CreateGround,
   CreateSphere,
@@ -13,6 +14,7 @@ import type { GeneratedMap, Vec2 } from "../game/battle/map/MapGenerator";
 import { createElementGlyph, elementGlyphShape } from "./elementGlyphs";
 import { createBrushStroke, inkMaterial } from "./inkGeometry";
 import { canvasToWorld } from "./mapping";
+import type { ResolvedMapVisualSpec } from "./mapVisualSpec";
 
 export type GuardianCoreState = "healthy" | "damaged" | "critical";
 
@@ -37,9 +39,9 @@ const coreRenderers = new WeakMap<Scene, CoreRenderer>();
 
 export function createInkBattlefield(
   scene: Scene,
-  deps: { config: GameConfig; map: GeneratedMap },
+  deps: { config: GameConfig; map: GeneratedMap; visualSpec: ResolvedMapVisualSpec },
 ): InkBattlefieldHandle {
-  const { config, map } = deps;
+  const { config, map, visualSpec } = deps;
   const visual = config.visual.scene;
   const ink = visual.inkBattlefield;
   const units = visual.worldUnitsPerCanvasUnit;
@@ -51,19 +53,24 @@ export function createInkBattlefield(
   const paperMaterial = inkMaterial(scene, "ink-paper-material", { color: ink.colors.paper });
   const paper = CreateGround("paper", { width: paperWidth, height: paperHeight }, scene);
   paper.material = paperMaterial;
-  paper.metadata = { visualFamily: "cloud-mountain-talisman-realm" };
-
-  addPaperBorder(scene, config, paperWidth, paperHeight);
-  addPaperFibers(scene, config, paperWidth, paperHeight);
-  addMountainLayers(scene, config, paperWidth, paperHeight);
-  addMistBands(scene, config, paperWidth, paperHeight);
-  addVisualObstacles(scene, config, paperWidth, paperHeight);
-  addRoutes(scene, config, map, routeRadius);
-  const core = addCore(scene, config, map, routeRadius);
-  addOpenSlots(scene, config, map, routeRadius);
-  updateGuardianCoreState(scene, 1, 1);
-  scene.onDisposeObservable.addOnce(() => coreRenderers.delete(scene));
-  return { paper, core };
+  paper.metadata = { visualFamily: visualSpec.mapFamilyId };
+  try {
+    addPaperBorder(scene, config, paperWidth, paperHeight);
+    addPaperFibers(scene, config, paperWidth, paperHeight);
+    addMistBands(scene, config, paperWidth, paperHeight);
+    addVisualObstacles(scene, config, visualSpec, paperWidth, paperHeight);
+    addPlatformEdge(scene, config, visualSpec, paperWidth, paperHeight);
+    addMapMarkers(scene, config, map, visualSpec);
+    addRoutes(scene, config, map, routeRadius);
+    const core = addCore(scene, config, map, routeRadius);
+    addOpenSlots(scene, config, map, routeRadius);
+    updateGuardianCoreState(scene, 1, 1);
+    scene.onDisposeObservable.addOnce(() => coreRenderers.delete(scene));
+    return { paper, core };
+  } catch (error: unknown) {
+    scene.dispose();
+    throw error;
+  }
 }
 
 export function updateGuardianCoreState(
@@ -232,71 +239,6 @@ function addOpenSlots(scene: Scene, config: GameConfig, map: GeneratedMap, route
   }
 }
 
-function addMountainLayers(scene: Scene, config: GameConfig, width: number, height: number): void {
-  const visual = config.visual.scene.inkBattlefield;
-  const units = config.visual.scene.worldUnitsPerCanvasUnit;
-  const peakWeights = [0.74, 1, 0.62, 0.86] as const;
-  const peakPositions = [-0.4, -0.15, 0.11, 0.36] as const;
-  visual.mountainLayerOpacities.forEach((opacity, layerIndex) => {
-    const root = new TransformNode(`ink-mountain-layer-${layerIndex}`, scene);
-    const wash = inkMaterial(scene, `ink-mountain-layer-${layerIndex}-wash-material`, {
-      color: visual.colors.mountain,
-      alpha: opacity,
-    });
-    const bone = inkMaterial(scene, `ink-mountain-layer-${layerIndex}-bone-material`, {
-      color: visual.colors.mountain,
-      alpha: Math.min(0.46, opacity * 1.85),
-    });
-    for (const [peakIndex, peakWeight] of peakWeights.entries()) {
-      const peakHeight = visual.mountainHeightCanvasUnits * units * peakWeight * (1 - layerIndex * 0.1);
-      const halfWidth = visual.mountainDepthCanvasUnits * units * (1.12 + peakIndex * 0.08);
-      const peakX = peakPositions[peakIndex] * width + layerIndex * width * 0.018;
-      const z = height * (0.27 + layerIndex * 0.085) + (peakIndex % 2 === 0 ? halfWidth * 0.16 : 0);
-      const baseY = units * (4 + layerIndex * 2);
-      const outline = createBrushStroke(
-        scene,
-        `${root.name}-peak-${peakIndex}`,
-        [
-          new Vector3(peakX - halfWidth, baseY, z),
-          new Vector3(peakX - halfWidth * 0.36, baseY + peakHeight * 0.44, z - halfWidth * 0.08),
-          new Vector3(peakX, baseY + peakHeight, z),
-          new Vector3(peakX + halfWidth * 0.31, baseY + peakHeight * 0.38, z + halfWidth * 0.08),
-          new Vector3(peakX + halfWidth, baseY, z),
-        ],
-        halfWidth * 0.075,
-        bone,
-      );
-      outline.parent = root;
-      outline.metadata = { gameplayEffect: false, inkLayer: layerIndex };
-      const leftWash = createBrushStroke(
-        scene,
-        `${root.name}-wash-left-${peakIndex}`,
-        [
-          new Vector3(peakX, baseY + peakHeight * 0.94, z + halfWidth * 0.02),
-          new Vector3(peakX - halfWidth * 0.44, baseY + peakHeight * 0.2, z),
-          new Vector3(peakX - halfWidth * 0.78, baseY, z),
-        ],
-        halfWidth * 0.17,
-        wash,
-      );
-      leftWash.parent = root;
-      leftWash.metadata = { gameplayEffect: false, inkLayer: layerIndex };
-      const rightWash = createBrushStroke(
-        scene,
-        `${root.name}-wash-right-${peakIndex}`,
-        [
-          new Vector3(peakX + halfWidth * 0.06, baseY + peakHeight * 0.82, z),
-          new Vector3(peakX + halfWidth * 0.38, baseY + peakHeight * 0.18, z + halfWidth * 0.04),
-          new Vector3(peakX + halfWidth * 0.72, baseY, z),
-        ],
-        halfWidth * 0.13,
-        wash,
-      );
-      rightWash.parent = root;
-      rightWash.metadata = { gameplayEffect: false, inkLayer: layerIndex };
-    }
-  });
-}
 
 function addMistBands(scene: Scene, config: GameConfig, width: number, height: number): void {
   const visual = config.visual.scene.inkBattlefield;
@@ -313,21 +255,14 @@ function addMistBands(scene: Scene, config: GameConfig, width: number, height: n
   }
 }
 
-function addVisualObstacles(scene: Scene, config: GameConfig, width: number, height: number): void {
+function addVisualObstacles(scene: Scene, config: GameConfig, visualSpec: ResolvedMapVisualSpec, width: number, height: number): void {
   const visual = config.visual.scene.inkBattlefield;
   const radius = visual.obstacleRadiusCanvasUnits * config.visual.scene.worldUnitsPerCanvasUnit;
   const material = inkMaterial(scene, "ink-visual-obstacle-material", {
     color: visual.colors.ink,
     alpha: visual.obstacleOpacity,
   });
-  const positions = [
-    [-0.39, -0.35],
-    [0.4, -0.28],
-    [-0.42, 0.03],
-    [0.39, 0.12],
-    [-0.34, 0.34],
-  ] as const;
-  positions.forEach(([x, z], index) => {
+  visualSpec.obstacleLayout.clusters.forEach(({ xRatio, zRatio, scale }, index) => {
     const obstacle = createBrushStroke(
       scene,
       `ink-visual-obstacle-${index}`,
@@ -339,9 +274,11 @@ function addVisualObstacles(scene: Scene, config: GameConfig, width: number, hei
       radius * 0.16,
       material,
     );
-    obstacle.position.set(x * width, radius * 0.08, z * height);
+    obstacle.position.set(xRatio * width, radius * 0.08, zRatio * height);
+    obstacle.scaling.setAll(scale);
     obstacle.rotation.y = index * 0.47;
-    obstacle.metadata = { gameplayEffect: false, visualObstacleLevel: 1 };
+    obstacle.metadata = { gameplayEffect: false, obstacleLayoutId: visualSpec.obstacleLayoutId };
+    decorative(obstacle);
     const detail = createBrushStroke(
       scene,
       `visual-obstacle-detail-${index}`,
@@ -354,7 +291,76 @@ function addVisualObstacles(scene: Scene, config: GameConfig, width: number, hei
       material,
       obstacle,
     );
-    detail.metadata = { gameplayEffect: false, visualObstacleLevel: 1 };
+    detail.metadata = { gameplayEffect: false, obstacleLayoutId: visualSpec.obstacleLayoutId };
+    decorative(detail);
+  });
+}
+
+function decorative(mesh: Mesh): Mesh {
+  mesh.isPickable = false;
+  mesh.checkCollisions = false;
+  return mesh;
+}
+
+function addPlatformEdge(scene: Scene, config: GameConfig, visualSpec: ResolvedMapVisualSpec, width: number, height: number): void {
+  const edge = visualSpec.profile.platformEdge;
+  const depth = edge.depthCanvasUnits * config.visual.scene.worldUnitsPerCanvasUnit;
+  const material = inkMaterial(scene, "cloud-platform-edge-material", { color: edge.color, alpha: edge.opacity });
+  const corners = [[-width / 2, height / 2], [width / 2, height / 2], [width / 2, -height / 2], [-width / 2, -height / 2]];
+  corners.forEach(([x, z], index) => {
+    const [nextX, nextZ] = corners[(index + 1) % corners.length];
+    const mesh = decorative(CreateBox(`cloud-platform-edge-${index}`, {
+      width: Math.hypot(nextX - x, nextZ - z), height: depth, depth: depth * 0.22,
+    }, scene));
+    mesh.position.set((x + nextX) / 2, -depth / 2, (z + nextZ) / 2);
+    mesh.rotation.y = Math.atan2(z - nextZ, nextX - x);
+    mesh.material = material;
+    mesh.metadata = { gameplayEffect: false };
+  });
+}
+
+function addMapMarkers(scene: Scene, config: GameConfig, map: GeneratedMap, visualSpec: ResolvedMapVisualSpec): void {
+  const spec = visualSpec.profile.markers;
+  const units = config.visual.scene.worldUnitsPerCanvasUnit;
+  const width = spec.widthCanvasUnits * units;
+  const height = spec.heightCanvasUnits * units;
+  const stroke = spec.strokeCanvasUnits * units;
+  const ink = inkMaterial(scene, "map-marker-ink-material", { color: spec.inkColor });
+  const accent = inkMaterial(scene, "map-marker-accent-material", { color: spec.accentColor });
+  const goals: Vec2[] = [];
+  map.routes.forEach((route, index) => {
+    const start = route[0];
+    const next = route[1];
+    const root = new TransformNode(`map-entry-${index}`, scene);
+    root.position.copyFrom(worldPoint(start, config, 0));
+    root.rotation.y = Math.atan2(next.x - start.x, start.y - next.y);
+    for (const side of [-1, 1]) {
+      decorative(createBrushStroke(scene, `${root.name}-post-${side}`, [
+        new Vector3(side * width / 2, 0, 0), new Vector3(side * width * 0.46, height, 0),
+      ], stroke, ink, root));
+    }
+    decorative(createBrushStroke(scene, `${root.name}-lintel`, [
+      new Vector3(-width * 0.68, height, 0), new Vector3(0, height * 0.94, 0), new Vector3(width * 0.68, height, 0),
+    ], stroke * 1.5, ink, root));
+    decorative(createBrushStroke(scene, `${root.name}-roof`, [
+      new Vector3(-width * 0.73, height * 1.12, 0), new Vector3(0, height * 1.06, 0), new Vector3(width * 0.73, height * 1.12, 0),
+    ], stroke * 1.4, accent, root));
+    const endpoint = route[route.length - 1];
+    if (!goals.some((point) => point.x === endpoint.x && point.y === endpoint.y)) goals.push(endpoint);
+  });
+  goals.forEach((point, index) => {
+    const root = new TransformNode(`map-goal-${index}`, scene);
+    root.position.copyFrom(worldPoint(point, config, 0));
+    const poleX = width * 0.85;
+    const poleZ = -width * 0.85;
+    decorative(createBrushStroke(scene, `${root.name}-post`, [
+      new Vector3(poleX, 0, poleZ), new Vector3(poleX, height * 1.25, poleZ),
+    ], stroke, ink, root));
+    const seal = decorative(CreateTorus(`${root.name}-seal`, { diameter: width * 0.5, thickness: stroke, tessellation: 4 }, scene));
+    seal.parent = root;
+    seal.position.set(poleX, height, poleZ);
+    seal.rotation.x = Math.PI / 2;
+    seal.material = accent;
   });
 }
 

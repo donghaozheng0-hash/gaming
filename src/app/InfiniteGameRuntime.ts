@@ -9,6 +9,7 @@ import {
   type InfiniteBattleSpec,
 } from "../game/infinite/InfiniteRunController";
 import { createBattleScene } from "../render/battleScene";
+import { preloadCloudBackgroundAssets, waitForCloudBackgroundReady, type CloudBackgroundLease } from "../render/cloudBackground";
 import { mountBattleInteractionUi } from "../ui/BattleInteractionUI";
 import {
   mountInfiniteRunUi,
@@ -34,6 +35,8 @@ export class InfiniteGameRuntime {
   private activeBattleId: string | null = null;
   private transitioning = false;
   private disposed = false;
+  private backgroundAbort: AbortController | undefined;
+  private pendingBattleSpec: InfiniteBattleSpec | undefined;
 
   constructor(deps: InfiniteGameRuntimeDeps) {
     this.app = new BabylonApp(deps.canvas);
@@ -67,6 +70,9 @@ export class InfiniteGameRuntime {
   dispose(): void {
     if (this.disposed) return;
     this.disposed = true;
+    this.backgroundAbort?.abort();
+    this.backgroundAbort = undefined;
+    this.pendingBattleSpec = undefined;
     this.clearBattleSession();
     this.infiniteUi?.dispose();
     this.infiniteUi = undefined;
@@ -76,11 +82,19 @@ export class InfiniteGameRuntime {
   private async beginSession(): Promise<void> {
     if (this.disposed || this.transitioning) return;
     this.transitioning = true;
-    this.clearBattleSession();
-    const spec = this.controller.beginBattle();
-    const mapGeneration = deriveMapGenerationSpec(this.config, spec);
-
+    const abort = new AbortController();
+    this.backgroundAbort = abort;
+    let lease: CloudBackgroundLease | undefined;
+    let assembling = false;
     try {
+      lease = await preloadCloudBackgroundAssets(this.app.engine, this.config, { signal: abort.signal });
+      if (this.disposed || abort.signal.aborted) return;
+      this.clearBattleSession();
+      // A failed scene preparation retries the already registered battle, not a new one.
+      const spec = this.pendingBattleSpec ?? this.controller.beginBattle();
+      this.pendingBattleSpec = spec;
+      assembling = true;
+      const mapGeneration = deriveMapGenerationSpec(this.config, spec);
       const assembly = assembleBattle({
         config: this.config,
         seed: spec.seed,
@@ -100,6 +114,10 @@ export class InfiniteGameRuntime {
         }),
       );
       if (this.disposed) return;
+      const scene = this.app.scene;
+      if (!scene) throw new Error("Battle scene was not created");
+      await waitForCloudBackgroundReady(scene, abort.signal);
+      if (this.disposed) return;
 
       this.activeBattleId = spec.battleId;
       this.cleanupBattleUi = mountBattleInteractionUi({
@@ -118,7 +136,13 @@ export class InfiniteGameRuntime {
       this.app.engine.runRenderLoop(this.battleTick);
       assembly.battle.start();
       this.renderInfiniteUi("battle");
+      this.pendingBattleSpec = undefined;
+    } catch (error: unknown) {
+      if (assembling) this.clearBattleSession();
+      throw error;
     } finally {
+      lease?.dispose();
+      if (this.backgroundAbort === abort) this.backgroundAbort = undefined;
       this.transitioning = false;
     }
   }

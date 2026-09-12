@@ -33,6 +33,7 @@ export interface VisualSceneConfig {
   slotRadiusCanvasUnits: number;
   coreRadiusCanvasUnits: number;
   paperMarginCanvasUnits: number;
+  mapBackground: MapBackgroundConfig;
   inkBattlefield: InkBattlefieldVisualConfig;
   monsterInk: MonsterInkVisualConfig;
   combat: {
@@ -80,6 +81,123 @@ export interface InkBattlefieldVisualConfig {
   obstacleRadiusCanvasUnits: number;
   coreCriticalMaxRatio: number;
   coreDamagedMaxRatio: number;
+}
+
+export const cloudLayerAssets = {
+  paper: "paper-grain",
+  far: "far-mountains",
+  mid: "mid-mountains",
+  near: "near-ink",
+} as const;
+export type CloudLayerKey = keyof typeof cloudLayerAssets;
+export type CloudAssetKey = (typeof cloudLayerAssets)[CloudLayerKey];
+export interface CloudBackgroundLayer {
+  assetKey: CloudAssetKey;
+  tint: string;
+  opacity: number;
+  centerRatio: { x: number; y: number };
+  sizeRatio: { width: number; height: number };
+}
+export interface MapBackgroundProfile {
+  layers: Record<CloudLayerKey, CloudBackgroundLayer>;
+  markers: { widthCanvasUnits: number; heightCanvasUnits: number; strokeCanvasUnits: number; inkColor: string; accentColor: string };
+  platformEdge: { depthCanvasUnits: number; opacity: number; color: string };
+}
+export interface MapVisualObstacleLayout {
+  gameplayEffect: false;
+  clusters: { xRatio: number; zRatio: number; scale: number }[];
+}
+export interface MapBackgroundConfig {
+  profiles: Record<string, MapBackgroundProfile>;
+  obstacleLayouts: Record<string, MapVisualObstacleLayout>;
+  legacyVisualBindings: Record<string, { mapFamilyId: string; obstacleLayoutId: string }>;
+}
+
+function backgroundRange(value: unknown, path: string, min: number, max: number): number {
+  const number = assertNumber(value, path);
+  if (number < min || number > max) fail(path, `expected range [${min}, ${max}]`);
+  return number;
+}
+
+function backgroundColor(value: unknown, path: string): string {
+  const color = assertString(value, path);
+  if (!/^#[0-9a-f]{6}$/i.test(color)) fail(path, "expected six-digit hex color");
+  return color;
+}
+
+function validateBackgroundLayer(value: unknown, path: string, key: CloudLayerKey): CloudBackgroundLayer {
+  const obj = assertPlainObject(value, path);
+  assertExactKeys(obj, path, ["assetKey", "tint", "opacity", "centerRatio", "sizeRatio"]);
+  if (obj.assetKey !== cloudLayerAssets[key]) fail(`${path}.assetKey`, `expected ${cloudLayerAssets[key]}`);
+  const center = assertPlainObject(obj.centerRatio, `${path}.centerRatio`);
+  const size = assertPlainObject(obj.sizeRatio, `${path}.sizeRatio`);
+  assertExactKeys(center, `${path}.centerRatio`, ["x", "y"]);
+  assertExactKeys(size, `${path}.sizeRatio`, ["width", "height"]);
+  return {
+    assetKey: cloudLayerAssets[key],
+    tint: backgroundColor(obj.tint, `${path}.tint`),
+    opacity: backgroundRange(obj.opacity, `${path}.opacity`, 0, 1),
+    centerRatio: { x: backgroundRange(center.x, `${path}.centerRatio.x`, 0, 1), y: backgroundRange(center.y, `${path}.centerRatio.y`, 0, 1) },
+    sizeRatio: { width: backgroundRange(size.width, `${path}.sizeRatio.width`, 0.05, 4), height: backgroundRange(size.height, `${path}.sizeRatio.height`, 0.05, 4) },
+  };
+}
+
+function validateMapBackground(value: unknown): MapBackgroundConfig {
+  const path = "visual.scene.mapBackground";
+  const obj = assertPlainObject(value, path);
+  assertExactKeys(obj, path, ["profiles", "obstacleLayouts", "legacyVisualBindings"]);
+  return {
+    profiles: assertRecord(obj.profiles, `${path}.profiles`, (value, path) => {
+      const profile = assertPlainObject(value, path);
+      assertExactKeys(profile, path, ["layers", "markers", "platformEdge"]);
+      const layers = assertPlainObject(profile.layers, `${path}.layers`);
+      assertExactKeys(layers, `${path}.layers`, Object.keys(cloudLayerAssets));
+      const markers = assertPlainObject(profile.markers, `${path}.markers`);
+      assertExactKeys(markers, `${path}.markers`, ["widthCanvasUnits", "heightCanvasUnits", "strokeCanvasUnits", "inkColor", "accentColor"]);
+      const edge = assertPlainObject(profile.platformEdge, `${path}.platformEdge`);
+      assertExactKeys(edge, `${path}.platformEdge`, ["depthCanvasUnits", "opacity", "color"]);
+      return {
+        layers: {
+          paper: validateBackgroundLayer(layers.paper, `${path}.layers.paper`, "paper"),
+          far: validateBackgroundLayer(layers.far, `${path}.layers.far`, "far"),
+          mid: validateBackgroundLayer(layers.mid, `${path}.layers.mid`, "mid"),
+          near: validateBackgroundLayer(layers.near, `${path}.layers.near`, "near"),
+        },
+        markers: {
+          widthCanvasUnits: backgroundRange(markers.widthCanvasUnits, `${path}.markers.widthCanvasUnits`, 20, 80),
+          heightCanvasUnits: backgroundRange(markers.heightCanvasUnits, `${path}.markers.heightCanvasUnits`, 30, 100),
+          strokeCanvasUnits: backgroundRange(markers.strokeCanvasUnits, `${path}.markers.strokeCanvasUnits`, 1, 6),
+          inkColor: backgroundColor(markers.inkColor, `${path}.markers.inkColor`),
+          accentColor: backgroundColor(markers.accentColor, `${path}.markers.accentColor`),
+        },
+        platformEdge: {
+          depthCanvasUnits: backgroundRange(edge.depthCanvasUnits, `${path}.platformEdge.depthCanvasUnits`, 1, 30),
+          opacity: backgroundRange(edge.opacity, `${path}.platformEdge.opacity`, 0, 0.6),
+          color: backgroundColor(edge.color, `${path}.platformEdge.color`),
+        },
+      };
+    }),
+    obstacleLayouts: assertRecord(obj.obstacleLayouts, `${path}.obstacleLayouts`, (value, path) => {
+      const layout = assertPlainObject(value, path);
+      assertExactKeys(layout, path, ["gameplayEffect", "clusters"]);
+      if (layout.gameplayEffect !== false) fail(`${path}.gameplayEffect`, "must be false");
+      const clusters = assertArray(layout.clusters, `${path}.clusters`, (value, path) => {
+        const cluster = assertPlainObject(value, path);
+        assertExactKeys(cluster, path, ["xRatio", "zRatio", "scale"]);
+        const xRatio = backgroundRange(cluster.xRatio, `${path}.xRatio`, -0.6, 0.6);
+        const zRatio = backgroundRange(cluster.zRatio, `${path}.zRatio`, -0.6, 0.6);
+        if (Math.abs(xRatio) < 0.38 && Math.abs(zRatio) < 0.38) fail(path, "cluster must remain peripheral");
+        return { xRatio, zRatio, scale: backgroundRange(cluster.scale, `${path}.scale`, 0.1, 2) };
+      });
+      if (clusters.length > 8) fail(`${path}.clusters`, "at most eight clusters");
+      return { gameplayEffect: false, clusters };
+    }),
+    legacyVisualBindings: assertRecord(obj.legacyVisualBindings, `${path}.legacyVisualBindings`, (value, path) => {
+      const binding = assertPlainObject(value, path);
+      assertExactKeys(binding, path, ["mapFamilyId", "obstacleLayoutId"]);
+      return { mapFamilyId: assertString(binding.mapFamilyId, `${path}.mapFamilyId`), obstacleLayoutId: assertString(binding.obstacleLayoutId, `${path}.obstacleLayoutId`) };
+    }),
+  };
 }
 
 export interface MonsterInkProfile {
@@ -217,6 +335,7 @@ function validateSceneConfig(value: unknown): VisualSceneConfig {
     "slotRadiusCanvasUnits",
     "coreRadiusCanvasUnits",
     "paperMarginCanvasUnits",
+    "mapBackground",
     "inkBattlefield",
     "monsterInk",
     "combat",
@@ -232,6 +351,7 @@ function validateSceneConfig(value: unknown): VisualSceneConfig {
     slotRadiusCanvasUnits: assertPositiveNumber(obj.slotRadiusCanvasUnits, "visual.scene.slotRadiusCanvasUnits"),
     coreRadiusCanvasUnits: assertPositiveNumber(obj.coreRadiusCanvasUnits, "visual.scene.coreRadiusCanvasUnits"),
     paperMarginCanvasUnits: assertPositiveNumber(obj.paperMarginCanvasUnits, "visual.scene.paperMarginCanvasUnits"),
+    mapBackground: validateMapBackground(requireField(obj, "mapBackground", "visual.scene")),
     inkBattlefield: validateInkBattlefieldConfig(
       requireField(obj, "inkBattlefield", "visual.scene"),
     ),

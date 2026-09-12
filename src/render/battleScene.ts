@@ -14,6 +14,8 @@ import type { EventBus } from "../game/events/EventBus";
 import { addCombatLayer } from "./combatLayer";
 import { calculateBattlefieldFraming } from "./battlefieldFraming";
 import { createInkBattlefield } from "./inkBattlefield";
+import { resolveMapVisualSpec } from "./mapVisualSpec";
+import { createCloudBackground } from "./cloudBackground";
 
 type SceneConfig = GameConfig["visual"]["scene"];
 
@@ -28,24 +30,31 @@ export function createBattleScene(
   },
 ): Scene {
   const { config, map } = deps;
+  const visualSpec = resolveMapVisualSpec(config, map);
   const scene = new Scene(engine);
   const paperColor = Color3.FromHexString(config.visual.scene.inkBattlefield.colors.paper);
   scene.clearColor = Color4.FromColor3(paperColor);
 
   const paperSize = paperWorldSize(config.maps.canvas, config.visual.scene);
-  createInkBattlefield(scene, { config, map });
-  if (deps.simulation !== undefined && deps.bus !== undefined && deps.loadout !== undefined) {
-    addCombatLayer(scene, {
-      config,
-      map,
-      simulation: deps.simulation,
-      bus: deps.bus,
-      loadout: deps.loadout,
-    });
+  createInkBattlefield(scene, { config, map, visualSpec });
+  try {
+    if (deps.simulation !== undefined && deps.bus !== undefined && deps.loadout !== undefined) {
+      addCombatLayer(scene, {
+        config,
+        map,
+        simulation: deps.simulation,
+        bus: deps.bus,
+        loadout: deps.loadout,
+      });
+    }
+    addCamera(scene, config.visual.scene, paperSize);
+    createCloudBackground(scene, config, visualSpec);
+    new HemisphericLight("light", new Vector3(0, 1, 0), scene);
+    return scene;
+  } catch (error: unknown) {
+    scene.dispose();
+    throw error;
   }
-  addCamera(scene, config.visual.scene, paperSize);
-  new HemisphericLight("light", new Vector3(0, 1, 0), scene);
-  return scene;
 }
 
 function addCamera(

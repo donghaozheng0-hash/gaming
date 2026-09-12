@@ -94,6 +94,35 @@
     "slotRadiusCanvasUnits": 42,
     "coreRadiusCanvasUnits": 56,
     "paperMarginCanvasUnits": 80,
+    "mapBackground": {
+      "profiles": {
+        "cloud-mountain-talisman-realm": {
+          "layers": {
+            "paper": { "assetKey": "paper-grain", "tint": "#F2ECDD", "opacity": 1, "centerRatio": { "x": 0.5, "y": 0.5 }, "sizeRatio": { "width": 1, "height": 1 } },
+            "far": { "assetKey": "far-mountains", "tint": "#ADA899", "opacity": 0.32, "centerRatio": { "x": 0.5, "y": 0.35 }, "sizeRatio": { "width": 1.1, "height": 0.64 } },
+            "mid": { "assetKey": "mid-mountains", "tint": "#737568", "opacity": 0.4, "centerRatio": { "x": 0.5, "y": 0.46 }, "sizeRatio": { "width": 1.04, "height": 0.72 } },
+            "near": { "assetKey": "near-ink", "tint": "#5C5A4E", "opacity": 0.46, "centerRatio": { "x": 0.5, "y": 0.79 }, "sizeRatio": { "width": 1.02, "height": 0.8 } }
+          },
+          "markers": { "widthCanvasUnits": 54, "heightCanvasUnits": 72, "strokeCanvasUnits": 3.5, "inkColor": "#39352C", "accentColor": "#A34A37" },
+          "platformEdge": { "depthCanvasUnits": 18, "opacity": 0.32, "color": "#8E8778" }
+        }
+      },
+      "obstacleLayouts": {
+        "level-1-visual": {
+          "gameplayEffect": false,
+          "clusters": [
+            { "xRatio": -0.43, "zRatio": -0.32, "scale": 0.8 },
+            { "xRatio": 0.43, "zRatio": -0.26, "scale": 0.7 },
+            { "xRatio": -0.45, "zRatio": 0.06, "scale": 0.65 },
+            { "xRatio": 0.42, "zRatio": 0.21, "scale": 0.9 },
+            { "xRatio": -0.25, "zRatio": 0.42, "scale": 0.75 }
+          ]
+        }
+      },
+      "legacyVisualBindings": {
+        "chapter1_maps": { "mapFamilyId": "cloud-mountain-talisman-realm", "obstacleLayoutId": "level-1-visual" }
+      }
+    },
     "inkBattlefield": {
       "colors": {
         "paper": "#F2ECDD",

@@ -88,8 +88,28 @@ export function createGameConfig(raw: RawGameConfig): GameConfig {
 
   validateLevelReferences(config);
   validateMonsterVisualProfiles(config);
+  validateMapVisualReferences(config);
 
   return deepFreeze(config);
+}
+
+function validateMapVisualReferences(config: GameConfig): void {
+  const background = config.visual.scene.mapBackground;
+  const active = config.maps.generation.v2;
+  const exactIds = (record: Record<string, unknown>, ids: readonly string[], path: string): void => {
+    const keys = Object.keys(record).sort();
+    const expected = [...ids].sort();
+    if (keys.length !== expected.length || keys.some((key, index) => key !== expected[index])) {
+      throw new Error(`[config] visual.scene.mapBackground.${path}: expected exactly ${expected.join(", ")}`);
+    }
+  };
+  exactIds(background.profiles, active.mapFamilyIds, "profiles");
+  exactIds(background.obstacleLayouts, active.obstacleLayoutIds, "obstacleLayouts");
+  exactIds(background.legacyVisualBindings, config.maps.mapPools.map((pool) => pool.id), "legacyVisualBindings");
+  for (const [poolId, binding] of Object.entries(background.legacyVisualBindings)) {
+    assertReference(new Set(active.mapFamilyIds), binding.mapFamilyId, `visual.scene.mapBackground.legacyVisualBindings.${poolId}.mapFamilyId`);
+    assertReference(new Set(active.obstacleLayoutIds), binding.obstacleLayoutId, `visual.scene.mapBackground.legacyVisualBindings.${poolId}.obstacleLayoutId`);
+  }
 }
 
 function validateMonsterVisualProfiles(config: GameConfig): void {
