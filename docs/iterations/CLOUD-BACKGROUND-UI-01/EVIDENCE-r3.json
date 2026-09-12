@@ -1,0 +1,628 @@
+{
+  "taskId": "CLOUD-BACKGROUND-UI-01",
+  "reviewId": "REVIEW-r3",
+  "date": "2026-09-12",
+  "status": "TECHNICAL_ACCEPTANCE_PASS",
+  "technicalAcceptancePass": true,
+  "finalAcceptancePass": false,
+  "sourceCommit": "0315713fe41f76db2575e1ac45aa77781070cf1b",
+  "supervisorCommit": "a6d9895e0bb10b3589c92ecb510d2c505bdce0af",
+  "errataCommit": "7b2499ba92851cf8e505ed4bb5a25daab12ef520",
+  "engineerCommit": "c992afe572e7c473a372060e37bc65e5afd5b187",
+  "engineerTree": "5e3dfcdc842f6e4a58d17abfe63fedbb14e1a009",
+  "previousEngineerCommit": "3d7f7b3d85747cab6132d0c855bc918be7019bde",
+  "previousArchiveCommit": "af306db139ec8ecf6e807773fe7dca02dc8d9420",
+  "reworkCommit": "371fb97b7f1fa310071947bfaffb7b686e874b17",
+  "contractSha256": "a3de3be432a5cf774b4498144ed408050559b7ceaa8b4099e6c2c5059b51fb71",
+  "manifestSha256": "155695baf6c8e08b2f3586d3c7aae086cb49afb2e1ad990222c8342e4d901dac",
+  "changedFromPrevious": [
+    "src/app/InfiniteGameRuntime.ts"
+  ],
+  "implementation": "Retain pending battle spec across scene preparation failure, dispose failed session, reuse same spec on retry, clear pending spec after startup and on disposal; no controller rollback or fake settlement.",
+  "checks": {
+    "engineerGate": "PASS",
+    "full170": "PASS",
+    "productionBrowser": "PASS",
+    "boundedBrowserFaultRetry": "PASS",
+    "naturalLifecycle": "PASS",
+    "pairedPerformance": "PASS",
+    "l4Scope": "PASS",
+    "l4Visual": "PASS_WITH_DEFERRED_UI_FEEDBACK"
+  },
+  "boundedVerification": {
+    "originalFailure": "/private/tmp/futa-cloud-retry-check-mLyAdx/report.json",
+    "fixedSelfcheck": "/private/tmp/futa-cloud-retry-fixed-qqkv3G/report.json",
+    "productionFault": "In temporary production build only, replace one Scene executeWhenReady call with its timeout observable notification; original helper/Runtime/controller and all real textures/meshes remain in use. Not natural timeout incidence evidence.",
+    "journey": {
+      "before": {
+        "controller": {
+          "schemaVersion": 1,
+          "highestClearedDepth": 0,
+          "playerPower": 2000,
+          "phase": "ready",
+          "currentDepth": 1,
+          "activeBattleId": null,
+          "lastVictory": null
+        },
+        "activeBattleId": null,
+        "pendingBattleSpec": null,
+        "transitioning": false,
+        "storage": null,
+        "scenes": 0,
+        "cache": 0,
+        "textures": 0,
+        "hasBattleTick": false
+      },
+      "failed": {
+        "controller": {
+          "schemaVersion": 1,
+          "highestClearedDepth": 0,
+          "playerPower": 2000,
+          "phase": "battle",
+          "currentDepth": 1,
+          "activeBattleId": "infinite:1",
+          "lastVictory": null
+        },
+        "activeBattleId": null,
+        "pendingBattleSpec": {
+          "mode": "infinite",
+          "depth": 1,
+          "battleId": "infinite:1",
+          "seed": 1,
+          "encounterPower": 2000,
+          "playerPower": 2000
+        },
+        "transitioning": false,
+        "storage": null,
+        "scenes": 0,
+        "cache": 0,
+        "textures": 0,
+        "hasBattleTick": false
+      },
+      "recovered": {
+        "controller": {
+          "schemaVersion": 1,
+          "highestClearedDepth": 0,
+          "playerPower": 2000,
+          "phase": "battle",
+          "currentDepth": 1,
+          "activeBattleId": "infinite:1",
+          "lastVictory": null
+        },
+        "activeBattleId": "infinite:1",
+        "pendingBattleSpec": null,
+        "transitioning": false,
+        "storage": null,
+        "scenes": 1,
+        "cache": 4,
+        "textures": 5,
+        "hasBattleTick": true
+      },
+      "disposed": {
+        "controller": {
+          "schemaVersion": 1,
+          "highestClearedDepth": 0,
+          "playerPower": 2000,
+          "phase": "battle",
+          "currentDepth": 1,
+          "activeBattleId": "infinite:1",
+          "lastVictory": null
+        },
+        "activeBattleId": null,
+        "pendingBattleSpec": null,
+        "transitioning": false,
+        "storage": null,
+        "scenes": 0,
+        "cache": 0,
+        "textures": 0,
+        "hasBattleTick": false
+      },
+      "view": {
+        "generation": {
+          "mapGenVersion": 2,
+          "mapFamilyId": "cloud-mountain-talisman-realm",
+          "pathTopologyId": "zigzag_path",
+          "obstacleLayoutId": "level-1-visual",
+          "transformId": "identity",
+          "leylineId": "none",
+          "specialLayerRuleId": "none"
+        },
+        "templateId": "zigzag_path",
+        "phase": "prep",
+        "routeCount": 1,
+        "slotCount": 2,
+        "canvas": [
+          390,
+          844
+        ],
+        "webgl2": true,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "corners": [
+          {
+            "x": 222.63919490597405,
+            "y": 317.11400091953436
+          },
+          {
+            "x": 158.94512497173338,
+            "y": 558.8220841734975
+          },
+          {
+            "x": 21.579799480748566,
+            "y": 401.5388710194828
+          },
+          {
+            "x": 222.63919490597405,
+            "y": 317.11400091953436
+          },
+          {
+            "x": 376.6934713511693,
+            "y": 443.43724618084667
+          },
+          {
+            "x": 21.579799480748566,
+            "y": 401.5388710194828
+          },
+          {
+            "x": 376.6934713511693,
+            "y": 443.43724618084667
+          },
+          {
+            "x": 158.94512497173338,
+            "y": 558.8220841734975
+          }
+        ],
+        "hud": [
+          {
+            "x": 18,
+            "y": 18,
+            "width": 160,
+            "height": 63.1875
+          },
+          {
+            "x": 230,
+            "y": 18,
+            "width": 142,
+            "height": 77.9375
+          }
+        ],
+        "hudRatio": 0.06433687264552193,
+        "cameraRadius": 45.433612677602156,
+        "resources": {
+          "scenes": 1,
+          "meshes": 69,
+          "textures": 5,
+          "cache": 4
+        }
+      }
+    }
+  },
+  "naturalSwitches": [
+    {
+      "control": "infinite-retry",
+      "fromDepth": 1,
+      "toDepth": 1,
+      "fromSeed": 1,
+      "toSeed": 1,
+      "disposal": {
+        "sceneDisposed": true,
+        "nodesDisposed": true,
+        "nodeCount": 644
+      },
+      "cache": 4
+    },
+    {
+      "control": "infinite-continue",
+      "fromDepth": 1,
+      "toDepth": 2,
+      "fromSeed": 2,
+      "toSeed": 3,
+      "disposal": {
+        "sceneDisposed": true,
+        "nodesDisposed": true,
+        "nodeCount": 92
+      },
+      "cache": 4
+    },
+    {
+      "control": "infinite-continue",
+      "fromDepth": 2,
+      "toDepth": 3,
+      "fromSeed": 3,
+      "toSeed": 4,
+      "disposal": {
+        "sceneDisposed": true,
+        "nodesDisposed": true,
+        "nodeCount": 94
+      },
+      "cache": 4
+    }
+  ],
+  "visualReview": {
+    "screenshots": [
+      {
+        "name": "prep-seed-1-view-0.png",
+        "sha256": "9218284b7454a1c429c93bc557a8685b422d7bbaf5007dacc496c4b7739b0853",
+        "identicalToReviewedI2": true
+      },
+      {
+        "name": "prep-seed-1-view-1.png",
+        "sha256": "b4d0cf1f9b2bcc3180600354161acd0e71c9809e514586f89922ec4fa32e8c02",
+        "identicalToReviewedI2": true
+      },
+      {
+        "name": "prep-seed-1-view-2.png",
+        "sha256": "bef8c26debf18bdcd7442c9b80070c5a4a9b35fa75e003d2436731d55e4bd168",
+        "identicalToReviewedI2": true
+      },
+      {
+        "name": "prep-seed-1-view-3.png",
+        "sha256": "b4d0cf1f9b2bcc3180600354161acd0e71c9809e514586f89922ec4fa32e8c02",
+        "identicalToReviewedI2": true
+      },
+      {
+        "name": "prep-seed-2-view-0.png",
+        "sha256": "bd6c7ddef98119c49f36abfae6110331826cfeb9c1bf5cf0fa505f5597d11576",
+        "identicalToReviewedI2": true
+      },
+      {
+        "name": "prep-seed-2-view-1.png",
+        "sha256": "cba348f25716a81a4fc01afb41c8adfd06a4c21da0ab0ab7834848775f6a8fcf",
+        "identicalToReviewedI2": true
+      },
+      {
+        "name": "prep-seed-2-view-2.png",
+        "sha256": "0f4118dafe6487a5623735307be58a641880529cbd6ddd0debc70e15b2487780",
+        "identicalToReviewedI2": true
+      },
+      {
+        "name": "prep-seed-2-view-3.png",
+        "sha256": "cba348f25716a81a4fc01afb41c8adfd06a4c21da0ab0ab7834848775f6a8fcf",
+        "identicalToReviewedI2": true
+      },
+      {
+        "name": "prep-seed-8-view-0.png",
+        "sha256": "cc05e0e2cc3772d0f6220cbc4c9640eb15c5c6e178905e1611e9aa6376ce7116",
+        "identicalToReviewedI2": true
+      },
+      {
+        "name": "prep-seed-8-view-1.png",
+        "sha256": "5f8a340ec4deebc3d526b12011cbb11925b15376474db860ce77e98eb735ff8a",
+        "identicalToReviewedI2": true
+      },
+      {
+        "name": "prep-seed-8-view-2.png",
+        "sha256": "e3f0eec855a14512742e0ccccab85dad395ffd22cf013f1c8a2d0f24bd8d5ed7",
+        "identicalToReviewedI2": true
+      },
+      {
+        "name": "prep-seed-8-view-3.png",
+        "sha256": "5f8a340ec4deebc3d526b12011cbb11925b15376474db860ce77e98eb735ff8a",
+        "identicalToReviewedI2": true
+      },
+      {
+        "name": "combat-1280.png",
+        "sha256": "f6729c72b6f3f7b5c725752b554eb615406e67ee3fab501c7e3a8146e259b306",
+        "identicalToReviewedI2": false
+      },
+      {
+        "name": "combat-390.png",
+        "sha256": "17130fdbd31309648e370e2d825a1a5317f0a05cc417e119ad55b9b16bca88d2",
+        "identicalToReviewedI2": true
+      }
+    ],
+    "newlyViewed": "combat-1280.png plus two recovery screenshots",
+    "video": {
+      "seconds": 16,
+      "fps": 25,
+      "size": [
+        390,
+        844
+      ],
+      "method": "64 ordered 4-fps samples across full clip; not every encoded frame",
+      "result": "Background remains behind moving units and routes; no regression observed in sampled frames."
+    }
+  },
+  "performance": [
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "phase": "prep",
+      "cpuP95IncreaseMs": 0.5,
+      "rafP95IncreaseMs": 0.09999999999854481,
+      "extraDrawCalls": -22,
+      "pass": true
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "phase": "combat",
+      "cpuP95IncreaseMs": 0.4000000022351742,
+      "rafP95IncreaseMs": 0,
+      "extraDrawCalls": -22,
+      "pass": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "phase": "prep",
+      "cpuP95IncreaseMs": 0.30000000074505806,
+      "rafP95IncreaseMs": 0,
+      "extraDrawCalls": -22,
+      "pass": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "phase": "combat",
+      "cpuP95IncreaseMs": 0.7999999970197678,
+      "rafP95IncreaseMs": 0,
+      "extraDrawCalls": -22,
+      "pass": true
+    }
+  ],
+  "provenanceReference": {
+    "archiveCommit": "af306db139ec8ecf6e807773fe7dca02dc8d9420",
+    "index": {
+      "path": "/Users/justin/Documents/微信小游戏/.worktrees/futa-review-cloud-background-ui-01-r2/docs/iterations/CLOUD-BACKGROUND-UI-01/EVIDENCE-r2.json",
+      "bytes": 25965,
+      "sha256": "54fc1746db594d15efa527e744b72be6fb2af46483390adbd708a7f8bf9933c0"
+    },
+    "candidateAssetsMatch": true
+  },
+  "executionEnvironment": {
+    "chrome": "152.0.7977.84",
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+    "gitPerProcessConfig": {
+      "core.quotePath": false
+    },
+    "platformClaim": "MOBILE_BROWSER_PREVALIDATED"
+  },
+  "mainDecision": {
+    "acceptedIssue": "READY_RETRY_FAILURE_CLOSED",
+    "engineAsyncException": "Recorded unverified risk, not separately blocking or expanded into a new task",
+    "bugLayer": "Bug layer supplied the initial concentrated review; main workflow independently reproduced and verified the accepted issue. The requested bounded follow-up returned no report, so no claim of bug-layer revalidation. No repeated full checks requested."
+  },
+  "residuals": [
+    "No new UI/layout or numeric changes; historical debts #4/#6/#8 remain open.",
+    "Engine-internal later asynchronous isReady exception is not addressed; no claim of universal error recovery.",
+    "No WeChat DevTools/device verification.",
+    "Raw media remain local ignored reports; Git archive is an evidence index, not a portable media bundle."
+  ],
+  "evidence": [
+    {
+      "path": "/Users/justin/Documents/微信小游戏/.worktrees/futa-supervisor-cloud-background-ui-01-errata-r1-rerun/reports/cloud-background-ui-01/c992afe572e7c473a372060e37bc65e5afd5b187/engineer-gate.json",
+      "bytes": 5350,
+      "sha256": "9322b9d3882fea95a738bb5ecf11b863f1e2b6247adfd86ca652f57f56eba1c6"
+    },
+    {
+      "path": "/Users/justin/Documents/微信小游戏/.worktrees/futa-supervisor-cloud-background-ui-01-errata-r1-rerun/reports/cloud-background-ui-01/c992afe572e7c473a372060e37bc65e5afd5b187/performance-comparison.json",
+      "bytes": 1466,
+      "sha256": "eaac87a54dbc1e66c4705e497703ac2ef31eb9bd98c6ac54dcf69b991b051ce1"
+    },
+    {
+      "path": "/Users/justin/Documents/微信小游戏/.worktrees/futa-supervisor-cloud-background-ui-01-errata-r1-rerun/reports/cloud-background-ui-01/prelock-performance/run-IFxu8j/report.json",
+      "bytes": 270107,
+      "sha256": "c2f4da75f7dae8d0d7a585e4924ffac8183cd4fc7d3157d4912852fb7c399aff"
+    },
+    {
+      "path": "/Users/justin/Documents/微信小游戏/.worktrees/futa-supervisor-cloud-background-ui-01-errata-r1-rerun/reports/cloud-background-ui-01/prelock-performance/run-ZNK0U0/report.json",
+      "bytes": 270301,
+      "sha256": "bdeb57b68fb00cd096d6d5d7d3603f9284a3bb79b935202b4308b6314794fa58"
+    },
+    {
+      "path": "/Users/justin/Documents/微信小游戏/.worktrees/futa-supervisor-cloud-background-ui-01-errata-r1-rerun/reports/cloud-background-ui-01/c992afe572e7c473a372060e37bc65e5afd5b187/browser-run-Md742l/report.json",
+      "bytes": 38720,
+      "sha256": "22b3ff1f89d41308c58f2d3da4a5aec725d81bd68dd4a732f7f2bb1b2942831a"
+    },
+    {
+      "path": "/Users/justin/Documents/微信小游戏/.worktrees/futa-supervisor-cloud-background-ui-01-errata-r1-rerun/reports/cloud-background-ui-01/c992afe572e7c473a372060e37bc65e5afd5b187/browser-run-Md742l/prep-seed-1-view-0.png",
+      "bytes": 961796,
+      "sha256": "9218284b7454a1c429c93bc557a8685b422d7bbaf5007dacc496c4b7739b0853"
+    },
+    {
+      "path": "/Users/justin/Documents/微信小游戏/.worktrees/futa-supervisor-cloud-background-ui-01-errata-r1-rerun/reports/cloud-background-ui-01/c992afe572e7c473a372060e37bc65e5afd5b187/browser-run-Md742l/prep-seed-1-view-1.png",
+      "bytes": 382699,
+      "sha256": "b4d0cf1f9b2bcc3180600354161acd0e71c9809e514586f89922ec4fa32e8c02"
+    },
+    {
+      "path": "/Users/justin/Documents/微信小游戏/.worktrees/futa-supervisor-cloud-background-ui-01-errata-r1-rerun/reports/cloud-background-ui-01/c992afe572e7c473a372060e37bc65e5afd5b187/browser-run-Md742l/prep-seed-1-view-2.png",
+      "bytes": 386913,
+      "sha256": "bef8c26debf18bdcd7442c9b80070c5a4a9b35fa75e003d2436731d55e4bd168"
+    },
+    {
+      "path": "/Users/justin/Documents/微信小游戏/.worktrees/futa-supervisor-cloud-background-ui-01-errata-r1-rerun/reports/cloud-background-ui-01/c992afe572e7c473a372060e37bc65e5afd5b187/browser-run-Md742l/prep-seed-1-view-3.png",
+      "bytes": 382699,
+      "sha256": "b4d0cf1f9b2bcc3180600354161acd0e71c9809e514586f89922ec4fa32e8c02"
+    },
+    {
+      "path": "/Users/justin/Documents/微信小游戏/.worktrees/futa-supervisor-cloud-background-ui-01-errata-r1-rerun/reports/cloud-background-ui-01/c992afe572e7c473a372060e37bc65e5afd5b187/browser-run-Md742l/prep-seed-2-view-0.png",
+      "bytes": 961711,
+      "sha256": "bd6c7ddef98119c49f36abfae6110331826cfeb9c1bf5cf0fa505f5597d11576"
+    },
+    {
+      "path": "/Users/justin/Documents/微信小游戏/.worktrees/futa-supervisor-cloud-background-ui-01-errata-r1-rerun/reports/cloud-background-ui-01/c992afe572e7c473a372060e37bc65e5afd5b187/browser-run-Md742l/prep-seed-2-view-1.png",
+      "bytes": 369333,
+      "sha256": "cba348f25716a81a4fc01afb41c8adfd06a4c21da0ab0ab7834848775f6a8fcf"
+    },
+    {
+      "path": "/Users/justin/Documents/微信小游戏/.worktrees/futa-supervisor-cloud-background-ui-01-errata-r1-rerun/reports/cloud-background-ui-01/c992afe572e7c473a372060e37bc65e5afd5b187/browser-run-Md742l/prep-seed-2-view-2.png",
+      "bytes": 388234,
+      "sha256": "0f4118dafe6487a5623735307be58a641880529cbd6ddd0debc70e15b2487780"
+    },
+    {
+      "path": "/Users/justin/Documents/微信小游戏/.worktrees/futa-supervisor-cloud-background-ui-01-errata-r1-rerun/reports/cloud-background-ui-01/c992afe572e7c473a372060e37bc65e5afd5b187/browser-run-Md742l/prep-seed-2-view-3.png",
+      "bytes": 369333,
+      "sha256": "cba348f25716a81a4fc01afb41c8adfd06a4c21da0ab0ab7834848775f6a8fcf"
+    },
+    {
+      "path": "/Users/justin/Documents/微信小游戏/.worktrees/futa-supervisor-cloud-background-ui-01-errata-r1-rerun/reports/cloud-background-ui-01/c992afe572e7c473a372060e37bc65e5afd5b187/browser-run-Md742l/prep-seed-8-view-0.png",
+      "bytes": 960159,
+      "sha256": "cc05e0e2cc3772d0f6220cbc4c9640eb15c5c6e178905e1611e9aa6376ce7116"
+    },
+    {
+      "path": "/Users/justin/Documents/微信小游戏/.worktrees/futa-supervisor-cloud-background-ui-01-errata-r1-rerun/reports/cloud-background-ui-01/c992afe572e7c473a372060e37bc65e5afd5b187/browser-run-Md742l/prep-seed-8-view-1.png",
+      "bytes": 367744,
+      "sha256": "5f8a340ec4deebc3d526b12011cbb11925b15376474db860ce77e98eb735ff8a"
+    },
+    {
+      "path": "/Users/justin/Documents/微信小游戏/.worktrees/futa-supervisor-cloud-background-ui-01-errata-r1-rerun/reports/cloud-background-ui-01/c992afe572e7c473a372060e37bc65e5afd5b187/browser-run-Md742l/prep-seed-8-view-2.png",
+      "bytes": 387916,
+      "sha256": "e3f0eec855a14512742e0ccccab85dad395ffd22cf013f1c8a2d0f24bd8d5ed7"
+    },
+    {
+      "path": "/Users/justin/Documents/微信小游戏/.worktrees/futa-supervisor-cloud-background-ui-01-errata-r1-rerun/reports/cloud-background-ui-01/c992afe572e7c473a372060e37bc65e5afd5b187/browser-run-Md742l/prep-seed-8-view-3.png",
+      "bytes": 367744,
+      "sha256": "5f8a340ec4deebc3d526b12011cbb11925b15376474db860ce77e98eb735ff8a"
+    },
+    {
+      "path": "/Users/justin/Documents/微信小游戏/.worktrees/futa-supervisor-cloud-background-ui-01-errata-r1-rerun/reports/cloud-background-ui-01/c992afe572e7c473a372060e37bc65e5afd5b187/browser-run-Md742l/combat-1280.png",
+      "bytes": 961275,
+      "sha256": "f6729c72b6f3f7b5c725752b554eb615406e67ee3fab501c7e3a8146e259b306"
+    },
+    {
+      "path": "/Users/justin/Documents/微信小游戏/.worktrees/futa-supervisor-cloud-background-ui-01-errata-r1-rerun/reports/cloud-background-ui-01/c992afe572e7c473a372060e37bc65e5afd5b187/browser-run-Md742l/combat-390.png",
+      "bytes": 382215,
+      "sha256": "17130fdbd31309648e370e2d825a1a5317f0a05cc417e119ad55b9b16bca88d2"
+    },
+    {
+      "path": "/Users/justin/Documents/微信小游戏/.worktrees/futa-supervisor-cloud-background-ui-01-errata-r1-rerun/reports/cloud-background-ui-01/c992afe572e7c473a372060e37bc65e5afd5b187/manual-lifecycle-WgrvPf/report.json",
+      "bytes": 31793,
+      "sha256": "a8510f18153c3fe4b60abb30d5c58ee798df20d960053ccaa78e5c2cea918752"
+    },
+    {
+      "path": "/Users/justin/Documents/微信小游戏/.worktrees/futa-supervisor-cloud-background-ui-01-errata-r1-rerun/reports/cloud-background-ui-01/c992afe572e7c473a372060e37bc65e5afd5b187/manual-lifecycle-WgrvPf/natural-seed-1-initial.png",
+      "bytes": 382699,
+      "sha256": "b4d0cf1f9b2bcc3180600354161acd0e71c9809e514586f89922ec4fa32e8c02"
+    },
+    {
+      "path": "/Users/justin/Documents/微信小游戏/.worktrees/futa-supervisor-cloud-background-ui-01-errata-r1-rerun/reports/cloud-background-ui-01/c992afe572e7c473a372060e37bc65e5afd5b187/manual-lifecycle-WgrvPf/natural-seed-1-0-defeat.png",
+      "bytes": 384836,
+      "sha256": "bb6cfeee0626b620f6c74edd40c87e4eaeb674e82546bbc8e1822b85d41a5ed0"
+    },
+    {
+      "path": "/Users/justin/Documents/微信小游戏/.worktrees/futa-supervisor-cloud-background-ui-01-errata-r1-rerun/reports/cloud-background-ui-01/c992afe572e7c473a372060e37bc65e5afd5b187/manual-lifecycle-WgrvPf/natural-seed-1-0-after-switch.png",
+      "bytes": 382699,
+      "sha256": "b4d0cf1f9b2bcc3180600354161acd0e71c9809e514586f89922ec4fa32e8c02"
+    },
+    {
+      "path": "/Users/justin/Documents/微信小游戏/.worktrees/futa-supervisor-cloud-background-ui-01-errata-r1-rerun/reports/cloud-background-ui-01/c992afe572e7c473a372060e37bc65e5afd5b187/manual-lifecycle-WgrvPf/natural-seed-2-initial.png",
+      "bytes": 369333,
+      "sha256": "cba348f25716a81a4fc01afb41c8adfd06a4c21da0ab0ab7834848775f6a8fcf"
+    },
+    {
+      "path": "/Users/justin/Documents/微信小游戏/.worktrees/futa-supervisor-cloud-background-ui-01-errata-r1-rerun/reports/cloud-background-ui-01/c992afe572e7c473a372060e37bc65e5afd5b187/manual-lifecycle-WgrvPf/natural-seed-2-0-victory.png",
+      "bytes": 369433,
+      "sha256": "b2423a05bbc3755cf167ce9508874709d968e7519be194ecb8c7d1778c443a07"
+    },
+    {
+      "path": "/Users/justin/Documents/微信小游戏/.worktrees/futa-supervisor-cloud-background-ui-01-errata-r1-rerun/reports/cloud-background-ui-01/c992afe572e7c473a372060e37bc65e5afd5b187/manual-lifecycle-WgrvPf/natural-seed-2-0-after-switch.png",
+      "bytes": 369478,
+      "sha256": "43fb16f0bcd1dbacf656ac5656431068309ff3be03b5106c467deeda4be23a2c"
+    },
+    {
+      "path": "/Users/justin/Documents/微信小游戏/.worktrees/futa-supervisor-cloud-background-ui-01-errata-r1-rerun/reports/cloud-background-ui-01/c992afe572e7c473a372060e37bc65e5afd5b187/manual-lifecycle-WgrvPf/natural-seed-2-1-victory.png",
+      "bytes": 371015,
+      "sha256": "419ccb8785644b78c7536f1a47c4536680279613621732d3db80662058aab2da"
+    },
+    {
+      "path": "/Users/justin/Documents/微信小游戏/.worktrees/futa-supervisor-cloud-background-ui-01-errata-r1-rerun/reports/cloud-background-ui-01/c992afe572e7c473a372060e37bc65e5afd5b187/manual-lifecycle-WgrvPf/natural-seed-2-1-after-switch.png",
+      "bytes": 369451,
+      "sha256": "de1d4fbf4876f8c53951049af6165c8557516f964b95ed5aacc71555dddb9305"
+    },
+    {
+      "path": "/Users/justin/Documents/微信小游戏/.worktrees/futa-supervisor-cloud-background-ui-01-errata-r1-rerun/reports/cloud-background-ui-01/c992afe572e7c473a372060e37bc65e5afd5b187/retry-recovery-SqW030/report.json",
+      "bytes": 6638,
+      "sha256": "df858c2bfa051f208f4fcb8c901ff5e52f5ec39934e46e27c7ddb9bd8dc69aac"
+    },
+    {
+      "path": "/Users/justin/Documents/微信小游戏/.worktrees/futa-supervisor-cloud-background-ui-01-errata-r1-rerun/reports/cloud-background-ui-01/c992afe572e7c473a372060e37bc65e5afd5b187/retry-recovery-SqW030/ready-failure-restored-start.png",
+      "bytes": 17807,
+      "sha256": "d5aaf803937d685f2c341b12677b3879cafeec0207cd0c4a2882501beb751428"
+    },
+    {
+      "path": "/Users/justin/Documents/微信小游戏/.worktrees/futa-supervisor-cloud-background-ui-01-errata-r1-rerun/reports/cloud-background-ui-01/c992afe572e7c473a372060e37bc65e5afd5b187/retry-recovery-SqW030/ready-retry-success.png",
+      "bytes": 382699,
+      "sha256": "b4d0cf1f9b2bcc3180600354161acd0e71c9809e514586f89922ec4fa32e8c02"
+    },
+    {
+      "path": "/Users/justin/Documents/微信小游戏/.worktrees/futa-supervisor-cloud-background-ui-01-errata-r1-rerun/reports/cloud-background-ui-01/c992afe572e7c473a372060e37bc65e5afd5b187/browser-run-Md742l/combat-portrait-16s.mp4",
+      "bytes": 314922,
+      "sha256": "0ade7837bb2c5095a8e01f143e06eccfd7dc633e3ec28a6f71d44a57828d8390"
+    },
+    {
+      "path": "/Users/justin/Documents/微信小游戏/.worktrees/futa-supervisor-cloud-background-ui-01-errata-r1-rerun/reports/cloud-background-ui-01/c992afe572e7c473a372060e37bc65e5afd5b187/browser-run-Md742l/video/page@5e455935cbb695d6a61de941e6f5fbc9.webm",
+      "bytes": 1325701,
+      "sha256": "92c8e39862cdb09cf28c5b1b5dc8d472a389689751df3aa8acdfd1659a61d565"
+    },
+    {
+      "path": "/Users/justin/Documents/微信小游戏/.worktrees/futa-supervisor-cloud-background-ui-01-errata-r1-rerun/reports/cloud-background-ui-01/c992afe572e7c473a372060e37bc65e5afd5b187/video-review-01.png",
+      "bytes": 949638,
+      "sha256": "806b3f8ec4adbc025e87b4f9a4063c704ef2a970ccc5f959d736ef411ccaf0f6"
+    },
+    {
+      "path": "/Users/justin/Documents/微信小游戏/.worktrees/futa-supervisor-cloud-background-ui-01-errata-r1-rerun/reports/cloud-background-ui-01/c992afe572e7c473a372060e37bc65e5afd5b187/video-review-02.png",
+      "bytes": 838143,
+      "sha256": "1b1c69d32be6cae552f15e2978762ee964ade32ddd9bd8002f1c873d1bdc14ab"
+    },
+    {
+      "path": "/Users/justin/Documents/微信小游戏/.worktrees/futa-review-cloud-background-ui-01-r2/docs/iterations/CLOUD-BACKGROUND-UI-01/EVIDENCE-r2.json",
+      "bytes": 25965,
+      "sha256": "54fc1746db594d15efa527e744b72be6fb2af46483390adbd708a7f8bf9933c0"
+    },
+    {
+      "path": "/Users/justin/Documents/微信小游戏/.worktrees/futa-supervisor-cloud-background-ui-01-errata-r1-rerun/reports/cloud-retry-recovery-r3.mjs",
+      "bytes": 13612,
+      "sha256": "68add287d0bfb79445711a1c4b0c00b28d4fe93c09656e8f9bea20dd55ae8f27"
+    },
+    {
+      "path": "/Users/justin/Documents/微信小游戏/.worktrees/futa-supervisor-cloud-background-ui-01-errata-r1-rerun/reports/cloud-natural-lifecycle-r2.mjs",
+      "bytes": 14341,
+      "sha256": "217d295bcc69d62fd631786acd84894188672c65ed173300e50de7075844a8cd"
+    },
+    {
+      "path": "/private/tmp/futa-cloud-retry-check-mLyAdx/check.test.ts",
+      "bytes": 4117,
+      "sha256": "9219f1866d98b311a3ab9f06f7734e54737ec8f382f0adc3d2d13c3cd6db6b1f"
+    },
+    {
+      "path": "/private/tmp/futa-cloud-retry-check-mLyAdx/config.mjs",
+      "bytes": 244,
+      "sha256": "0ff26318a8790c3c851a0fd3d90cd1c42e3bd1a2255a7d3c213226892a2b36f8"
+    },
+    {
+      "path": "/private/tmp/futa-cloud-retry-check-mLyAdx/report.json",
+      "bytes": 2973,
+      "sha256": "65ac09a2919c943bd63728b61b9cf6ec5b19798e632cc3a8a08fd896ae1a7210"
+    },
+    {
+      "path": "/private/tmp/futa-cloud-retry-fixed-qqkv3G/check.test.ts",
+      "bytes": 4356,
+      "sha256": "6f1b155de244b2f582252982f64e8f10b45ac975e073558ea7a0fa35e0706089"
+    },
+    {
+      "path": "/private/tmp/futa-cloud-retry-fixed-qqkv3G/config.mjs",
+      "bytes": 237,
+      "sha256": "0149a56388257ac2f8ad9d0a79f05370a61e0f3b07a1ad89214376e2aaff4f6f"
+    },
+    {
+      "path": "/private/tmp/futa-cloud-retry-fixed-qqkv3G/report.json",
+      "bytes": 2566,
+      "sha256": "3d8375f25eaf82864c3d0cf4076fabd7cc4b72daa62bb3980a7281e64aa9f789"
+    }
+  ],
+  "release": {
+    "approved": false,
+    "pushed": false,
+    "prCreated": false,
+    "merged": false,
+    "tagged": false
+  }
+}
