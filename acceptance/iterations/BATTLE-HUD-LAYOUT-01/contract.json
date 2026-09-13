@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "taskId": "BATTLE-HUD-LAYOUT-01",
+  "status": "USER_APPROVED_SPEC_LOCKED",
+  "sourceCommit": "13a9225edd8a8bad59734c0ca90ab89b7a915133",
+  "approval": {
+    "date": "2026-09-13",
+    "reply": "开始吧",
+    "scope": "批准上一条战斗界面布局收敛方案并锁定施工"
+  },
+  "platformClaim": "MOBILE_BROWSER_PREVALIDATED",
+  "configRanges": {
+    "runeCardWidthPx": [
+      68,
+      76
+    ],
+    "runeCardHeightPx": [
+      96,
+      112
+    ],
+    "lingjiButtonSizePx": [
+      46,
+      52
+    ],
+    "buttonHeightPx": [
+      46,
+      52
+    ],
+    "panelGapPx": [
+      6,
+      8
+    ],
+    "panelPaddingPx": [
+      8,
+      10
+    ],
+    "iconSizePx": [
+      16,
+      20
+    ]
+  },
+  "targets": {
+    "runeCardWidthPx": 72,
+    "runeCardHeightPx": 100,
+    "lingjiButtonSizePx": 48,
+    "buttonHeightPx": 48,
+    "panelGapPx": 8,
+    "panelPaddingPx": 8,
+    "iconSizePx": 18
+  },
+  "priorTests": 170,
+  "frozenVisualProjectionSha256": "4e4217802a72e32a3742095806a455eb8560a2b23f78fb5ca828ce9a490094b5",
+  "incrementalTests": 4,
+  "fullTests": 174,
+  "browser": {
+    "viewports": [
+      [
+        390,
+        844
+      ],
+      [
+        360,
+        780
+      ],
+      [
+        844,
+        390
+      ],
+      [
+        1280,
+        720
+      ]
+    ],
+    "seeds": [
+      1,
+      2
+    ],
+    "normalPortrait": {
+      "maxThreeCardWidth": 244,
+      "maxCardHeight": 128,
+      "minCardHeightWidthRatio": 1.25,
+      "minControlHitSize": 44,
+      "maxLingjiSize": 54,
+      "maxDotsDiameter": 10,
+      "maxTopHudAreaRatio": 0.1,
+      "minCardActionGap": 8
+    },
+    "requires": [
+      "production shell to battle",
+      "two and three cards",
+      "real upgrade and fusion menu with long labels",
+      "real slow pointer drawing across refresh",
+      "actual settlement and restart",
+      "portrait landscape portrait same runtime",
+      "WebGL2 and normal-path zero unexpected errors",
+      "normal HUD does not cover projected routes core or open slots",
+      "15-30 second interaction video"
+    ],
+    "normalControlsOnlyOcclusion": true,
+    "overlayException": "Explicitly opened draw/menu may overlay battlefield; must close, remain within safe viewport and not leak clicks."
+  },
+  "uiMutableFunctions": [
+    "applyRootStyle",
+    "renderSlotStrip",
+    "renderDrawEntry",
+    "renderLingji",
+    "renderLingjiDots",
+    "renderLingjiMenu"
+  ],
+  "rules": [
+    "All event registration expressions and all other TS statements/functions stay byte-identical.",
+    "Only existing seven visual.battleUi keys may change, all other JSON deep-identical.",
+    "CSS only battle UI selectors and battle-ui CSS custom properties; app-shell, canvas, framing and top HUD stay unchanged.",
+    "No new assets/dependencies/state/gameplay/storage/timers/pointer algorithms."
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "taskId": "BATTLE-HUD-LAYOUT-01",
+  "sourceCommit": "13a9225edd8a8bad59734c0ca90ab89b7a915133",
+  "engineerAllowedPaths": [
+    "src/style.css",
+    "src/ui/BattleInteractionUI.ts",
+    "src/config/visual.json"
+  ],
+  "requiredModifiedPaths": [
+    "src/style.css",
+    "src/ui/BattleInteractionUI.ts",
+    "src/config/visual.json"
+  ],
+  "supervisorAddedPaths": [
+    "docs/briefs/BATTLE-HUD-LAYOUT-01.md",
+    "docs/iterations/BATTLE-HUD-LAYOUT-01/PROJECT_BOOK.md",
+    "docs/iterations/BATTLE-HUD-LAYOUT-01/REDLINES.md",
+    "docs/iterations/BATTLE-HUD-LAYOUT-01/DISPATCH.md",
+    "acceptance/iterations/BATTLE-HUD-LAYOUT-01/contract.json",
+    "acceptance/iterations/BATTLE-HUD-LAYOUT-01/manifest.json",
+    "scripts/verify-battle-hud-layout-01.mjs",
+    "scripts/probe-battle-hud-layout-01.mjs",
+    "tests/battle.hud.layout.gate.test.ts"
+  ],
+  "ephemeralPaths": [
+    "node_modules/",
+    "dist/",
+    "reports/",
+    ".babylon-help.log"
+  ],
+  "candidatePolicy": {
+    "directChildOfSupervisor": true,
+    "singleEngineerCommit": true,
+    "trackedClean": true,
+    "forbidRenameCopyDeleteModeChange": true
+  },
+  "gates": [
+    "trusted boundary",
+    "isolation/config/TypeScript",
+    "prior170 plus four incremental tests",
+    "balance/build",
+    "production browser and DOM/pixel review",
+    "main triage of bounded pre-push bug review",
+    "user release approval"
+  ]
+}
