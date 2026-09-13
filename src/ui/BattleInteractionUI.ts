@@ -230,8 +230,10 @@ function renderSlotStrip(deps: BattleInteractionUiDeps): HTMLElement {
     card.style.width = px(ui.runeCardWidthPx);
     card.style.minHeight = px(ui.runeCardHeightPx);
     card.style.color = palette.ink.main;
-    const name = el("strong", "", rune.name);
-    const level = el("span", "", `Lv+${state.upgradeLevels[entry.slotIndex] ?? 0}`);
+    card.style.padding = px(ui.panelPaddingPx);
+    card.style.gap = px(ui.panelGapPx / 2);
+    const name = el("strong", "battle-ui-slot-name", rune.name);
+    const level = el("span", "battle-ui-slot-level", `Lv+${state.upgradeLevels[entry.slotIndex] ?? 0}`);
     card.append(name, level);
     const fusion = state.fusions[entry.slotIndex];
     if (fusion !== null) {
@@ -284,6 +286,9 @@ function renderLingji(deps: BattleInteractionUiDeps, state: UiState): HTMLElemen
 
   const button = document.createElement("button");
   button.type = "button";
+  button.className = "battle-ui-lingji-button";
+  button.setAttribute("aria-label", "灵机：升级与融合");
+  button.setAttribute("aria-expanded", String(state.menuOpen));
   button.style.width = px(ui.lingjiButtonSizePx);
   button.style.height = px(ui.lingjiButtonSizePx);
   button.style.borderRadius = px(ui.controlRadiusPx);
@@ -340,6 +345,7 @@ function renderLingjiDots(deps: BattleInteractionUiDeps): HTMLElement {
 
   for (let index = 0; index < deps.config.balance.battle.maxLingjiPointsPerRun; index += 1) {
     const dot = el("span");
+    dot.style.boxSizing = "border-box";
     dot.style.width = px(ui.iconSizePx / 2);
     dot.style.height = px(ui.iconSizePx / 2);
     dot.style.borderRadius = "50%";
@@ -810,6 +816,8 @@ function applyRootStyle(root: HTMLElement, config: GameConfig): void {
   root.style.zIndex = String(ui.zIndex);
   root.style.fontFamily = "system-ui, sans-serif";
   root.style.letterSpacing = "0";
+  root.style.setProperty("--battle-ui-action-height", px(Math.max(ui.buttonHeightPx, ui.lingjiButtonSizePx)));
+  root.style.setProperty("--battle-ui-layout-gap", px(ui.panelGapPx));
 }
 
 function applyDisabledStyle(element: HTMLElement, config: GameConfig, disabled: boolean): void {
