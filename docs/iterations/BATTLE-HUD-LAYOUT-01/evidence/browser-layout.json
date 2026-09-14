@@ -1,0 +1,2129 @@
+{
+  "taskId": "BATTLE-HUD-LAYOUT-01",
+  "status": "BROWSER_LAYOUT_PASS",
+  "pass": true,
+  "sourceCommit": "13a9225edd8a8bad59734c0ca90ab89b7a915133",
+  "supervisorCommit": "249d632f1a5d4c2b3a52d77a742fddb681bfce12",
+  "engineerCommit": "fb1191c66f39ede65b7ea892defc53cfaaf42d0d",
+  "engineerTree": "a063ffebe4636d356bfc46b7c290268e350de085",
+  "contractSha256": "63b390b6e7bac288321fe5b2d81221404c3a1fa6cd1abfd5af563fbaac072034",
+  "manifestSha256": "029f876ffbc73c4ff458eb46205c2e08f6226550e3c843901d144445d4f468c2",
+  "guardSha256": "1075d81711a00f8b5b5e88d7c168e3c0a7fd2c17171a1b51bc30508f06e8fb06",
+  "changedPaths": [
+    "M\tsrc/config/visual.json",
+    "M\tsrc/style.css",
+    "M\tsrc/ui/BattleInteractionUI.ts"
+  ],
+  "finalAcceptancePass": false,
+  "platformClaim": "MOBILE_BROWSER_PREVALIDATED",
+  "qualitySha256": "077819e9cddf3ddbb35b39be9c5016e5587cc960b23a7d86dfbe48801e9697db",
+  "scriptSha256": "dfd76a31833f7c5ff7785419f9c381b50e0ab62fd7766956f135ba6de4dd6f85",
+  "startedAt": "2026-09-13T11:39:55.249Z",
+  "views": [
+    {
+      "seed": 1,
+      "viewport": [
+        390,
+        844
+      ],
+      "probe": {
+        "pass": true,
+        "failures": [],
+        "viewport": [
+          390,
+          844
+        ],
+        "cards": [
+          {
+            "x": 119,
+            "y": 666,
+            "width": 72,
+            "height": 100,
+            "right": 191,
+            "bottom": 766
+          },
+          {
+            "x": 199,
+            "y": 666,
+            "width": 72,
+            "height": 100,
+            "right": 271,
+            "bottom": 766
+          }
+        ],
+        "controls": [
+          {
+            "x": 18,
+            "y": 778,
+            "width": 68.765625,
+            "height": 48,
+            "right": 86.765625,
+            "bottom": 826,
+            "disabled": false,
+            "text": "✎ 画符",
+            "accessibleName": null
+          },
+          {
+            "x": 324,
+            "y": 778,
+            "width": 48,
+            "height": 48,
+            "right": 372,
+            "bottom": 826,
+            "disabled": false,
+            "text": "",
+            "accessibleName": "灵机：升级与融合"
+          }
+        ],
+        "dots": [
+          {
+            "x": 330.5,
+            "y": 797.5,
+            "width": 9,
+            "height": 9,
+            "right": 339.5,
+            "bottom": 806.5
+          },
+          {
+            "x": 343.5,
+            "y": 797.5,
+            "width": 9,
+            "height": 9,
+            "right": 352.5,
+            "bottom": 806.5
+          },
+          {
+            "x": 356.5,
+            "y": 797.5,
+            "width": 9,
+            "height": 9,
+            "right": 365.5,
+            "bottom": 806.5
+          }
+        ],
+        "topAreaRatio": 0.06433687264552193,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "projectedBattlefieldOcclusion": "SEPARATE_PIXEL_AND_PROJECTION_REVIEW_REQUIRED"
+      },
+      "geometry": {
+        "paper": {
+          "name": "paper",
+          "left": 21.579799480748566,
+          "top": 317.11400091953436,
+          "right": 376.6934713511693,
+          "bottom": 558.8220841734975
+        },
+        "gameplay": [
+          {
+            "name": "route-0",
+            "left": 88.34957582086403,
+            "top": 354.1784311340672,
+            "right": 296.82839916005685,
+            "bottom": 485.7720528170393
+          },
+          {
+            "name": "core",
+            "left": 104.90050558550479,
+            "top": 433.3971710815206,
+            "right": 134.2770056361339,
+            "bottom": 469.66364433657225
+          },
+          {
+            "name": "slot-choke_lock",
+            "left": 180.6261814894832,
+            "top": 428.4035628328198,
+            "right": 206.85435130321198,
+            "bottom": 447.4988713823315
+          },
+          {
+            "name": "slot-choke_lock-ink-ring",
+            "left": 185.03876373356752,
+            "top": 425.2338601112711,
+            "right": 202.30853323096574,
+            "bottom": 448.5107066779528
+          },
+          {
+            "name": "slot-choke_lock-glyph-stroke-0",
+            "left": 188.2575735393639,
+            "top": 432.823836019545,
+            "right": 199.70317282158777,
+            "bottom": 441.06817182895657
+          },
+          {
+            "name": "slot-choke_lock-glyph-stroke-1",
+            "left": 188.14228396169653,
+            "top": 432.6603363048227,
+            "right": 196.03797407969117,
+            "bottom": 437.5325275568312
+          },
+          {
+            "name": "slot-risky_isolated",
+            "left": 165.61298763722968,
+            "top": 359.9569547805745,
+            "right": 189.794297288219,
+            "bottom": 376.41117783454183
+          },
+          {
+            "name": "slot-risky_isolated-ink-ring",
+            "left": 169.50569549120297,
+            "top": 356.2543748197241,
+            "right": 185.6862930732264,
+            "bottom": 378.0320635978314
+          },
+          {
+            "name": "slot-risky_isolated-glyph-stroke-0",
+            "left": 174.95749040588674,
+            "top": 364.28949019404985,
+            "right": 180.2645402111079,
+            "bottom": 369.5353119504183
+          },
+          {
+            "name": "slot-risky_isolated-glyph-stroke-1",
+            "left": 178.10437182919088,
+            "top": 365.8532515730287,
+            "right": 182.10986892519554,
+            "bottom": 368.99490839530046
+          },
+          {
+            "name": "slot-risky_isolated-glyph-stroke-2",
+            "left": 174.74385246435122,
+            "top": 366.277527180802,
+            "right": 178.75392749205162,
+            "bottom": 369.4216529900629
+          }
+        ],
+        "overlaps": [],
+        "sceneId": "4ddd0d36-01d6-4e6c-94ce-e949d3591f09",
+        "radius": 45.433612677602156,
+        "phase": "prep",
+        "template": "zigzag_path",
+        "slots": 2
+      }
+    },
+    {
+      "seed": 1,
+      "viewport": [
+        360,
+        780
+      ],
+      "probe": {
+        "pass": true,
+        "failures": [],
+        "viewport": [
+          360,
+          780
+        ],
+        "cards": [
+          {
+            "x": 104,
+            "y": 602,
+            "width": 72,
+            "height": 100,
+            "right": 176,
+            "bottom": 702
+          },
+          {
+            "x": 184,
+            "y": 602,
+            "width": 72,
+            "height": 100,
+            "right": 256,
+            "bottom": 702
+          }
+        ],
+        "controls": [
+          {
+            "x": 18,
+            "y": 714,
+            "width": 68.765625,
+            "height": 48,
+            "right": 86.765625,
+            "bottom": 762,
+            "disabled": false,
+            "text": "✎ 画符",
+            "accessibleName": null
+          },
+          {
+            "x": 294,
+            "y": 714,
+            "width": 48,
+            "height": 48,
+            "right": 342,
+            "bottom": 762,
+            "disabled": false,
+            "text": "",
+            "accessibleName": "灵机：升级与融合"
+          }
+        ],
+        "dots": [
+          {
+            "x": 300.5,
+            "y": 733.5,
+            "width": 9,
+            "height": 9,
+            "right": 309.5,
+            "bottom": 742.5
+          },
+          {
+            "x": 313.5,
+            "y": 733.5,
+            "width": 9,
+            "height": 9,
+            "right": 322.5,
+            "bottom": 742.5
+          },
+          {
+            "x": 326.5,
+            "y": 733.5,
+            "width": 9,
+            "height": 9,
+            "right": 335.5,
+            "bottom": 742.5
+          }
+        ],
+        "topAreaRatio": 0.07204171118233618,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "projectedBattlefieldOcclusion": "SEPARATE_PIXEL_AND_PROJECTION_REVIEW_REQUIRED"
+      },
+      "geometry": {
+        "paper": {
+          "name": "paper",
+          "left": 20.44825467979622,
+          "top": 293.4601822303137,
+          "right": 347.12768022334365,
+          "bottom": 515.7794546859732
+        },
+        "gameplay": [
+          {
+            "name": "route-0",
+            "left": 81.89117434801766,
+            "top": 327.58958186672226,
+            "right": 273.6781799029363,
+            "bottom": 448.64704713528636
+          },
+          {
+            "name": "core",
+            "left": 97.13788027058584,
+            "top": 400.4823569216929,
+            "right": 124.14588625476024,
+            "bottom": 433.8391424172378
+          },
+          {
+            "name": "slot-choke_lock",
+            "left": 166.77818843761048,
+            "top": 395.89056051683394,
+            "right": 190.90409850894923,
+            "bottom": 413.4540916903539
+          },
+          {
+            "name": "slot-choke_lock-ink-ring",
+            "left": 170.8376747670355,
+            "top": 392.97461880822806,
+            "right": 186.7226340602998,
+            "bottom": 414.3859899180174
+          },
+          {
+            "name": "slot-choke_lock-glyph-stroke-0",
+            "left": 173.79803709005327,
+            "top": 399.9563975617776,
+            "right": 184.32617312133067,
+            "bottom": 407.53942373106685
+          },
+          {
+            "name": "slot-choke_lock-glyph-stroke-1",
+            "left": 173.6919775428319,
+            "top": 399.8060117367646,
+            "right": 180.95478973402078,
+            "bottom": 404.2874966578378
+          },
+          {
+            "name": "slot-risky_isolated",
+            "left": 152.95861883373672,
+            "top": 332.9073323847242,
+            "right": 175.2098541303293,
+            "bottom": 348.051761368984
+          },
+          {
+            "name": "slot-risky_isolated-ink-ring",
+            "left": 156.5418281748783,
+            "top": 329.5031146355207,
+            "right": 171.4294048002282,
+            "bottom": 349.541506891707
+          },
+          {
+            "name": "slot-risky_isolated-glyph-stroke-0",
+            "left": 161.55727066392356,
+            "top": 336.8958083698767,
+            "right": 166.44093353173625,
+            "bottom": 341.7238763764183
+          },
+          {
+            "name": "slot-risky_isolated-glyph-stroke-1",
+            "left": 164.4531617667393,
+            "top": 338.3351684554106,
+            "right": 168.13885828753888,
+            "bottom": 341.2264813969913
+          },
+          {
+            "name": "slot-risky_isolated-glyph-stroke-2",
+            "left": 161.36095558723892,
+            "top": 338.7256879057123,
+            "right": 165.05084629636823,
+            "bottom": 341.6192633516644
+          }
+        ],
+        "overlaps": [],
+        "sceneId": "4ddd0d36-01d6-4e6c-94ce-e949d3591f09",
+        "radius": 45.64286238417156,
+        "phase": "prep",
+        "template": "zigzag_path",
+        "slots": 2
+      }
+    },
+    {
+      "seed": 1,
+      "viewport": [
+        844,
+        390
+      ],
+      "probe": {
+        "pass": true,
+        "failures": [],
+        "viewport": [
+          844,
+          390
+        ],
+        "cards": [
+          {
+            "x": 18,
+            "y": 100,
+            "width": 64,
+            "height": 58,
+            "right": 82,
+            "bottom": 158
+          },
+          {
+            "x": 88,
+            "y": 100,
+            "width": 64,
+            "height": 58,
+            "right": 152,
+            "bottom": 158
+          }
+        ],
+        "controls": [
+          {
+            "x": 18,
+            "y": 324,
+            "width": 68.765625,
+            "height": 48,
+            "right": 86.765625,
+            "bottom": 372,
+            "disabled": false,
+            "text": "✎ 画符",
+            "accessibleName": null
+          },
+          {
+            "x": 778,
+            "y": 324,
+            "width": 48,
+            "height": 48,
+            "right": 826,
+            "bottom": 372,
+            "disabled": false,
+            "text": "",
+            "accessibleName": "灵机：升级与融合"
+          }
+        ],
+        "dots": [
+          {
+            "x": 784.5,
+            "y": 343.5,
+            "width": 9,
+            "height": 9,
+            "right": 793.5,
+            "bottom": 352.5
+          },
+          {
+            "x": 797.5,
+            "y": 343.5,
+            "width": 9,
+            "height": 9,
+            "right": 806.5,
+            "bottom": 352.5
+          },
+          {
+            "x": 810.5,
+            "y": 343.5,
+            "width": 9,
+            "height": 9,
+            "right": 819.5,
+            "bottom": 352.5
+          }
+        ],
+        "topAreaRatio": 0.06371255620366995,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "projectedBattlefieldOcclusion": "SEPARATE_PIXEL_AND_PROJECTION_REVIEW_REQUIRED"
+      },
+      "geometry": {
+        "paper": {
+          "name": "paper",
+          "left": 262.2743086243465,
+          "top": 106.81596907729829,
+          "right": 597.6692472538331,
+          "bottom": 348.2818829579149
+        },
+        "gameplay": [
+          {
+            "name": "route-0",
+            "left": 320.8607752219872,
+            "top": 135.20133232271633,
+            "right": 517.3623607610064,
+            "bottom": 259.9023065584478
+          },
+          {
+            "name": "core",
+            "left": 331.22143222623,
+            "top": 206.30461150864045,
+            "right": 363.0676158967849,
+            "bottom": 241.944620477631
+          },
+          {
+            "name": "slot-choke_lock",
+            "left": 408.17550941510603,
+            "top": 201.10622553624916,
+            "right": 433.4439625200483,
+            "bottom": 219.80440209793866
+          },
+          {
+            "name": "slot-choke_lock-ink-ring",
+            "left": 412.283178796142,
+            "top": 198.12446030936232,
+            "right": 429.0660064091849,
+            "bottom": 220.49431315957665
+          },
+          {
+            "name": "slot-choke_lock-glyph-stroke-0",
+            "left": 415.49521437574606,
+            "top": 205.39788396900641,
+            "right": 426.5382796286769,
+            "bottom": 213.46311960575468
+          },
+          {
+            "name": "slot-choke_lock-glyph-stroke-1",
+            "left": 415.3867584888582,
+            "top": 205.2382146317487,
+            "right": 422.99756159554556,
+            "bottom": 209.97737329165764
+          },
+          {
+            "name": "slot-risky_isolated",
+            "left": 395.88735245838825,
+            "top": 140.2421191109284,
+            "right": 417.3651888537748,
+            "bottom": 154.12722360238487
+          },
+          {
+            "name": "slot-risky_isolated-ink-ring",
+            "left": 399.09327809589024,
+            "top": 136.36997548799076,
+            "right": 413.78472489882694,
+            "bottom": 155.9349472741594
+          },
+          {
+            "name": "slot-risky_isolated-glyph-stroke-0",
+            "left": 404.18771258592244,
+            "top": 143.73150565410083,
+            "right": 408.8590131343968,
+            "bottom": 148.1937067409322
+          },
+          {
+            "name": "slot-risky_isolated-glyph-stroke-1",
+            "left": 406.9447495814695,
+            "top": 145.03500233177652,
+            "right": 410.5220501603564,
+            "bottom": 147.73967487345132
+          },
+          {
+            "name": "slot-risky_isolated-glyph-stroke-2",
+            "left": 403.9418291811428,
+            "top": 145.389436593124,
+            "right": 407.52701450417754,
+            "bottom": 148.0981689047613
+          }
+        ],
+        "overlaps": [],
+        "sceneId": "4ddd0d36-01d6-4e6c-94ce-e949d3591f09",
+        "radius": 22.26675900778601,
+        "phase": "prep",
+        "template": "zigzag_path",
+        "slots": 2
+      }
+    },
+    {
+      "seed": 1,
+      "viewport": [
+        1280,
+        720
+      ],
+      "probe": {
+        "pass": true,
+        "failures": [],
+        "viewport": [
+          1280,
+          720
+        ],
+        "cards": [
+          {
+            "x": 564,
+            "y": 602,
+            "width": 72,
+            "height": 100,
+            "right": 636,
+            "bottom": 702
+          },
+          {
+            "x": 644,
+            "y": 602,
+            "width": 72,
+            "height": 100,
+            "right": 716,
+            "bottom": 702
+          }
+        ],
+        "controls": [
+          {
+            "x": 18,
+            "y": 654,
+            "width": 68.765625,
+            "height": 48,
+            "right": 86.765625,
+            "bottom": 702,
+            "disabled": false,
+            "text": "✎ 画符",
+            "accessibleName": null
+          },
+          {
+            "x": 1214,
+            "y": 654,
+            "width": 48,
+            "height": 48,
+            "right": 1262,
+            "bottom": 702,
+            "disabled": false,
+            "text": "",
+            "accessibleName": "灵机：升级与融合"
+          }
+        ],
+        "dots": [
+          {
+            "x": 1220.5,
+            "y": 673.5,
+            "width": 9,
+            "height": 9,
+            "right": 1229.5,
+            "bottom": 682.5
+          },
+          {
+            "x": 1233.5,
+            "y": 673.5,
+            "width": 9,
+            "height": 9,
+            "right": 1242.5,
+            "bottom": 682.5
+          },
+          {
+            "x": 1246.5,
+            "y": 673.5,
+            "width": 9,
+            "height": 9,
+            "right": 1255.5,
+            "bottom": 682.5
+          }
+        ],
+        "topAreaRatio": 0.023824598524305556,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "projectedBattlefieldOcclusion": "SEPARATE_PIXEL_AND_PROJECTION_REVIEW_REQUIRED"
+      },
+      "geometry": {
+        "paper": {
+          "name": "paper",
+          "left": 340.4047931853524,
+          "top": 195.0559584725589,
+          "right": 970.0273475978747,
+          "bottom": 649.5194958875475
+        },
+        "gameplay": [
+          {
+            "name": "route-0",
+            "left": 450.1139796971096,
+            "top": 247.99002849945626,
+            "right": 818.9663642135091,
+            "bottom": 482.1479958515564
+          },
+          {
+            "name": "core",
+            "left": 469.21301393604733,
+            "top": 381.2563951143163,
+            "right": 529.2704274561806,
+            "bottom": 448.249860278641
+          },
+          {
+            "name": "slot-choke_lock",
+            "left": 614.0327503665394,
+            "top": 371.4663696720675,
+            "right": 661.4985468623187,
+            "bottom": 406.60931316369675
+          },
+          {
+            "name": "slot-choke_lock-ink-ring",
+            "left": 621.7396877321202,
+            "top": 365.8697475188243,
+            "right": 653.2748281934615,
+            "bottom": 407.8871402088785
+          },
+          {
+            "name": "slot-choke_lock-glyph-stroke-0",
+            "left": 627.7804790636496,
+            "top": 379.5301361186863,
+            "right": 648.525470315033,
+            "bottom": 394.688128938335
+          },
+          {
+            "name": "slot-choke_lock-glyph-stroke-1",
+            "left": 627.5769145683955,
+            "top": 379.2300685720778,
+            "right": 641.8737624110859,
+            "bottom": 388.1352424771775
+          },
+          {
+            "name": "slot-risky_isolated",
+            "left": 591.076249268997,
+            "top": 257.4289007527457,
+            "right": 631.3158753985555,
+            "bottom": 283.4008767352728
+          },
+          {
+            "name": "slot-risky_isolated-ink-ring",
+            "left": 597.0679287796712,
+            "top": 250.14054808229736,
+            "right": 624.6116587589618,
+            "bottom": 286.80925899231556
+          },
+          {
+            "name": "slot-risky_isolated-glyph-stroke-0",
+            "left": 606.627355269074,
+            "top": 263.94575869684934,
+            "right": 615.3767628478944,
+            "bottom": 272.2944029330948
+          },
+          {
+            "name": "slot-risky_isolated-glyph-stroke-1",
+            "left": 611.7905679488682,
+            "top": 266.38295373189743,
+            "right": 618.4939322349654,
+            "bottom": 271.4452722705825
+          },
+          {
+            "name": "slot-risky_isolated-glyph-stroke-2",
+            "left": 606.1634162136038,
+            "top": 267.0456970989089,
+            "right": 612.881776133236,
+            "bottom": 272.11572539132464
+          }
+        ],
+        "overlaps": [],
+        "sceneId": "4ddd0d36-01d6-4e6c-94ce-e949d3591f09",
+        "radius": 21.899513834584084,
+        "phase": "prep",
+        "template": "zigzag_path",
+        "slots": 2
+      }
+    },
+    {
+      "seed": 1,
+      "viewport": [
+        390,
+        844
+      ],
+      "probe": {
+        "pass": true,
+        "failures": [],
+        "viewport": [
+          390,
+          844
+        ],
+        "cards": [
+          {
+            "x": 119,
+            "y": 666,
+            "width": 72,
+            "height": 100,
+            "right": 191,
+            "bottom": 766
+          },
+          {
+            "x": 199,
+            "y": 666,
+            "width": 72,
+            "height": 100,
+            "right": 271,
+            "bottom": 766
+          }
+        ],
+        "controls": [
+          {
+            "x": 18,
+            "y": 778,
+            "width": 68.765625,
+            "height": 48,
+            "right": 86.765625,
+            "bottom": 826,
+            "disabled": false,
+            "text": "✎ 画符",
+            "accessibleName": null
+          },
+          {
+            "x": 324,
+            "y": 778,
+            "width": 48,
+            "height": 48,
+            "right": 372,
+            "bottom": 826,
+            "disabled": false,
+            "text": "",
+            "accessibleName": "灵机：升级与融合"
+          }
+        ],
+        "dots": [
+          {
+            "x": 330.5,
+            "y": 797.5,
+            "width": 9,
+            "height": 9,
+            "right": 339.5,
+            "bottom": 806.5
+          },
+          {
+            "x": 343.5,
+            "y": 797.5,
+            "width": 9,
+            "height": 9,
+            "right": 352.5,
+            "bottom": 806.5
+          },
+          {
+            "x": 356.5,
+            "y": 797.5,
+            "width": 9,
+            "height": 9,
+            "right": 365.5,
+            "bottom": 806.5
+          }
+        ],
+        "topAreaRatio": 0.06433687264552193,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "projectedBattlefieldOcclusion": "SEPARATE_PIXEL_AND_PROJECTION_REVIEW_REQUIRED"
+      },
+      "geometry": {
+        "paper": {
+          "name": "paper",
+          "left": 21.579799480748566,
+          "top": 317.11400091953436,
+          "right": 376.6934713511693,
+          "bottom": 558.8220841734975
+        },
+        "gameplay": [
+          {
+            "name": "route-0",
+            "left": 88.34957582086403,
+            "top": 354.1784311340672,
+            "right": 296.82839916005685,
+            "bottom": 485.7720528170393
+          },
+          {
+            "name": "core",
+            "left": 104.90050558550479,
+            "top": 433.3971710815206,
+            "right": 134.2770056361339,
+            "bottom": 469.66364433657225
+          },
+          {
+            "name": "slot-choke_lock",
+            "left": 180.6261814894832,
+            "top": 428.4035628328198,
+            "right": 206.85435130321198,
+            "bottom": 447.4988713823315
+          },
+          {
+            "name": "slot-choke_lock-ink-ring",
+            "left": 185.03876373356752,
+            "top": 425.2338601112711,
+            "right": 202.30853323096574,
+            "bottom": 448.5107066779528
+          },
+          {
+            "name": "slot-choke_lock-glyph-stroke-0",
+            "left": 188.2575735393639,
+            "top": 432.823836019545,
+            "right": 199.70317282158777,
+            "bottom": 441.06817182895657
+          },
+          {
+            "name": "slot-choke_lock-glyph-stroke-1",
+            "left": 188.14228396169653,
+            "top": 432.6603363048227,
+            "right": 196.03797407969117,
+            "bottom": 437.5325275568312
+          },
+          {
+            "name": "slot-risky_isolated",
+            "left": 165.61298763722968,
+            "top": 359.9569547805745,
+            "right": 189.794297288219,
+            "bottom": 376.41117783454183
+          },
+          {
+            "name": "slot-risky_isolated-ink-ring",
+            "left": 169.50569549120297,
+            "top": 356.2543748197241,
+            "right": 185.6862930732264,
+            "bottom": 378.0320635978314
+          },
+          {
+            "name": "slot-risky_isolated-glyph-stroke-0",
+            "left": 174.95749040588674,
+            "top": 364.28949019404985,
+            "right": 180.2645402111079,
+            "bottom": 369.5353119504183
+          },
+          {
+            "name": "slot-risky_isolated-glyph-stroke-1",
+            "left": 178.10437182919088,
+            "top": 365.8532515730287,
+            "right": 182.10986892519554,
+            "bottom": 368.99490839530046
+          },
+          {
+            "name": "slot-risky_isolated-glyph-stroke-2",
+            "left": 174.74385246435122,
+            "top": 366.277527180802,
+            "right": 178.75392749205162,
+            "bottom": 369.4216529900629
+          }
+        ],
+        "overlaps": [],
+        "sceneId": "4ddd0d36-01d6-4e6c-94ce-e949d3591f09",
+        "radius": 45.433612677602156,
+        "phase": "prep",
+        "template": "zigzag_path",
+        "slots": 2
+      }
+    },
+    {
+      "seed": 2,
+      "viewport": [
+        390,
+        844
+      ],
+      "probe": {
+        "pass": true,
+        "failures": [],
+        "viewport": [
+          390,
+          844
+        ],
+        "cards": [
+          {
+            "x": 79,
+            "y": 666,
+            "width": 72,
+            "height": 100,
+            "right": 151,
+            "bottom": 766
+          },
+          {
+            "x": 159,
+            "y": 666,
+            "width": 72,
+            "height": 100,
+            "right": 231,
+            "bottom": 766
+          },
+          {
+            "x": 239,
+            "y": 666,
+            "width": 72,
+            "height": 100,
+            "right": 311,
+            "bottom": 766
+          }
+        ],
+        "controls": [
+          {
+            "x": 18,
+            "y": 778,
+            "width": 68.765625,
+            "height": 48,
+            "right": 86.765625,
+            "bottom": 826,
+            "disabled": false,
+            "text": "✎ 画符",
+            "accessibleName": null
+          },
+          {
+            "x": 324,
+            "y": 778,
+            "width": 48,
+            "height": 48,
+            "right": 372,
+            "bottom": 826,
+            "disabled": false,
+            "text": "",
+            "accessibleName": "灵机：升级与融合"
+          }
+        ],
+        "dots": [
+          {
+            "x": 330.5,
+            "y": 797.5,
+            "width": 9,
+            "height": 9,
+            "right": 339.5,
+            "bottom": 806.5
+          },
+          {
+            "x": 343.5,
+            "y": 797.5,
+            "width": 9,
+            "height": 9,
+            "right": 352.5,
+            "bottom": 806.5
+          },
+          {
+            "x": 356.5,
+            "y": 797.5,
+            "width": 9,
+            "height": 9,
+            "right": 365.5,
+            "bottom": 806.5
+          }
+        ],
+        "topAreaRatio": 0.06433687264552193,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "projectedBattlefieldOcclusion": "SEPARATE_PIXEL_AND_PROJECTION_REVIEW_REQUIRED"
+      },
+      "geometry": {
+        "paper": {
+          "name": "paper",
+          "left": 21.579799480748566,
+          "top": 317.11400091953436,
+          "right": 376.6934713511693,
+          "bottom": 558.8220841734975
+        },
+        "gameplay": [
+          {
+            "name": "route-0",
+            "left": 118.25768817236094,
+            "top": 381.7812741481507,
+            "right": 302.0742644725278,
+            "bottom": 490.98491130104117
+          },
+          {
+            "name": "route-1",
+            "left": 90.3774748078831,
+            "top": 356.0637035482062,
+            "right": 269.60437322020204,
+            "bottom": 458.72265186973743
+          },
+          {
+            "name": "core",
+            "left": 104.90050558550479,
+            "top": 433.3971710815206,
+            "right": 134.2770056361339,
+            "bottom": 469.66364433657225
+          },
+          {
+            "name": "slot-mid_output",
+            "left": 205.37392556224395,
+            "top": 413.3320083688604,
+            "right": 231.2559648155641,
+            "bottom": 431.8286427562639
+          },
+          {
+            "name": "slot-mid_output-ink-ring",
+            "left": 209.83880183768377,
+            "top": 410.0339857318337,
+            "right": 226.81952277161608,
+            "bottom": 432.9844686092341
+          },
+          {
+            "name": "slot-mid_output-glyph-stroke-0",
+            "left": 213.4969558415942,
+            "top": 417.56887311335936,
+            "right": 223.20501329524484,
+            "bottom": 425.38536442549133
+          },
+          {
+            "name": "slot-mid_output-glyph-stroke-1",
+            "left": 216.21984056121605,
+            "top": 419.9430672923265,
+            "right": 219.03486060792147,
+            "bottom": 422.83528943293953
+          },
+          {
+            "name": "slot-choke_lock",
+            "left": 135.77034072146785,
+            "top": 395.1076114352933,
+            "right": 160.91135748771558,
+            "bottom": 412.89325874399464
+          },
+          {
+            "name": "slot-choke_lock-ink-ring",
+            "left": 139.4574237777994,
+            "top": 391.66271420959436,
+            "right": 156.93530578564187,
+            "bottom": 414.2157357619515
+          },
+          {
+            "name": "slot-choke_lock-glyph-stroke-0",
+            "left": 144.10566617133978,
+            "top": 400.2047598296033,
+            "right": 152.94147410904193,
+            "bottom": 405.7726848225431
+          },
+          {
+            "name": "slot-choke_lock-glyph-stroke-1",
+            "left": 143.65534678826316,
+            "top": 399.00928567444566,
+            "right": 150.2160857897841,
+            "bottom": 403.41523299870823
+          },
+          {
+            "name": "slot-risky_isolated",
+            "left": 172.46833060710676,
+            "top": 357.0334859145491,
+            "right": 196.58056319635196,
+            "bottom": 373.379339626417
+          },
+          {
+            "name": "slot-risky_isolated-ink-ring",
+            "left": 176.4289301002759,
+            "top": 353.31099245546466,
+            "right": 192.41686127432567,
+            "bottom": 375.0236802923862
+          },
+          {
+            "name": "slot-risky_isolated-glyph-stroke-0",
+            "left": 181.78116127951037,
+            "top": 361.3298927591713,
+            "right": 187.09479088894082,
+            "bottom": 366.5436430964271
+          },
+          {
+            "name": "slot-risky_isolated-glyph-stroke-1",
+            "left": 184.936339001102,
+            "top": 362.8826572068836,
+            "right": 188.92252213166364,
+            "bottom": 366.0070524526439
+          },
+          {
+            "name": "slot-risky_isolated-glyph-stroke-2",
+            "left": 181.59112333245892,
+            "top": 363.3039456513566,
+            "right": 185.58184692316232,
+            "bottom": 366.4307862777064
+          }
+        ],
+        "overlaps": [],
+        "sceneId": "2b42b8af-be64-47e2-a26f-41ecc3747034",
+        "radius": 45.433612677602156,
+        "phase": "prep",
+        "template": "dual_entry_merge",
+        "slots": 3
+      }
+    },
+    {
+      "seed": 2,
+      "viewport": [
+        360,
+        780
+      ],
+      "probe": {
+        "pass": true,
+        "failures": [],
+        "viewport": [
+          360,
+          780
+        ],
+        "cards": [
+          {
+            "x": 64,
+            "y": 602,
+            "width": 72,
+            "height": 100,
+            "right": 136,
+            "bottom": 702
+          },
+          {
+            "x": 144,
+            "y": 602,
+            "width": 72,
+            "height": 100,
+            "right": 216,
+            "bottom": 702
+          },
+          {
+            "x": 224,
+            "y": 602,
+            "width": 72,
+            "height": 100,
+            "right": 296,
+            "bottom": 702
+          }
+        ],
+        "controls": [
+          {
+            "x": 18,
+            "y": 714,
+            "width": 68.765625,
+            "height": 48,
+            "right": 86.765625,
+            "bottom": 762,
+            "disabled": false,
+            "text": "✎ 画符",
+            "accessibleName": null
+          },
+          {
+            "x": 294,
+            "y": 714,
+            "width": 48,
+            "height": 48,
+            "right": 342,
+            "bottom": 762,
+            "disabled": false,
+            "text": "",
+            "accessibleName": "灵机：升级与融合"
+          }
+        ],
+        "dots": [
+          {
+            "x": 300.5,
+            "y": 733.5,
+            "width": 9,
+            "height": 9,
+            "right": 309.5,
+            "bottom": 742.5
+          },
+          {
+            "x": 313.5,
+            "y": 733.5,
+            "width": 9,
+            "height": 9,
+            "right": 322.5,
+            "bottom": 742.5
+          },
+          {
+            "x": 326.5,
+            "y": 733.5,
+            "width": 9,
+            "height": 9,
+            "right": 335.5,
+            "bottom": 742.5
+          }
+        ],
+        "topAreaRatio": 0.07204171118233618,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "projectedBattlefieldOcclusion": "SEPARATE_PIXEL_AND_PROJECTION_REVIEW_REQUIRED"
+      },
+      "geometry": {
+        "paper": {
+          "name": "paper",
+          "left": 20.44825467979622,
+          "top": 293.4601822303137,
+          "right": 347.12768022334365,
+          "bottom": 515.7794546859732
+        },
+        "gameplay": [
+          {
+            "name": "route-0",
+            "left": 109.41562431087824,
+            "top": 352.9953863938964,
+            "right": 278.50191852288697,
+            "bottom": 453.43928415501927
+          },
+          {
+            "name": "route-1",
+            "left": 83.75773369100686,
+            "top": 329.3250210316798,
+            "right": 248.64130024241146,
+            "bottom": 423.77611099672777
+          },
+          {
+            "name": "core",
+            "left": 97.13788027058584,
+            "top": 400.4823569216929,
+            "right": 124.14588625476024,
+            "bottom": 433.8391424172378
+          },
+          {
+            "name": "slot-mid_output",
+            "left": 189.54329528718145,
+            "top": 382.0258009447457,
+            "right": 213.3522895616948,
+            "bottom": 399.0411968963126
+          },
+          {
+            "name": "slot-mid_output-ink-ring",
+            "left": 193.65064743716619,
+            "top": 378.992359096798,
+            "right": 209.27097344405433,
+            "bottom": 400.1049032274143
+          },
+          {
+            "name": "slot-mid_output-glyph-stroke-0",
+            "left": 197.01579222905366,
+            "top": 385.92366962387257,
+            "right": 205.94602193944408,
+            "bottom": 393.1141994562823
+          },
+          {
+            "name": "slot-mid_output-glyph-stroke-1",
+            "left": 199.52056158368416,
+            "top": 388.10778602294454,
+            "right": 202.10996977987654,
+            "bottom": 390.7683923757142
+          },
+          {
+            "name": "slot-choke_lock",
+            "left": 125.50792978553537,
+            "top": 365.25779313250825,
+            "right": 148.63831218271406,
+            "bottom": 381.62205640919285
+          },
+          {
+            "name": "slot-choke_lock-ink-ring",
+            "left": 128.90296422034206,
+            "top": 362.0898033583738,
+            "right": 144.9786642270813,
+            "bottom": 382.8383709163731
+          },
+          {
+            "name": "slot-choke_lock-glyph-stroke-0",
+            "left": 133.17736625193538,
+            "top": 369.94810535051033,
+            "right": 141.30577034435169,
+            "bottom": 375.0709743197669
+          },
+          {
+            "name": "slot-choke_lock-glyph-stroke-1",
+            "left": 132.76256072805126,
+            "top": 368.8481238401288,
+            "right": 138.79808579765384,
+            "bottom": 372.9019278825548
+          },
+          {
+            "name": "slot-risky_isolated",
+            "left": 159.2664627660818,
+            "top": 330.21623021478496,
+            "right": 181.454407806085,
+            "bottom": 345.26134353019614
+          },
+          {
+            "name": "slot-risky_isolated-ink-ring",
+            "left": 162.9118647775247,
+            "top": 326.7937465909815,
+            "right": 177.6229267932413,
+            "bottom": 346.7725906937776
+          },
+          {
+            "name": "slot-risky_isolated-glyph-stroke-0",
+            "left": 167.8360958001968,
+            "top": 334.1715911965725,
+            "right": 172.72578568093095,
+            "bottom": 338.9702679163856
+          },
+          {
+            "name": "slot-risky_isolated-glyph-stroke-1",
+            "left": 170.73958686260744,
+            "top": 335.6008726774957,
+            "right": 174.40758812672817,
+            "bottom": 338.47636726470915
+          },
+          {
+            "name": "slot-risky_isolated-glyph-stroke-2",
+            "left": 167.66140167558203,
+            "top": 335.9886544566862,
+            "right": 171.33356294536375,
+            "bottom": 338.8663900086643
+          }
+        ],
+        "overlaps": [],
+        "sceneId": "2b42b8af-be64-47e2-a26f-41ecc3747034",
+        "radius": 45.64286238417156,
+        "phase": "prep",
+        "template": "dual_entry_merge",
+        "slots": 3
+      }
+    },
+    {
+      "seed": 2,
+      "viewport": [
+        844,
+        390
+      ],
+      "probe": {
+        "pass": true,
+        "failures": [],
+        "viewport": [
+          844,
+          390
+        ],
+        "cards": [
+          {
+            "x": 18,
+            "y": 100,
+            "width": 64,
+            "height": 58,
+            "right": 82,
+            "bottom": 158
+          },
+          {
+            "x": 88,
+            "y": 100,
+            "width": 64,
+            "height": 58,
+            "right": 152,
+            "bottom": 158
+          },
+          {
+            "x": 18,
+            "y": 164,
+            "width": 64,
+            "height": 58,
+            "right": 82,
+            "bottom": 222
+          }
+        ],
+        "controls": [
+          {
+            "x": 18,
+            "y": 324,
+            "width": 68.765625,
+            "height": 48,
+            "right": 86.765625,
+            "bottom": 372,
+            "disabled": false,
+            "text": "✎ 画符",
+            "accessibleName": null
+          },
+          {
+            "x": 778,
+            "y": 324,
+            "width": 48,
+            "height": 48,
+            "right": 826,
+            "bottom": 372,
+            "disabled": false,
+            "text": "",
+            "accessibleName": "灵机：升级与融合"
+          }
+        ],
+        "dots": [
+          {
+            "x": 784.5,
+            "y": 343.5,
+            "width": 9,
+            "height": 9,
+            "right": 793.5,
+            "bottom": 352.5
+          },
+          {
+            "x": 797.5,
+            "y": 343.5,
+            "width": 9,
+            "height": 9,
+            "right": 806.5,
+            "bottom": 352.5
+          },
+          {
+            "x": 810.5,
+            "y": 343.5,
+            "width": 9,
+            "height": 9,
+            "right": 819.5,
+            "bottom": 352.5
+          }
+        ],
+        "topAreaRatio": 0.06371255620366995,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "projectedBattlefieldOcclusion": "SEPARATE_PIXEL_AND_PROJECTION_REVIEW_REQUIRED"
+      },
+      "geometry": {
+        "paper": {
+          "name": "paper",
+          "left": 262.2743086243465,
+          "top": 106.81596907729829,
+          "right": 597.6692472538331,
+          "bottom": 348.2818829579149
+        },
+        "gameplay": [
+          {
+            "name": "route-0",
+            "left": 346.3696681492547,
+            "top": 158.43664613813257,
+            "right": 522.7950416029549,
+            "bottom": 265.66967692441875
+          },
+          {
+            "name": "route-1",
+            "left": 322.5304901080027,
+            "top": 136.74473538162903,
+            "right": 490.0417869320332,
+            "bottom": 231.15270668448431
+          },
+          {
+            "name": "core",
+            "left": 331.22143222623,
+            "top": 206.30461150864045,
+            "right": 363.0676158967849,
+            "bottom": 241.944620477631
+          },
+          {
+            "name": "slot-mid_output",
+            "left": 431.78818314084157,
+            "top": 186.87833062135843,
+            "right": 456.3704425101703,
+            "bottom": 204.38509613631282
+          },
+          {
+            "name": "slot-mid_output-ink-ring",
+            "left": 436.0068085678345,
+            "top": 183.64748977186434,
+            "right": 452.20731525110074,
+            "bottom": 205.37510466669386
+          },
+          {
+            "name": "slot-mid_output-glyph-stroke-0",
+            "left": 439.4825893555651,
+            "top": 190.8189129709276,
+            "right": 448.7623821112925,
+            "bottom": 198.21771240434524
+          },
+          {
+            "name": "slot-mid_output-glyph-stroke-1",
+            "left": 442.07421197263676,
+            "top": 193.05386589876136,
+            "right": 444.7807974942086,
+            "bottom": 195.79160490967413
+          },
+          {
+            "name": "slot-choke_lock",
+            "left": 367.2296422177562,
+            "top": 170.32187727044754,
+            "right": 390.4075120872184,
+            "bottom": 186.493299398667
+          },
+          {
+            "name": "slot-choke_lock-ink-ring",
+            "left": 369.98918360163594,
+            "top": 166.83269850617683,
+            "right": 387.0926048167092,
+            "bottom": 187.80260578387947
+          },
+          {
+            "name": "slot-choke_lock-glyph-stroke-0",
+            "left": 374.751797129086,
+            "top": 174.84245348555956,
+            "right": 383.0698743593794,
+            "bottom": 179.92275989891323
+          },
+          {
+            "name": "slot-choke_lock-glyph-stroke-1",
+            "left": 374.4491214703284,
+            "top": 173.76593053732407,
+            "right": 380.6148211792978,
+            "bottom": 177.7787768877195
+          },
+          {
+            "name": "slot-risky_isolated",
+            "left": 402.0436887219743,
+            "top": 137.84366485920097,
+            "right": 423.40397056976195,
+            "bottom": 151.55419073531561
+          },
+          {
+            "name": "slot-risky_isolated-ink-ring",
+            "left": 405.3697691485243,
+            "top": 133.94576755333813,
+            "right": 419.72870316723106,
+            "bottom": 153.3971495161593
+          },
+          {
+            "name": "slot-risky_isolated-glyph-stroke-0",
+            "left": 410.29013901189217,
+            "top": 141.2766901579588,
+            "right": 414.97326722016766,
+            "bottom": 145.68694455859043
+          },
+          {
+            "name": "slot-risky_isolated-glyph-stroke-1",
+            "left": 413.06182498420156,
+            "top": 142.56263419786188,
+            "right": 416.6059718854282,
+            "bottom": 145.23906552057684
+          },
+          {
+            "name": "slot-risky_isolated-glyph-stroke-2",
+            "left": 410.0852131974877,
+            "top": 142.91228497534456,
+            "right": 413.6371210037875,
+            "bottom": 145.59270203071378
+          }
+        ],
+        "overlaps": [],
+        "sceneId": "2b42b8af-be64-47e2-a26f-41ecc3747034",
+        "radius": 22.26675900778601,
+        "phase": "prep",
+        "template": "dual_entry_merge",
+        "slots": 3
+      }
+    },
+    {
+      "seed": 2,
+      "viewport": [
+        1280,
+        720
+      ],
+      "probe": {
+        "pass": true,
+        "failures": [],
+        "viewport": [
+          1280,
+          720
+        ],
+        "cards": [
+          {
+            "x": 524,
+            "y": 602,
+            "width": 72,
+            "height": 100,
+            "right": 596,
+            "bottom": 702
+          },
+          {
+            "x": 604,
+            "y": 602,
+            "width": 72,
+            "height": 100,
+            "right": 676,
+            "bottom": 702
+          },
+          {
+            "x": 684,
+            "y": 602,
+            "width": 72,
+            "height": 100,
+            "right": 756,
+            "bottom": 702
+          }
+        ],
+        "controls": [
+          {
+            "x": 18,
+            "y": 654,
+            "width": 68.765625,
+            "height": 48,
+            "right": 86.765625,
+            "bottom": 702,
+            "disabled": false,
+            "text": "✎ 画符",
+            "accessibleName": null
+          },
+          {
+            "x": 1214,
+            "y": 654,
+            "width": 48,
+            "height": 48,
+            "right": 1262,
+            "bottom": 702,
+            "disabled": false,
+            "text": "",
+            "accessibleName": "灵机：升级与融合"
+          }
+        ],
+        "dots": [
+          {
+            "x": 1220.5,
+            "y": 673.5,
+            "width": 9,
+            "height": 9,
+            "right": 1229.5,
+            "bottom": 682.5
+          },
+          {
+            "x": 1233.5,
+            "y": 673.5,
+            "width": 9,
+            "height": 9,
+            "right": 1242.5,
+            "bottom": 682.5
+          },
+          {
+            "x": 1246.5,
+            "y": 673.5,
+            "width": 9,
+            "height": 9,
+            "right": 1255.5,
+            "bottom": 682.5
+          }
+        ],
+        "topAreaRatio": 0.023824598524305556,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "projectedBattlefieldOcclusion": "SEPARATE_PIXEL_AND_PROJECTION_REVIEW_REQUIRED"
+      },
+      "geometry": {
+        "paper": {
+          "name": "paper",
+          "left": 340.4047931853524,
+          "top": 195.0559584725589,
+          "right": 970.0273475978747,
+          "bottom": 649.5194958875475
+        },
+        "gameplay": [
+          {
+            "name": "route-0",
+            "left": 497.8217598764102,
+            "top": 291.44712399682174,
+            "right": 829.1939017642655,
+            "bottom": 493.0335179386464
+          },
+          {
+            "name": "route-1",
+            "left": 453.2330413475328,
+            "top": 250.8741583836545,
+            "right": 767.5850471586698,
+            "bottom": 427.96141690048864
+          },
+          {
+            "name": "core",
+            "left": 469.21301393604733,
+            "top": 381.2563951143163,
+            "right": 529.2704274561806,
+            "bottom": 448.249860278641
+          },
+          {
+            "name": "slot-mid_output",
+            "left": 658.3740052371378,
+            "top": 344.75783834635746,
+            "right": 704.5288322372643,
+            "bottom": 377.62428549071177
+          },
+          {
+            "name": "slot-mid_output-ink-ring",
+            "left": 666.2933950070526,
+            "top": 338.6856885595299,
+            "right": 696.7154163235106,
+            "bottom": 379.4763905483119
+          },
+          {
+            "name": "slot-mid_output-glyph-stroke-0",
+            "left": 672.8194828179194,
+            "top": 352.15143519217673,
+            "right": 690.2465808164834,
+            "bottom": 366.0416246374965
+          },
+          {
+            "name": "slot-mid_output-glyph-stroke-1",
+            "left": 677.6857633322995,
+            "top": 356.3464740661977,
+            "right": 682.7695947657926,
+            "bottom": 361.48619021070266
+          },
+          {
+            "name": "slot-choke_lock",
+            "left": 537.2548672304616,
+            "top": 313.71703863985624,
+            "right": 580.7305861969077,
+            "bottom": 344.0368320319874
+          },
+          {
+            "name": "slot-choke_lock-ink-ring",
+            "left": 542.3917485409969,
+            "top": 307.1532966482172,
+            "right": 574.5338003178626,
+            "bottom": 346.49827278265553
+          },
+          {
+            "name": "slot-choke_lock-glyph-stroke-0",
+            "left": 551.3546073112404,
+            "top": 322.1857374399981,
+            "right": 566.967671828751,
+            "bottom": 331.7118595529149
+          },
+          {
+            "name": "slot-choke_lock-glyph-stroke-1",
+            "left": 550.7937266886235,
+            "top": 320.16800807614885,
+            "right": 562.3661129376933,
+            "bottom": 327.6920977209726
+          },
+          {
+            "name": "slot-risky_isolated",
+            "left": 602.614300254088,
+            "top": 252.94659973918235,
+            "right": 642.6304378436408,
+            "bottom": 278.5872551320212
+          },
+          {
+            "name": "slot-risky_isolated-ink-ring",
+            "left": 608.8346872267526,
+            "top": 245.60976128016705,
+            "right": 635.7459847963287,
+            "bottom": 282.06234560686266
+          },
+          {
+            "name": "slot-risky_isolated-glyph-stroke-0",
+            "left": 618.062915064458,
+            "top": 259.3566044311865,
+            "right": 626.8348460162114,
+            "bottom": 267.6066459405661
+          },
+          {
+            "name": "slot-risky_isolated-glyph-stroke-1",
+            "left": 623.2540089257647,
+            "top": 261.7604977164618,
+            "right": 629.8943263185666,
+            "bottom": 266.7691927287914
+          },
+          {
+            "name": "slot-risky_isolated-glyph-stroke-2",
+            "left": 617.6768894150813,
+            "top": 262.4141647031683,
+            "right": 624.3319634363552,
+            "bottom": 267.43042681699626
+          }
+        ],
+        "overlaps": [],
+        "sceneId": "2b42b8af-be64-47e2-a26f-41ecc3747034",
+        "radius": 21.899513834584084,
+        "phase": "prep",
+        "template": "dual_entry_merge",
+        "slots": 3
+      }
+    },
+    {
+      "seed": 2,
+      "viewport": [
+        390,
+        844
+      ],
+      "probe": {
+        "pass": true,
+        "failures": [],
+        "viewport": [
+          390,
+          844
+        ],
+        "cards": [
+          {
+            "x": 79,
+            "y": 666,
+            "width": 72,
+            "height": 100,
+            "right": 151,
+            "bottom": 766
+          },
+          {
+            "x": 159,
+            "y": 666,
+            "width": 72,
+            "height": 100,
+            "right": 231,
+            "bottom": 766
+          },
+          {
+            "x": 239,
+            "y": 666,
+            "width": 72,
+            "height": 100,
+            "right": 311,
+            "bottom": 766
+          }
+        ],
+        "controls": [
+          {
+            "x": 18,
+            "y": 778,
+            "width": 68.765625,
+            "height": 48,
+            "right": 86.765625,
+            "bottom": 826,
+            "disabled": false,
+            "text": "✎ 画符",
+            "accessibleName": null
+          },
+          {
+            "x": 324,
+            "y": 778,
+            "width": 48,
+            "height": 48,
+            "right": 372,
+            "bottom": 826,
+            "disabled": false,
+            "text": "",
+            "accessibleName": "灵机：升级与融合"
+          }
+        ],
+        "dots": [
+          {
+            "x": 330.5,
+            "y": 797.5,
+            "width": 9,
+            "height": 9,
+            "right": 339.5,
+            "bottom": 806.5
+          },
+          {
+            "x": 343.5,
+            "y": 797.5,
+            "width": 9,
+            "height": 9,
+            "right": 352.5,
+            "bottom": 806.5
+          },
+          {
+            "x": 356.5,
+            "y": 797.5,
+            "width": 9,
+            "height": 9,
+            "right": 365.5,
+            "bottom": 806.5
+          }
+        ],
+        "topAreaRatio": 0.06433687264552193,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "projectedBattlefieldOcclusion": "SEPARATE_PIXEL_AND_PROJECTION_REVIEW_REQUIRED"
+      },
+      "geometry": {
+        "paper": {
+          "name": "paper",
+          "left": 21.579799480748566,
+          "top": 317.11400091953436,
+          "right": 376.6934713511693,
+          "bottom": 558.8220841734975
+        },
+        "gameplay": [
+          {
+            "name": "route-0",
+            "left": 118.25768817236094,
+            "top": 381.7812741481507,
+            "right": 302.0742644725278,
+            "bottom": 490.98491130104117
+          },
+          {
+            "name": "route-1",
+            "left": 90.3774748078831,
+            "top": 356.0637035482062,
+            "right": 269.60437322020204,
+            "bottom": 458.72265186973743
+          },
+          {
+            "name": "core",
+            "left": 104.90050558550479,
+            "top": 433.3971710815206,
+            "right": 134.2770056361339,
+            "bottom": 469.66364433657225
+          },
+          {
+            "name": "slot-mid_output",
+            "left": 205.37392556224395,
+            "top": 413.3320083688604,
+            "right": 231.2559648155641,
+            "bottom": 431.8286427562639
+          },
+          {
+            "name": "slot-mid_output-ink-ring",
+            "left": 209.83880183768377,
+            "top": 410.0339857318337,
+            "right": 226.81952277161608,
+            "bottom": 432.9844686092341
+          },
+          {
+            "name": "slot-mid_output-glyph-stroke-0",
+            "left": 213.4969558415942,
+            "top": 417.56887311335936,
+            "right": 223.20501329524484,
+            "bottom": 425.38536442549133
+          },
+          {
+            "name": "slot-mid_output-glyph-stroke-1",
+            "left": 216.21984056121605,
+            "top": 419.9430672923265,
+            "right": 219.03486060792147,
+            "bottom": 422.83528943293953
+          },
+          {
+            "name": "slot-choke_lock",
+            "left": 135.77034072146785,
+            "top": 395.1076114352933,
+            "right": 160.91135748771558,
+            "bottom": 412.89325874399464
+          },
+          {
+            "name": "slot-choke_lock-ink-ring",
+            "left": 139.4574237777994,
+            "top": 391.66271420959436,
+            "right": 156.93530578564187,
+            "bottom": 414.2157357619515
+          },
+          {
+            "name": "slot-choke_lock-glyph-stroke-0",
+            "left": 144.10566617133978,
+            "top": 400.2047598296033,
+            "right": 152.94147410904193,
+            "bottom": 405.7726848225431
+          },
+          {
+            "name": "slot-choke_lock-glyph-stroke-1",
+            "left": 143.65534678826316,
+            "top": 399.00928567444566,
+            "right": 150.2160857897841,
+            "bottom": 403.41523299870823
+          },
+          {
+            "name": "slot-risky_isolated",
+            "left": 172.46833060710676,
+            "top": 357.0334859145491,
+            "right": 196.58056319635196,
+            "bottom": 373.379339626417
+          },
+          {
+            "name": "slot-risky_isolated-ink-ring",
+            "left": 176.4289301002759,
+            "top": 353.31099245546466,
+            "right": 192.41686127432567,
+            "bottom": 375.0236802923862
+          },
+          {
+            "name": "slot-risky_isolated-glyph-stroke-0",
+            "left": 181.78116127951037,
+            "top": 361.3298927591713,
+            "right": 187.09479088894082,
+            "bottom": 366.5436430964271
+          },
+          {
+            "name": "slot-risky_isolated-glyph-stroke-1",
+            "left": 184.936339001102,
+            "top": 362.8826572068836,
+            "right": 188.92252213166364,
+            "bottom": 366.0070524526439
+          },
+          {
+            "name": "slot-risky_isolated-glyph-stroke-2",
+            "left": 181.59112333245892,
+            "top": 363.3039456513566,
+            "right": 185.58184692316232,
+            "bottom": 366.4307862777064
+          }
+        ],
+        "overlaps": [],
+        "sceneId": "2b42b8af-be64-47e2-a26f-41ecc3747034",
+        "radius": 45.433612677602156,
+        "phase": "prep",
+        "template": "dual_entry_merge",
+        "slots": 3
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "seed-1-view-0.png",
+      "sha256": "6150345a8cb2bee1f4a1f3b81cf6310d5b11e96cba5e198b923050aabf96b7a7"
+    },
+    {
+      "name": "seed-1-view-1.png",
+      "sha256": "5508d4f9a09708eec9323a26b6381ffd9ab760c58d577afa12138ede4cad55a2"
+    },
+    {
+      "name": "seed-1-view-2.png",
+      "sha256": "8c3b333a466a225d7689ee561d43ff99e91ae0b894e4da3611ab7b3b7cf7bcf9"
+    },
+    {
+      "name": "seed-1-view-3.png",
+      "sha256": "3fefd99af9d3a184311d117282aaececf13e106a3fda115875b9e403ebb86d49"
+    },
+    {
+      "name": "seed-1-view-4.png",
+      "sha256": "6150345a8cb2bee1f4a1f3b81cf6310d5b11e96cba5e198b923050aabf96b7a7"
+    },
+    {
+      "name": "seed-2-view-0.png",
+      "sha256": "e710c69feb189154ee500e874d0779672083f8a93d642e7208227797bd38a4c5"
+    },
+    {
+      "name": "seed-2-view-1.png",
+      "sha256": "03262ae46a339ee8bce88eafbfe7faa4721826b0772c33aa21ddaa649f681758"
+    },
+    {
+      "name": "seed-2-view-2.png",
+      "sha256": "720ebe01e74b07d7e521f1e7ad42767bc787b81becae941d8de1925a45a1feac"
+    },
+    {
+      "name": "seed-2-view-3.png",
+      "sha256": "abba8fdfabf30cacc7a8e8319ab547a6580ed78efb121737a07c2898671c1d3a"
+    },
+    {
+      "name": "seed-2-view-4.png",
+      "sha256": "e710c69feb189154ee500e874d0779672083f8a93d642e7208227797bd38a4c5"
+    },
+    {
+      "name": "menu-upgrade.png",
+      "sha256": "c07b8ce804cc2e130a1ef08c47f41132e6d0179cb3c7370518385a2fbf539909"
+    },
+    {
+      "name": "menu-fusion.png",
+      "sha256": "f4bc047300a35c842d9f03e2133e1decd4bc21ea3c86eb835b4cb02799de42de"
+    },
+    {
+      "name": "draw-open.png",
+      "sha256": "3cfb9197d3ddb9c7d7523f154898175447e15d9cbee44b5d134425fbbf5928e2"
+    },
+    {
+      "name": "draw-slow-stroke.png",
+      "sha256": "1db35e8c9a4aeed4e91393f07f1d3003feff6e484ba6efc6ba2a55a28642b62a"
+    }
+  ],
+  "errors": [],
+  "interactions": [
+    {
+      "kind": "real-menu-navigation",
+      "inside": true,
+      "scrollWidth": 352,
+      "clientWidth": 352,
+      "text": "升级融合焚天符镇岳符斩金符雷 · 木+火缺木符 / 缺灵机 / 缺木精 / 缺火精冰 · 金+水缺水符 / 缺灵机 / 缺金精 / 缺水精毒 · 木+土缺木符 / 缺灵机 / 缺木精 / 缺土精"
+    },
+    {
+      "kind": "real-slow-touch-draw",
+      "durationMs": 1280,
+      "nodeIdentityRetained": true
+    }
+  ],
+  "cleanup": {
+    "browserClosed": true,
+    "serverClosed": true,
+    "tempRemoved": true
+  },
+  "chrome": "152.0.7977.84",
+  "video": {
+    "raw": "/Users/justin/Documents/微信小游戏/.worktrees/futa-supervisor-battle-hud-layout-01/reports/battle-hud-layout-01/fb1191c66f39ede65b7ea892defc53cfaaf42d0d/browser-wG02y9/video/page@0601fecfc671c4ed49786df3477ba6b8.webm",
+    "clip": "/Users/justin/Documents/微信小游戏/.worktrees/futa-supervisor-battle-hud-layout-01/reports/battle-hud-layout-01/fb1191c66f39ede65b7ea892defc53cfaaf42d0d/browser-wG02y9/interaction-20s.mp4",
+    "sha256": "e97977e0675aff6144821d5ee82aa376e168e5f8fc1c246c4260861a574f4399"
+  },
+  "remaining": [
+    "Natural settlement/retry and fusion-result label states",
+    "Independent visual/video review",
+    "Bounded stable-candidate Bug review and user release approval"
+  ],
+  "finishedAt": "2026-09-13T11:40:40.946Z"
+}

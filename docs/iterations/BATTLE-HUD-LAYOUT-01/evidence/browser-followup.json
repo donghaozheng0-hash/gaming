@@ -1,0 +1,678 @@
+{
+  "taskId": "BATTLE-HUD-LAYOUT-01",
+  "status": "FOLLOWUP_BROWSER_PASS",
+  "pass": true,
+  "sourceCommit": "13a9225edd8a8bad59734c0ca90ab89b7a915133",
+  "supervisorCommit": "249d632f1a5d4c2b3a52d77a742fddb681bfce12",
+  "engineerCommit": "fb1191c66f39ede65b7ea892defc53cfaaf42d0d",
+  "engineerTree": "a063ffebe4636d356bfc46b7c290268e350de085",
+  "contractSha256": "63b390b6e7bac288321fe5b2d81221404c3a1fa6cd1abfd5af563fbaac072034",
+  "manifestSha256": "029f876ffbc73c4ff458eb46205c2e08f6226550e3c843901d144445d4f468c2",
+  "guardSha256": "1075d81711a00f8b5b5e88d7c168e3c0a7fd2c17171a1b51bc30508f06e8fb06",
+  "changedPaths": [
+    "M\tsrc/config/visual.json",
+    "M\tsrc/style.css",
+    "M\tsrc/ui/BattleInteractionUI.ts"
+  ],
+  "finalAcceptancePass": false,
+  "platformClaim": "MOBILE_BROWSER_PREVALIDATED",
+  "qualitySha256": "077819e9cddf3ddbb35b39be9c5016e5587cc960b23a7d86dfbe48801e9697db",
+  "scriptSha256": "94f13ecab00a41fc4c87fa7e3480022d8e5f7380571815cfef3d006420e03a2b",
+  "startedAt": "2026-09-14T12:06:35.822Z",
+  "views": [
+    {
+      "kind": "display-only-fixture-not-natural-fusion",
+      "viewport": [
+        390,
+        844
+      ],
+      "probe": {
+        "pass": true,
+        "failures": [],
+        "viewport": [
+          390,
+          844
+        ],
+        "cards": [
+          {
+            "x": 79,
+            "y": 666,
+            "width": 72,
+            "height": 100,
+            "right": 151,
+            "bottom": 766
+          },
+          {
+            "x": 159,
+            "y": 666,
+            "width": 72,
+            "height": 100,
+            "right": 231,
+            "bottom": 766
+          },
+          {
+            "x": 239,
+            "y": 666,
+            "width": 72,
+            "height": 100,
+            "right": 311,
+            "bottom": 766
+          }
+        ],
+        "controls": [
+          {
+            "x": 18,
+            "y": 778,
+            "width": 68.765625,
+            "height": 48,
+            "right": 86.765625,
+            "bottom": 826,
+            "disabled": false,
+            "text": "✎ 画符",
+            "accessibleName": null
+          },
+          {
+            "x": 324,
+            "y": 778,
+            "width": 48,
+            "height": 48,
+            "right": 372,
+            "bottom": 826,
+            "disabled": false,
+            "text": "",
+            "accessibleName": "灵机：升级与融合"
+          }
+        ],
+        "dots": [
+          {
+            "x": 330.5,
+            "y": 797.5,
+            "width": 9,
+            "height": 9,
+            "right": 339.5,
+            "bottom": 806.5
+          },
+          {
+            "x": 343.5,
+            "y": 797.5,
+            "width": 9,
+            "height": 9,
+            "right": 352.5,
+            "bottom": 806.5
+          },
+          {
+            "x": 356.5,
+            "y": 797.5,
+            "width": 9,
+            "height": 9,
+            "right": 365.5,
+            "bottom": 806.5
+          }
+        ],
+        "topAreaRatio": 0.06433687264552193,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "projectedBattlefieldOcclusion": "SEPARATE_PIXEL_AND_PROJECTION_REVIEW_REQUIRED"
+      },
+      "badges": [
+        {
+          "text": "雷",
+          "inside": true
+        },
+        {
+          "text": "雷",
+          "inside": true
+        },
+        {
+          "text": "雷",
+          "inside": true
+        }
+      ]
+    },
+    {
+      "kind": "display-only-fixture-not-natural-fusion",
+      "viewport": [
+        360,
+        780
+      ],
+      "probe": {
+        "pass": true,
+        "failures": [],
+        "viewport": [
+          360,
+          780
+        ],
+        "cards": [
+          {
+            "x": 64,
+            "y": 602,
+            "width": 72,
+            "height": 100,
+            "right": 136,
+            "bottom": 702
+          },
+          {
+            "x": 144,
+            "y": 602,
+            "width": 72,
+            "height": 100,
+            "right": 216,
+            "bottom": 702
+          },
+          {
+            "x": 224,
+            "y": 602,
+            "width": 72,
+            "height": 100,
+            "right": 296,
+            "bottom": 702
+          }
+        ],
+        "controls": [
+          {
+            "x": 18,
+            "y": 714,
+            "width": 68.765625,
+            "height": 48,
+            "right": 86.765625,
+            "bottom": 762,
+            "disabled": false,
+            "text": "✎ 画符",
+            "accessibleName": null
+          },
+          {
+            "x": 294,
+            "y": 714,
+            "width": 48,
+            "height": 48,
+            "right": 342,
+            "bottom": 762,
+            "disabled": false,
+            "text": "",
+            "accessibleName": "灵机：升级与融合"
+          }
+        ],
+        "dots": [
+          {
+            "x": 300.5,
+            "y": 733.5,
+            "width": 9,
+            "height": 9,
+            "right": 309.5,
+            "bottom": 742.5
+          },
+          {
+            "x": 313.5,
+            "y": 733.5,
+            "width": 9,
+            "height": 9,
+            "right": 322.5,
+            "bottom": 742.5
+          },
+          {
+            "x": 326.5,
+            "y": 733.5,
+            "width": 9,
+            "height": 9,
+            "right": 335.5,
+            "bottom": 742.5
+          }
+        ],
+        "topAreaRatio": 0.07204171118233618,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "projectedBattlefieldOcclusion": "SEPARATE_PIXEL_AND_PROJECTION_REVIEW_REQUIRED"
+      },
+      "badges": [
+        {
+          "text": "雷",
+          "inside": true
+        },
+        {
+          "text": "雷",
+          "inside": true
+        },
+        {
+          "text": "雷",
+          "inside": true
+        }
+      ]
+    },
+    {
+      "kind": "display-only-fixture-not-natural-fusion",
+      "viewport": [
+        844,
+        390
+      ],
+      "probe": {
+        "pass": true,
+        "failures": [],
+        "viewport": [
+          844,
+          390
+        ],
+        "cards": [
+          {
+            "x": 18,
+            "y": 100,
+            "width": 64,
+            "height": 69.6875,
+            "right": 82,
+            "bottom": 169.6875
+          },
+          {
+            "x": 88,
+            "y": 100,
+            "width": 64,
+            "height": 69.6875,
+            "right": 152,
+            "bottom": 169.6875
+          },
+          {
+            "x": 18,
+            "y": 175.6875,
+            "width": 64,
+            "height": 69.6875,
+            "right": 82,
+            "bottom": 245.375
+          }
+        ],
+        "controls": [
+          {
+            "x": 18,
+            "y": 324,
+            "width": 68.765625,
+            "height": 48,
+            "right": 86.765625,
+            "bottom": 372,
+            "disabled": false,
+            "text": "✎ 画符",
+            "accessibleName": null
+          },
+          {
+            "x": 778,
+            "y": 324,
+            "width": 48,
+            "height": 48,
+            "right": 826,
+            "bottom": 372,
+            "disabled": false,
+            "text": "",
+            "accessibleName": "灵机：升级与融合"
+          }
+        ],
+        "dots": [
+          {
+            "x": 784.5,
+            "y": 343.5,
+            "width": 9,
+            "height": 9,
+            "right": 793.5,
+            "bottom": 352.5
+          },
+          {
+            "x": 797.5,
+            "y": 343.5,
+            "width": 9,
+            "height": 9,
+            "right": 806.5,
+            "bottom": 352.5
+          },
+          {
+            "x": 810.5,
+            "y": 343.5,
+            "width": 9,
+            "height": 9,
+            "right": 819.5,
+            "bottom": 352.5
+          }
+        ],
+        "topAreaRatio": 0.06371255620366995,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "projectedBattlefieldOcclusion": "SEPARATE_PIXEL_AND_PROJECTION_REVIEW_REQUIRED"
+      },
+      "badges": [
+        {
+          "text": "雷",
+          "inside": true
+        },
+        {
+          "text": "雷",
+          "inside": true
+        },
+        {
+          "text": "雷",
+          "inside": true
+        }
+      ]
+    },
+    {
+      "kind": "display-only-fixture-not-natural-fusion",
+      "viewport": [
+        1280,
+        720
+      ],
+      "probe": {
+        "pass": true,
+        "failures": [],
+        "viewport": [
+          1280,
+          720
+        ],
+        "cards": [
+          {
+            "x": 524,
+            "y": 602,
+            "width": 72,
+            "height": 100,
+            "right": 596,
+            "bottom": 702
+          },
+          {
+            "x": 604,
+            "y": 602,
+            "width": 72,
+            "height": 100,
+            "right": 676,
+            "bottom": 702
+          },
+          {
+            "x": 684,
+            "y": 602,
+            "width": 72,
+            "height": 100,
+            "right": 756,
+            "bottom": 702
+          }
+        ],
+        "controls": [
+          {
+            "x": 18,
+            "y": 654,
+            "width": 68.765625,
+            "height": 48,
+            "right": 86.765625,
+            "bottom": 702,
+            "disabled": false,
+            "text": "✎ 画符",
+            "accessibleName": null
+          },
+          {
+            "x": 1214,
+            "y": 654,
+            "width": 48,
+            "height": 48,
+            "right": 1262,
+            "bottom": 702,
+            "disabled": false,
+            "text": "",
+            "accessibleName": "灵机：升级与融合"
+          }
+        ],
+        "dots": [
+          {
+            "x": 1220.5,
+            "y": 673.5,
+            "width": 9,
+            "height": 9,
+            "right": 1229.5,
+            "bottom": 682.5
+          },
+          {
+            "x": 1233.5,
+            "y": 673.5,
+            "width": 9,
+            "height": 9,
+            "right": 1242.5,
+            "bottom": 682.5
+          },
+          {
+            "x": 1246.5,
+            "y": 673.5,
+            "width": 9,
+            "height": 9,
+            "right": 1255.5,
+            "bottom": 682.5
+          }
+        ],
+        "topAreaRatio": 0.023824598524305556,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "projectedBattlefieldOcclusion": "SEPARATE_PIXEL_AND_PROJECTION_REVIEW_REQUIRED"
+      },
+      "badges": [
+        {
+          "text": "雷",
+          "inside": true
+        },
+        {
+          "text": "雷",
+          "inside": true
+        },
+        {
+          "text": "雷",
+          "inside": true
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "natural-settlement.png",
+      "sha256": "a64644d9378d140e20b7588367ee305fcc36732160c5ddfc71bc1617f3d82f3e"
+    },
+    {
+      "name": "natural-retry.png",
+      "sha256": "6150345a8cb2bee1f4a1f3b81cf6310d5b11e96cba5e198b923050aabf96b7a7"
+    },
+    {
+      "name": "fusion-display-fixture-390.png",
+      "sha256": "0ddaf038ea5e7864348ca060769bae7026f639c2df19b1858bc078afb60025c3"
+    },
+    {
+      "name": "fusion-display-fixture-360.png",
+      "sha256": "f2764ec3f5f79f9e7eca26b033d6ac825ddc66be83715be4ce46f7a741981a2f"
+    },
+    {
+      "name": "fusion-display-fixture-844.png",
+      "sha256": "a766fe5a75f8621382a08549a77739c229ab57f02722d9075fbabd10cde2d196"
+    },
+    {
+      "name": "fusion-display-fixture-1280.png",
+      "sha256": "ae2567daa50471a41213f2f8303cf387f8b80a5b46e4a935f69e298373f68fc0"
+    }
+  ],
+  "errors": [],
+  "interactions": [
+    {
+      "kind": "natural-settlement",
+      "elapsedMs": 96506,
+      "text": "无限爬塔\n当前\n第 1 层\n最高\n0 层\n需求\n2,000\n本层挑战失败\n重试本层",
+      "phase": "settle"
+    },
+    {
+      "kind": "actual-retry",
+      "probe": {
+        "pass": true,
+        "failures": [],
+        "viewport": [
+          390,
+          844
+        ],
+        "cards": [
+          {
+            "x": 119,
+            "y": 666,
+            "width": 72,
+            "height": 100,
+            "right": 191,
+            "bottom": 766
+          },
+          {
+            "x": 199,
+            "y": 666,
+            "width": 72,
+            "height": 100,
+            "right": 271,
+            "bottom": 766
+          }
+        ],
+        "controls": [
+          {
+            "x": 18,
+            "y": 778,
+            "width": 68.765625,
+            "height": 48,
+            "right": 86.765625,
+            "bottom": 826,
+            "disabled": false,
+            "text": "✎ 画符",
+            "accessibleName": null
+          },
+          {
+            "x": 324,
+            "y": 778,
+            "width": 48,
+            "height": 48,
+            "right": 372,
+            "bottom": 826,
+            "disabled": false,
+            "text": "",
+            "accessibleName": "灵机：升级与融合"
+          }
+        ],
+        "dots": [
+          {
+            "x": 330.5,
+            "y": 797.5,
+            "width": 9,
+            "height": 9,
+            "right": 339.5,
+            "bottom": 806.5
+          },
+          {
+            "x": 343.5,
+            "y": 797.5,
+            "width": 9,
+            "height": 9,
+            "right": 352.5,
+            "bottom": 806.5
+          },
+          {
+            "x": 356.5,
+            "y": 797.5,
+            "width": 9,
+            "height": 9,
+            "right": 365.5,
+            "bottom": 806.5
+          }
+        ],
+        "topAreaRatio": 0.06433687264552193,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "projectedBattlefieldOcclusion": "SEPARATE_PIXEL_AND_PROJECTION_REVIEW_REQUIRED"
+      },
+      "geometry": {
+        "paper": {
+          "name": "paper",
+          "left": 21.579799480748566,
+          "top": 317.11400091953436,
+          "right": 376.6934713511693,
+          "bottom": 558.8220841734975
+        },
+        "gameplay": [
+          {
+            "name": "route-0",
+            "left": 88.34957582086403,
+            "top": 354.1784311340672,
+            "right": 296.82839916005685,
+            "bottom": 485.7720528170393
+          },
+          {
+            "name": "core",
+            "left": 104.90050558550479,
+            "top": 433.3971710815206,
+            "right": 134.2770056361339,
+            "bottom": 469.66364433657225
+          },
+          {
+            "name": "slot-choke_lock",
+            "left": 180.6261814894832,
+            "top": 428.4035628328198,
+            "right": 206.85435130321198,
+            "bottom": 447.4988713823315
+          },
+          {
+            "name": "slot-choke_lock-ink-ring",
+            "left": 185.03876373356752,
+            "top": 425.2338601112711,
+            "right": 202.30853323096574,
+            "bottom": 448.5107066779528
+          },
+          {
+            "name": "slot-choke_lock-glyph-stroke-0",
+            "left": 188.2575735393639,
+            "top": 432.823836019545,
+            "right": 199.70317282158777,
+            "bottom": 441.06817182895657
+          },
+          {
+            "name": "slot-choke_lock-glyph-stroke-1",
+            "left": 188.14228396169653,
+            "top": 432.6603363048227,
+            "right": 196.03797407969117,
+            "bottom": 437.5325275568312
+          },
+          {
+            "name": "slot-risky_isolated",
+            "left": 165.61298763722968,
+            "top": 359.9569547805745,
+            "right": 189.794297288219,
+            "bottom": 376.41117783454183
+          },
+          {
+            "name": "slot-risky_isolated-ink-ring",
+            "left": 169.50569549120297,
+            "top": 356.2543748197241,
+            "right": 185.6862930732264,
+            "bottom": 378.0320635978314
+          },
+          {
+            "name": "slot-risky_isolated-glyph-stroke-0",
+            "left": 174.95749040588674,
+            "top": 364.28949019404985,
+            "right": 180.2645402111079,
+            "bottom": 369.5353119504183
+          },
+          {
+            "name": "slot-risky_isolated-glyph-stroke-1",
+            "left": 178.10437182919088,
+            "top": 365.8532515730287,
+            "right": 182.10986892519554,
+            "bottom": 368.99490839530046
+          },
+          {
+            "name": "slot-risky_isolated-glyph-stroke-2",
+            "left": 174.74385246435122,
+            "top": 366.277527180802,
+            "right": 178.75392749205162,
+            "bottom": 369.4216529900629
+          }
+        ],
+        "overlaps": [],
+        "sceneId": "078c6337-8bb2-4d46-8786-f73ea32843a2",
+        "radius": 45.433612677602156,
+        "phase": "prep",
+        "template": "zigzag_path",
+        "slots": 2
+      }
+    }
+  ],
+  "cleanup": {
+    "browserClosed": true,
+    "serverClosed": true,
+    "tempRemoved": true
+  },
+  "chrome": "152.0.7977.84",
+  "remaining": [
+    "Independent visual/video review",
+    "Bounded stable-candidate Bug review and user release approval"
+  ],
+  "finishedAt": "2026-09-14T12:08:16.863Z"
+}
